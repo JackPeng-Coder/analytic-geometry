@@ -1,0 +1,23 @@
+# dependencies
+node_modules/
+
+# generated previews and QA artifacts
+preview/
+test.pdf
+test_p*.png
+debug.png
+*.log
+
+# local environment config
+opencode.json
+
+# generated HTML (build product)
+src/index.html
+
+# temporary scripts
+build_test.py
+debug_test.py
+inspect_*.py
+qa*.py
+src/test.css
+src/test.html

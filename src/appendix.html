@@ -1,0 +1,184 @@
+<section class="chapter" id="appendix">
+  <h1>附录</h1>
+
+  <p class="chapter-lead">这一部分用于查阅，不用于通读。公式表按“直线与圆—椭圆—双曲线—抛物线—方法”排列；结论索引按“适用条件”标注，方便在小题中快速定位。</p>
+
+  <h2 id="sA">附录 A　公式速查表</h2>
+
+  <h3> A.1　直线</h3>
+  <table class="tbl compact">
+    <thead><tr><th>项目</th><th>公式</th><th>备注</th></tr></thead>
+    <tbody>
+      <tr><td>斜率</td><td>\(k=\tan\alpha=\dfrac{y_2-y_1}{x_2-x_1}\)</td><td>\(\alpha\neq90^\circ\)，\(x_1\neq x_2\)</td></tr>
+      <tr><td>点斜式</td><td>\(y-y_0=k(x-x_0)\)</td><td>不含竖直直线</td></tr>
+      <tr><td>斜截式</td><td>\(y=kx+b\)</td><td>不含竖直直线</td></tr>
+      <tr><td>一般式</td><td>\(Ax+By+C=0\)</td><td>\(A^2+B^2\neq0\)</td></tr>
+      <tr><td>平行</td><td>\(A_1B_2=A_2B_1\) 且不重合</td><td>斜率都存在时 \(k_1=k_2,b_1\neq b_2\)</td></tr>
+      <tr><td>垂直</td><td>\(A_1A_2+B_1B_2=0\)</td><td>斜率都存在时 \(k_1k_2=-1\)</td></tr>
+      <tr><td>点到直线距离</td><td>\(d=\dfrac{|Ax_0+By_0+C|}{\sqrt{A^2+B^2}}\)</td><td></td></tr>
+      <tr><td>平行线距离</td><td>\(d=\dfrac{|C_1-C_2|}{\sqrt{A^2+B^2}}\)</td><td>先化成同系数</td></tr>
+      <tr><td>夹角</td><td>\(\tan\theta=\left|\dfrac{k_2-k_1}{1+k_1k_2}\right|\)</td><td>\(\theta\in(0,\frac\pi2]\)</td></tr>
+      <tr><td>点关于直线对称</td><td>\(P'=P-2\dfrac{Ax_0+By_0+C}{A^2+B^2}(A,B)\)</td><td>向量形式</td></tr>
+    </tbody>
+  </table>
+
+  <h3> A.2　圆</h3>
+  <table class="tbl compact">
+    <thead><tr><th>项目</th><th>公式</th><th>备注</th></tr></thead>
+    <tbody>
+      <tr><td>标准方程</td><td>\((x-a)^2+(y-b)^2=r^2\)</td><td>圆心 \((a,b)\)，半径 \(r\)</td></tr>
+      <tr><td>一般方程</td><td>\(x^2+y^2+Dx+Ey+F=0\)</td><td>\(D^2+E^2-4F\gt0\)</td></tr>
+      <tr><td>圆心、半径</td><td>\(\left(-\frac D2,-\frac E2\right)\)，\(r=\frac12\sqrt{D^2+E^2-4F}\)</td><td></td></tr>
+      <tr><td>切线（圆上点）</td><td>\(x_0x+y_0y=r^2\)</td><td>圆 \(x^2+y^2=r^2\)</td></tr>
+      <tr><td>切点弦（圆外点）</td><td>\(x_0x+y_0y=r^2\)</td><td>形式同切线，含义不同</td></tr>
+      <tr><td>切线长</td><td>\(\sqrt{(x_0-a)^2+(y_0-b)^2-r^2}\)</td><td>圆外点</td></tr>
+      <tr><td>弦长</td><td>\(2\sqrt{r^2-d^2}\)</td><td>\(d\) 为弦心距</td></tr>
+      <tr><td>公共弦</td><td>两圆方程相减</td><td>两圆相交时</td></tr>
+      <tr><td>公切线长</td><td>\(\sqrt{d^2-(r_1-r_2)^2}\)，\(\sqrt{d^2-(r_1+r_2)^2}\)</td><td>外公切、内公切</td></tr>
+      <tr><td>阿氏圆</td><td>\(\left(x-\frac{\lambda^2+1}{\lambda^2-1}a\right)^2+y^2=\left(\frac{2a\lambda}{\lambda^2-1}\right)^2\)</td><td>\(A(-a,0),B(a,0)\)</td></tr>
+    </tbody>
+  </table>
+
+  <h3> A.3　椭圆</h3>
+  <table class="tbl compact">
+    <thead><tr><th>项目</th><th>公式</th><th>备注</th></tr></thead>
+    <tbody>
+      <tr><td>定义</td><td>\(|PF_1|+|PF_2|=2a\)</td><td>\(2a\gt2c\)</td></tr>
+      <tr><td>标准方程</td><td>\(\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1\)</td><td>\(a\gt b\gt0\)，焦点在 \(x\) 轴</td></tr>
+      <tr><td>\(a,b,c\)</td><td>\(c^2=a^2-b^2\)</td><td>\(e=\frac ca\)</td></tr>
+      <tr><td>离心率</td><td>\(e=\sqrt{1-\frac{b^2}{a^2}}\)</td><td>\(0\lt e\lt1\)</td></tr>
+      <tr><td>准线</td><td>\(x=\pm\frac{a^2}{c}\)</td><td>第二定义</td></tr>
+      <tr><td>焦半径</td><td>\(a\pm ex_0\)</td><td>左加右减；\(y\) 型换 \(y_0\)</td></tr>
+      <tr><td>通径</td><td>\(\frac{2b^2}{a}\)</td><td>最短焦点弦</td></tr>
+      <tr><td>焦点弦</td><td>\(\frac{2ab^2}{a^2-c^2\cos^2\theta}\)</td><td>\(\theta\) 为倾斜角</td></tr>
+      <tr><td>焦半径倒数和</td><td>\(\frac1{|AF|}+\frac1{|BF|}=\frac{2a}{b^2}\)</td><td>焦点弦</td></tr>
+      <tr><td>焦点三角形面积</td><td>\(b^2\tan\frac\theta2\)</td><td>最大 \(bc\)</td></tr>
+      <tr><td>中点弦</td><td>\(k_{AB}k_{OM}=-\frac{b^2}{a^2}=e^2-1\)</td><td>需检验</td></tr>
+      <tr><td>切线</td><td>\(\frac{x_0x}{a^2}+\frac{y_0y}{b^2}=1\)</td><td>点 \((x_0,y_0)\) 在椭圆上</td></tr>
+      <tr><td>蒙日圆</td><td>\(x^2+y^2=a^2+b^2\)</td><td>两条垂直切线的交点</td></tr>
+    </tbody>
+  </table>
+
+  <h3> A.4　双曲线</h3>
+  <table class="tbl compact">
+    <thead><tr><th>项目</th><th>公式</th><th>备注</th></tr></thead>
+    <tbody>
+      <tr><td>定义</td><td>\(||PF_1|-|PF_2||=2a\)</td><td>\(0\lt2a\lt2c\)</td></tr>
+      <tr><td>标准方程</td><td>\(\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1\)</td><td>\(a,b\gt0\)，焦点在 \(x\) 轴</td></tr>
+      <tr><td>\(a,b,c\)</td><td>\(c^2=a^2+b^2\)</td><td>\(e=\frac ca\gt1\)</td></tr>
+      <tr><td>渐近线</td><td>\(y=\pm\frac ba x\)</td><td>令右边为 \(0\)</td></tr>
+      <tr><td>准线</td><td>\(x=\pm\frac{a^2}{c}\)</td><td></td></tr>
+      <tr><td>焦半径</td><td>\(|a\pm ex_0|\)</td><td>分左右支</td></tr>
+      <tr><td>通径</td><td>\(\frac{2b^2}{a}\)</td><td>不一定最短</td></tr>
+      <tr><td>同支焦点弦</td><td>\(\frac{2ab^2}{a^2-c^2\cos^2\theta}\)</td><td>\(a^2\gt c^2\cos^2\theta\)</td></tr>
+      <tr><td>异支焦点弦</td><td>\(\frac{2ab^2}{c^2\cos^2\theta-a^2}\)</td><td>\(c^2\cos^2\theta\gt a^2\)</td></tr>
+      <tr><td>焦点三角形面积</td><td>\(b^2\cot\frac\theta2\)</td><td>与椭圆相反</td></tr>
+      <tr><td>中点弦</td><td>\(k_{AB}k_{OM}=\frac{b^2}{a^2}=e^2-1\)</td><td>需检验</td></tr>
+      <tr><td>切线</td><td>\(\frac{x_0x}{a^2}-\frac{y_0y}{b^2}=1\)</td><td>点在双曲线上</td></tr>
+      <tr><td>蒙日圆</td><td>\(x^2+y^2=a^2-b^2\)</td><td>仅 \(a\gt b\) 时为实圆</td></tr>
+    </tbody>
+  </table>
+
+  <h3> A.5　抛物线</h3>
+  <table class="tbl compact">
+    <thead><tr><th>项目</th><th>公式</th><th>备注</th></tr></thead>
+    <tbody>
+      <tr><td>定义</td><td>\(|PF|=d(P,l)\)</td><td>\(e=1\)</td></tr>
+      <tr><td>标准方程</td><td>\(y^2=2px\)</td><td>\(p\gt0\)，焦点 \(\left(\frac p2,0\right)\)</td></tr>
+      <tr><td>准线</td><td>\(x=-\frac p2\)</td><td></td></tr>
+      <tr><td>焦半径</td><td>\(x_0+\frac p2\)</td><td>\(y^2=2px\)</td></tr>
+      <tr><td>焦点弦</td><td>\(x_1+x_2+p=\frac{2p}{\sin^2\theta}\)</td><td>\(\theta\) 为倾斜角</td></tr>
+      <tr><td>端点坐标</td><td>\(x_1x_2=\frac{p^2}{4}\)，\(y_1y_2=-p^2\)</td><td>焦点弦</td></tr>
+      <tr><td>倒数和</td><td>\(\frac1{|AF|}+\frac1{|BF|}=\frac2p\)</td><td>焦点弦</td></tr>
+      <tr><td>焦点三角形面积</td><td>\(\frac{p^2}{2\sin\theta}\)</td><td>\(O\) 为顶点</td></tr>
+      <tr><td>切线</td><td>\(y_0y=p(x+x_0)\)</td><td>\(y^2=2px\)</td></tr>
+      <tr><td>点参数</td><td>\((2pt^2,2pt)\)</td><td>切线斜率 \(\frac1{2t}\)</td></tr>
+      <tr><td>阿基米德三角形</td><td>顶点在准线，\(PA\perp PB\)，\(PF\perp AB\)</td><td>焦点弦</td></tr>
+    </tbody>
+  </table>
+
+  <h3> A.6　方法与模型</h3>
+  <table class="tbl compact">
+    <thead><tr><th>项目</th><th>公式/结论</th><th>备注</th></tr></thead>
+    <tbody>
+      <tr><td>一般弦长</td><td>\(\sqrt{1+k^2}|x_1-x_2|\)</td><td>或 \(\sqrt{1+\frac1{k^2}}|y_1-y_2|\)</td></tr>
+      <tr><td>原点三角形</td><td>\(\frac12|x_1y_2-x_2y_1|\)</td><td></td></tr>
+      <tr><td>直线截距三角形</td><td>\(\frac12|m||x_1-x_2|\)</td><td>直线 \(y=kx+m\)</td></tr>
+      <tr><td>椭圆硬解</td><td>\(D=a^2k^2+b^2\)，\(|AB|=\frac{2ab\sqrt{1+k^2}\sqrt{D-m^2}}{D}\)</td><td>\(y=kx+m\)</td></tr>
+      <tr><td>双曲线硬解</td><td>\(D=b^2-a^2k^2\)，\(|AB|=\frac{2ab\sqrt{1+k^2}\sqrt{m^2+b^2-a^2k^2}}{|D|}\)</td><td>注意退化</td></tr>
+      <tr><td>抛物线硬解</td><td>\(|AB|=2\sqrt{1+m^2}\sqrt{p(pm^2+2t)}\)</td><td>\(x=my+t\)</td></tr>
+      <tr><td>定比点差</td><td>\(\frac{x_Px_Q}{a^2}\pm\frac{y_Py_Q}{b^2}=1\)</td><td>椭圆取 \(+\)，双曲线取 \(-\)</td></tr>
+      <tr><td>齐次化</td><td>平移后令 \(k=\frac YX\)，得斜率二次方程</td><td>处理斜率之和/积</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="sB">附录 B　二级结论索引</h2>
+
+  <p>以下结论按“适用对象”排列。使用前先核对条件，尤其是焦点位置、双曲线同支/异支、抛物线开口方向。</p>
+
+  <table class="tbl compact">
+    <thead><tr><th>编号</th><th>适用对象</th><th>结论</th><th>章节</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>椭圆</td><td>\(k_{AB}k_{OM}=e^2-1=-\frac{b^2}{a^2}\)</td><td>3.5</td></tr>
+      <tr><td>2</td><td>椭圆</td><td>\(k_{PA}k_{PB}=e^2-1=-\frac{b^2}{a^2}\)（\(A,B\) 关于原点对称）</td><td>3.5</td></tr>
+      <tr><td>3</td><td>椭圆</td><td>\(\frac1{|AF|}+\frac1{|BF|}=\frac{2a}{b^2}\)</td><td>3.3</td></tr>
+      <tr><td>4</td><td>椭圆</td><td>焦点弦 \(|AB|=\frac{2ab^2}{a^2-c^2\cos^2\theta}\)</td><td>3.3</td></tr>
+      <tr><td>5</td><td>椭圆</td><td>焦点三角形面积 \(b^2\tan\frac\theta2\)，最大 \(bc\)</td><td>3.4</td></tr>
+      <tr><td>6</td><td>椭圆</td><td>内切圆半径 \(r=(a-c)\tan\frac\theta2\)</td><td>3.4</td></tr>
+      <tr><td>7</td><td>椭圆</td><td>蒙日圆 \(x^2+y^2=a^2+b^2\)</td><td>3.7</td></tr>
+      <tr><td>8</td><td>双曲线</td><td>\(k_{AB}k_{OM}=e^2-1=\frac{b^2}{a^2}\)</td><td>4.5</td></tr>
+      <tr><td>9</td><td>双曲线</td><td>\(k_{PA}k_{PB}=e^2-1=\frac{b^2}{a^2}\)（\(A,B\) 关于原点对称）</td><td>4.5</td></tr>
+      <tr><td>10</td><td>双曲线</td><td>同支焦点弦 \(\frac{2ab^2}{a^2-c^2\cos^2\theta}\)</td><td>4.3</td></tr>
+      <tr><td>11</td><td>双曲线</td><td>异支焦点弦 \(\frac{2ab^2}{c^2\cos^2\theta-a^2}\)</td><td>4.3</td></tr>
+      <tr><td>12</td><td>双曲线</td><td>焦点三角形面积 \(b^2\cot\frac\theta2\)</td><td>4.4</td></tr>
+      <tr><td>13</td><td>双曲线</td><td>内切圆与 \(x\) 轴切于顶点，圆心横坐标 \(\pm a\)</td><td>4.4</td></tr>
+      <tr><td>14</td><td>双曲线</td><td>焦点到渐近线距离 \(b\)，垂足到原点 \(a\)</td><td>4.2</td></tr>
+      <tr><td>15</td><td>双曲线</td><td>共轭双曲线 \(\frac1{e_1^2}+\frac1{e_2^2}=1\)</td><td>4.7</td></tr>
+      <tr><td>16</td><td>双曲线</td><td>等轴双曲线 \(e=\sqrt2\)，渐近线 \(y=\pm x\)</td><td>4.2</td></tr>
+      <tr><td>17</td><td>抛物线</td><td>\(x_1x_2=\frac{p^2}{4}\)，\(y_1y_2=-p^2\)</td><td>5.3</td></tr>
+      <tr><td>18</td><td>抛物线</td><td>\(|AB|=\frac{2p}{\sin^2\theta}\)</td><td>5.3</td></tr>
+      <tr><td>19</td><td>抛物线</td><td>\(\frac1{|AF|}+\frac1{|BF|}=\frac2p\)</td><td>5.3</td></tr>
+      <tr><td>20</td><td>抛物线</td><td>\(S_{\triangle AOB}=\frac{p^2}{2\sin\theta}\)</td><td>5.3</td></tr>
+      <tr><td>21</td><td>抛物线</td><td>以 \(AB\) 为直径的圆与准线相切</td><td>5.4</td></tr>
+      <tr><td>22</td><td>抛物线</td><td>以 \(AF\) 为直径的圆与 \(y\) 轴相切</td><td>5.4</td></tr>
+      <tr><td>23</td><td>抛物线</td><td>阿基米德三角形：顶点在准线，\(PA\perp PB\)，\(PF\perp AB\)</td><td>5.4</td></tr>
+      <tr><td>24</td><td>抛物线</td><td>\(OA\perp OB\Rightarrow AB\) 过 \((2p,0)\)</td><td>5.5</td></tr>
+      <tr><td>25</td><td>圆</td><td>切点弦 \(x_0x+y_0y=r^2\)</td><td>2.6</td></tr>
+      <tr><td>26</td><td>圆</td><td>切线长 \(\sqrt{d^2-r^2}\)，切点弦长 \(\frac{2ar}{d}\)</td><td>2.6</td></tr>
+      <tr><td>27</td><td>圆</td><td>阿波罗尼斯圆（距离之比为定值）</td><td>2.10</td></tr>
+      <tr><td>28</td><td>圆</td><td>隐圆：距离平方和、数量积、定弦直角</td><td>2.10</td></tr>
+      <tr><td>29</td><td>通用</td><td>中点弦 \(k_{AB}k_{OM}=e^2-1\)（椭圆/双曲线）</td><td>3.5/4.5</td></tr>
+      <tr><td>30</td><td>通用</td><td>定比点差 \(\frac{x_Px_Q}{a^2}\pm\frac{y_Py_Q}{b^2}=1\)</td><td>8.9</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="sC">附录 C　符号与字母</h2>
+
+  <table class="tbl compact">
+    <thead><tr><th>符号</th><th>含义</th></tr></thead>
+    <tbody>
+      <tr><td>\(a\)</td><td>椭圆长半轴、双曲线实半轴、抛物线中 \(a\) 为二次项系数（视语境）</td></tr>
+      <tr><td>\(b\)</td><td>椭圆短半轴、双曲线虚半轴</td></tr>
+      <tr><td>\(c\)</td><td>半焦距，\(c^2=a^2-b^2\)（椭圆）或 \(c^2=a^2+b^2\)（双曲线）</td></tr>
+      <tr><td>\(e\)</td><td>离心率，\(e=\frac ca\)</td></tr>
+      <tr><td>\(p\)</td><td>抛物线焦点到准线的距离；椭圆/双曲线的焦准距 \(p=\frac{b^2}{c}\)</td></tr>
+      <tr><td>\(\theta\)</td><td>直线倾斜角，或焦点三角形的顶角（视语境）</td></tr>
+      <tr><td>\(\lambda\)</td><td>定比、参数、离心率比值（视语境）</td></tr>
+      <tr><td>\(D\)</td><td>硬解定理中的整体量，\(D=a^2k^2+b^2\) 或 \(D=b^2-a^2k^2\)</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="sD">附录 D　近年考情与复习建议</h2>
+
+  <p>近年新高考全国卷中，解析几何通常以“小题 + 大题”的形式出现，分值约 20—30 分，是仅次于函数与导数的核心板块。小题多考离心率、焦点、渐近线、焦半径、焦点弦、圆与圆锥曲线的位置关系；大题多以求标准方程或离心率为入口，第二问落在弦长、面积、定点、定值、最值、轨迹或存在性上。</p>
+
+  <div class="note">
+    <div class="box-title">复习建议</div>
+    <p>（1）<strong>基础题零失误</strong>：离心率、焦点坐标、渐近线、准线、通径，这些“一眼题”要练到不假思索。</p>
+    <p>（2）<strong>中档题成体系</strong>：弦长、面积、中点弦、焦点三角形，按“设线—联立—韦达—翻译”的流程反复练。</p>
+    <p>（3）<strong>压轴题抓入口</strong>：定点、定值、最值题，先特殊位置猜结果，再一般证明；即使算不完，也要把关键步骤写上去。</p>
+    <p>（4）<strong>减少非智力失分</strong>：斜率不存在、\(\Delta\gt0\)、双曲线两支、抛物线开口，这四类错误必须靠习惯避免。</p>
+  </div>
+
+  <div class="chapter-end">· 全书完 ·</div>
+</section>

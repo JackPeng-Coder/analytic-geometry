@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 70 800 340" width="800" height="340">
+<style>
+  .bg { fill: #fffdf9; }
+  text { font-family: "Noto Serif SC","SimSun",serif; fill: #1f2933; font-size: 18px; }
+  .math { font-family: "Cambria Math","Times New Roman",serif; font-style: italic; }
+  .small { font-size: 14px; fill: #6b6258; }
+  .tiny { font-size: 12px; fill: #6b6258; }
+  .axis { stroke: #8a8177; stroke-width: 1.1; fill: none; }
+  .curve { stroke: #1f5f6b; stroke-width: 2.3; fill: none; }
+  .accent { stroke: #9a3b2e; stroke-width: 2.0; fill: none; }
+  .thin { stroke: #9a8f7f; stroke-width: 1.0; fill: none; }
+  .dash { stroke: #9a8f7f; stroke-width: 1.0; fill: none; stroke-dasharray: 5 5; }
+  .dot { fill: #9a3b2e; }
+  .dot2 { fill: #1f5f6b; }
+  .labelbox { fill: #fffdf9; opacity: 0.86; }
+  .label { paint-order: stroke; stroke: #fffdf9; stroke-width: 4px; stroke-linejoin: round; }
+</style>
+<rect class="bg" x="0" y="0" width="800" height="420"/><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8a8177"/></marker><marker id="arrowT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f5f6b"/></marker></defs><ellipse class="curve" cx="400" cy="240" rx="235" ry="145"/><line class="dash" x1="130" y1="240" x2="670" y2="240"/><polygon points="215.0675799109307,240 584.9324200890693,240 510.32581725468435,111.9725990354556" fill="#f3e6df" opacity="0.65" stroke="none"/><line class="thin" x1="215.0675799109307" y1="240" x2="584.9324200890693" y2="240"/><line class="accent" x1="215.0675799109307" y1="240" x2="510.32581725468435" y2="111.9725990354556"/><line class="accent" x1="584.9324200890693" y1="240" x2="510.32581725468435" y2="111.9725990354556"/><circle class="dot" cx="215.0675799109307" cy="240" r="3"/><circle class="dot" cx="584.9324200890693" cy="240" r="3"/><circle class="dot" cx="510.32581725468435" cy="111.9725990354556" r="3"/><text class="math" x="215.0675799109307" y="266" text-anchor="middle">F₁</text><text class="math" x="584.9324200890693" y="266" text-anchor="middle">F₂</text><text class="math" x="520.3258172546844" y="99.9725990354556" text-anchor="start">P</text><text class="math" x="354.6966985828075" y="175.9862995177278" text-anchor="end">r₁</text><text class="math" x="555.6291186718768" y="175.9862995177278" text-anchor="start">r₂</text><text class="math" x="506.32581725468435" y="141.9725990354556" text-anchor="middle">θ</text><text class="small" x="400" y="398" text-anchor="middle">|PF₁| + |PF₂| = 2a，  |F₁F₂| = 2c</text></svg>

@@ -1,0 +1,320 @@
+<section class="part-opener" id="part1">
+  <div class="part-number">第一篇</div>
+  <h1 class="part-title">直线与圆</h1>
+  <p class="part-sub">坐标、方程与图形的最初对话</p>
+  <div class="part-rule"></div>
+  <p class="part-desc">直线是最简单的曲线，圆是最对称的曲线。把它们放在坐标系里，距离、斜率、位置关系、弦长与切线，都会变成可以计算的代数条件。这一篇是解析几何的地基，也是后面圆锥曲线联立运算的预备。</p>
+</section>
+
+<section class="chapter" id="ch1">
+  <h1>第 1 章　坐标系与直线</h1>
+
+  <p class="chapter-lead">解析几何的第一步，是把“点”和“线”翻译成数。点用有序实数对表示，直线用一个二元一次方程表示。翻译得准，后面的距离、夹角、对称才有可靠的计算基础。</p>
+
+  <h2 id="s1-1">1.1　平面直角坐标系</h2>
+
+  <div class="definition" id="def1-1">
+    <div class="box-title">定义 1.1　平面直角坐标系</div>
+    <p>在平面内取两条互相垂直的数轴，交点为原点 \(O\)，分别称为 \(x\) 轴和 \(y\) 轴。平面上任意一点 \(P\) 可以唯一地表示为有序实数对 \((x,y)\)，称为点 \(P\) 的坐标。\(x\) 轴、\(y\) 轴把平面分成四个象限，坐标轴上的点不属于任何象限。</p>
+  </div>
+
+  <p>点与坐标一一对应，是解析几何的根基。由此，平面上的图形可以看作满足某种条件的点的集合，图形问题也就转化为方程问题。</p>
+
+  <div class="formula" id="f1-1">
+    <div class="box-title">基本公式</div>
+    <p>设 \(P_1(x_1,y_1)\)，\(P_2(x_2,y_2)\)，则</p>
+    <p>\[
+    |P_1P_2|=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}.
+    \]</p>
+    <p>线段 \(P_1P_2\) 的中点 \(M\) 的坐标为</p>
+    <p>\[
+    M\left(\frac{x_1+x_2}{2},\frac{y_1+y_2}{2}\right).
+    \]</p>
+    <p>若点 \(P\) 分有向线段 \(\overrightarrow{P_1P_2}\) 的比为 \(\lambda\)，即 \(\overrightarrow{P_1P}=\lambda\overrightarrow{PP_2}\)（\(\lambda\neq -1\)），则</p>
+    <p>\[
+    P\left(\frac{x_1+\lambda x_2}{1+\lambda},\frac{y_1+\lambda y_2}{1+\lambda}\right).
+    \]</p>
+  </div>
+
+  <p>定比分点公式中，\(\lambda\) 是“有向”的比。当 \(\lambda=1\) 时得到中点；当 \(\lambda\gt 0\) 时，\(P\) 在线段 \(P_1P_2\) 内部；当 \(\lambda\lt 0\) 时，\(P\) 在线段外。这个公式在圆锥曲线的定比点差法中还会再次出现。</p>
+
+  <div class="note">
+    <div class="box-title">说明　坐标法的三个动作</div>
+    <p>（1）<strong>设点</strong>：把动点设为 \((x,y)\)，把已知点写成坐标。<br>
+    （2）<strong>翻译</strong>：把几何条件翻译成关于 \(x,y\) 的等式或不等式，例如“距离相等”翻译成两个根号相等，“垂直”翻译成斜率乘积为 \(-1\) 或向量数量积为 \(0\)。<br>
+    （3）<strong>化简</strong>：消去多余变量，得到方程；最后回到几何，检验范围与特殊点。</p>
+  </div>
+
+  <h2 id="s1-2">1.2　直线的倾斜角与斜率</h2>
+
+  <div class="definition">
+    <div class="box-title">定义 1.2　倾斜角</div>
+    <p>当直线 \(l\) 与 \(x\) 轴相交时，以 \(x\) 轴为基准，\(x\) 轴正方向与直线 \(l\) 向上的方向之间所成的角 \(\alpha\) 叫做直线 \(l\) 的倾斜角。当直线与 \(x\) 轴平行或重合时，规定 \(\alpha=0^\circ\)。因此
+    \[
+    0^\circ\leq \alpha\lt 180^\circ.
+    \]</p>
+  </div>
+
+  <div class="definition">
+    <div class="box-title">定义 1.3　斜率</div>
+    <p>当 \(\alpha\neq 90^\circ\) 时，称 \(k=\tan\alpha\) 为直线的斜率；当 \(\alpha=90^\circ\) 时，直线垂直于 \(x\) 轴，斜率不存在。</p>
+    <p>过两点 \(P_1(x_1,y_1)\)，\(P_2(x_2,y_2)\) 的直线，若 \(x_1\neq x_2\)，则
+    \[
+    k=\frac{y_2-y_1}{x_2-x_1}.
+    \]</p>
+  </div>
+
+  <figure class="figure">
+    <img src="figs/fig1-1.svg" alt="倾斜角与斜率">
+    <figcaption>图 1-1　倾斜角与斜率：锐角斜率为正，钝角斜率为负，竖直直线斜率不存在。</figcaption>
+  </figure>
+
+  <p>斜率是“直线的倾斜程度”的定量刻画。它与倾斜角的关系不是简单的正比例：在 \([0^\circ,90^\circ)\) 内，\(k\) 随 \(\alpha\) 增大而增大，取值范围是 \([0,+\infty)\)；在 \((90^\circ,180^\circ)\) 内，\(k\) 随 \(\alpha\) 增大而增大，取值范围是 \((-\infty,0)\)。因此，<strong>“倾斜角越大，斜率越大”是错的</strong>，必须分两段看。</p>
+
+  <table class="tbl">
+    <thead><tr><th>倾斜角 \(\alpha\)</th><th>斜率 \(k\)</th><th>直线特征</th></tr></thead>
+    <tbody>
+      <tr><td>\(0^\circ\)</td><td>\(0\)</td><td>水平直线</td></tr>
+      <tr><td>\(0^\circ\lt\alpha\lt90^\circ\)</td><td>\(k\gt0\)</td><td>向右上方倾斜</td></tr>
+      <tr><td>\(90^\circ\)</td><td>不存在</td><td>竖直直线</td></tr>
+      <tr><td>\(90^\circ\lt\alpha\lt180^\circ\)</td><td>\(k\lt0\)</td><td>向右下方倾斜</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <div class="box-title">说明　方向向量与斜率</div>
+    <p>若直线的一个方向向量为 \((a,b)\)，且 \(a\neq 0\)，则斜率 \(k=\dfrac{b}{a}\)。特别地，\((1,k)\) 是斜率为 \(k\) 的直线的一个方向向量。若直线的法向量为 \((A,B)\)，则直线的一个方向向量可取 \((B,-A)\)，斜率 \(k=-\dfrac{A}{B}\)（\(B\neq 0\)）。</p>
+  </div>
+
+  <h2 id="s1-3">1.3　直线方程的 五种形式</h2>
+
+  <p>同一条直线可以有不同的写法。选择哪种形式，取决于已知条件和后续计算的需要。</p>
+
+  <table class="tbl">
+    <thead><tr><th>名称</th><th>方程</th><th>适用条件</th><th>局限</th></tr></thead>
+    <tbody>
+      <tr><td>点斜式</td><td>\(y-y_0=k(x-x_0)\)</td><td>已知一点与斜率</td><td>不含竖直直线</td></tr>
+      <tr><td>斜截式</td><td>\(y=kx+b\)</td><td>已知斜率与 \(y\) 轴截距</td><td>不含竖直直线</td></tr>
+      <tr><td>两点式</td><td>\(\dfrac{y-y_1}{y_2-y_1}=\dfrac{x-x_1}{x_2-x_1}\)</td><td>已知两点</td><td>不含水平、竖直直线</td></tr>
+      <tr><td>截距式</td><td>\(\dfrac{x}{a}+\dfrac{y}{b}=1\)</td><td>已知两坐标轴上的截距</td><td>\(a,b\neq 0\)，不含过原点或与坐标轴平行的直线</td></tr>
+      <tr><td>一般式</td><td>\(Ax+By+C=0\)</td><td>所有直线</td><td>需满足 \(A^2+B^2\neq 0\)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="warning">
+    <div class="box-title">易错　截距不是距离</div>
+    <p>直线在 \(x\) 轴上的截距是它与 \(x\) 轴交点的横坐标，在 \(y\) 轴上的截距是它与 \(y\) 轴交点的纵坐标。截距可以是正数、负数，也可以是 \(0\)；而“距离”非负。题目说“在两坐标轴上的截距相等”时，要包括都等于 \(0\) 的情形，不能直接设 \(\dfrac{x}{a}+\dfrac{y}{a}=1\) 而漏掉过原点的直线。</p>
+  </div>
+
+  <div class="formula">
+    <div class="box-title">一般式的几个基本量</div>
+    <p>对于直线 \(Ax+By+C=0\)（\(A^2+B^2\neq 0\)）：</p>
+    <p>斜率（\(B\neq 0\)）为 \(k=-\dfrac{A}{B}\)；一个法向量为 \((A,B)\)；一个方向向量为 \((B,-A)\)。</p>
+    <p>在 \(x\) 轴上的截距（\(A\neq 0\)）为 \(-\dfrac{C}{A}\)；在 \(y\) 轴上的截距（\(B\neq 0\)）为 \(-\dfrac{C}{B}\)。</p>
+  </div>
+
+  <div class="extension">
+    <div class="box-title">拓展　直线的参数方程</div>
+    <p>过点 \(P_0(x_0,y_0)\)、倾斜角为 \(\alpha\) 的直线可写成</p>
+    <p>\[
+    \begin{cases}
+    x=x_0+t\cos\alpha,\\
+    y=y_0+t\sin\alpha,
+    \end{cases}\qquad t\in\mathbb R.
+    \]</p>
+    <p>其中 \(|t|\) 表示点 \(P(x,y)\) 到 \(P_0\) 的距离，\(t\) 的符号表示方向。这个形式在处理“直线上两点间的距离”“定点到动点的有向距离”时非常方便。</p>
+  </div>
+
+  <h2 id="s1-4">1.4　两条直线的位置关系</h2>
+
+  <div class="theorem">
+    <div class="box-title">定理 1.1　平行、垂直与相交</div>
+    <p>设两条直线
+    \[
+    l_1:A_1x+B_1y+C_1=0,\qquad l_2:A_2x+B_2y+C_2=0.
+    \]</p>
+    <p>（1）<strong>平行</strong>：\(l_1\parallel l_2\) 的充要条件是
+    \[
+    A_1B_2-A_2B_1=0
+    \]
+    且两直线不重合。若用斜截式 \(l_1:y=k_1x+b_1\)，\(l_2:y=k_2x+b_2\)，则 \(l_1\parallel l_2\Leftrightarrow k_1=k_2\) 且 \(b_1\neq b_2\)。</p>
+    <p>（2）<strong>垂直</strong>：\(l_1\perp l_2\) 的充要条件是
+    \[
+    A_1A_2+B_1B_2=0.
+    \]
+    若两条直线的斜率都存在，则等价于 \(k_1k_2=-1\)；若一条竖直、一条水平，也垂直。</p>
+    <p>（3）<strong>相交</strong>：\(A_1B_2-A_2B_1\neq 0\) 时，两直线有唯一交点，交点坐标是方程组的解。</p>
+  </div>
+
+  <div class="note">
+    <div class="box-title">说明　平行的完整判断</div>
+    <p>用一般式判断平行时，\(A_1B_2-A_2B_1=0\) 只说明方向相同或相反，还可能是同一条直线。必须再排除重合：若 \(A_1B_2-A_2B_1=0\)，再看 \(A_1C_2-A_2C_1\) 与 \(B_1C_2-B_2C_1\) 是否至少有一个不为 \(0\)。更稳妥的做法是：先由 \(A_1B_2=A_2B_1\) 得到参数，再代回检验两直线是否重合。</p>
+  </div>
+
+  <div class="formula">
+    <div class="box-title">夹角与到角</div>
+    <p>两条斜率都存在且不垂直的直线，夹角 \(\theta\in\left(0,\dfrac{\pi}{2}\right]\) 满足</p>
+    <p>\[
+    \tan\theta=\left|\frac{k_2-k_1}{1+k_1k_2}\right|.
+    \]</p>
+    <p>若已知方向向量 \(\vec v_1,\vec v_2\)，则</p>
+    <p>\[
+    \cos\theta=\frac{|\vec v_1\cdot\vec v_2|}{|\vec v_1||\vec v_2|}.
+    \]</p>
+  </div>
+
+  <h2 id="s1-5">1.5　距离公式</h2>
+
+  <div class="formula">
+    <div class="box-title">点到直线的距离</div>
+    <p>点 \(P(x_0,y_0)\) 到直线 \(Ax+By+C=0\) 的距离为</p>
+    <p>\[
+    d=\frac{|Ax_0+By_0+C|}{\sqrt{A^2+B^2}}.
+    \]</p>
+    <p>两条平行直线 \(Ax+By+C_1=0\) 与 \(Ax+By+C_2=0\) 之间的距离为</p>
+    <p>\[
+    d=\frac{|C_1-C_2|}{\sqrt{A^2+B^2}}.
+    \]</p>
+  </div>
+
+  <p>使用平行线距离公式前，必须把两条直线化成 \(x,y\) 系数完全相同的标准形式。例如 \(2x+4y+1=0\) 与 \(x+2y-3=0\) 不能直接相减，应先把第二条乘以 \(2\)，得到 \(2x+4y-6=0\)，再用公式。</p>
+
+  <div class="note">
+    <div class="box-title">说明　距离公式的几何来源</div>
+    <p>点 \(P\) 到直线的距离，等于向量 \(\overrightarrow{QP}\) 在直线法向量方向上的投影长度，其中 \(Q\) 是直线上任意一点。取 \(Q\) 后，投影为 \(\dfrac{|(A,B)\cdot\overrightarrow{QP}|}{\sqrt{A^2+B^2}}\)，化简即得上述公式。理解这一点，可以避免把分子写成 \(Ax_0+By_0\) 而漏掉常数项。</p>
+  </div>
+
+  <h2 id="s1-6">1.6　对称问题</h2>
+
+  <p>对称是解析几何中最能体现“坐标翻译”的部分。核心只有两条：<strong>垂直</strong>与<strong>中点</strong>。</p>
+
+  <div class="formula">
+    <div class="box-title">点关于点的对称</div>
+    <p>点 \(P(x_0,y_0)\) 关于点 \(M(a,b)\) 的对称点为</p>
+    <p>\[
+    P'(2a-x_0,\,2b-y_0).
+    \]</p>
+  </div>
+
+  <div class="formula">
+    <div class="box-title">点关于直线的对称</div>
+    <p>点 \(P(x_0,y_0)\) 关于直线 \(l:Ax+By+C=0\) 的对称点为 \(P'(x',y')\)，则</p>
+    <p>\[
+    \begin{cases}
+    A\cdot\dfrac{x_0+x'}{2}+B\cdot\dfrac{y_0+y'}{2}+C=0,\\[6pt]
+    \dfrac{y'-y_0}{x'-x_0}\cdot\left(-\dfrac{A}{B}\right)=-1\quad(B\neq 0).
+    \end{cases}
+    \]</p>
+    <p>更便于记忆的向量形式是：设 \(d=\dfrac{Ax_0+By_0+C}{A^2+B^2}\)，则</p>
+    <p>\[
+    P'=(x_0-2Ad,\;y_0-2Bd).
+    \]</p>
+  </div>
+
+  <figure class="figure">
+    <img src="figs/fig1-2.svg" alt="点关于直线对称">
+    <figcaption>图 1-2　点关于直线对称：连线与对称轴垂直，中点在对称轴上。</figcaption>
+  </figure>
+
+  <div class="formula">
+    <div class="box-title">直线关于点、直线对称</div>
+    <p>（1）直线 \(l:Ax+By+C=0\) 关于点 \(M(x_0,y_0)\) 的对称直线，与原直线平行，方程为</p>
+    <p>\[
+    Ax+By+C'=0,\qquad C'=-2(Ax_0+By_0)-C.
+    \]</p>
+    <p>（2）直线关于直线对称，可以取原直线上两个点，分别求对称点，再由两点确定直线；也可以利用夹角相等、交点在同一直线上的条件。</p>
+  </div>
+
+  <div class="note">
+    <div class="box-title">说明　光学反射与最短路径</div>
+    <p>光线反射问题通常转化为对称问题：把点 \(P\) 关于镜面直线对称到 \(P'\)，则入射光线与反射光线的路径长度等于 \(P'\) 到终点的直线距离。求“将军饮马”型最短路径时，核心也是把折线通过对称拉直。</p>
+  </div>
+
+  <h2 id="s1-7">1.7　直线系</h2>
+
+  <div class="definition">
+    <div class="box-title">定义 1.4　直线系</div>
+    <p>具有某种共同性质的直线的集合，叫做直线系。它的方程通常含有一个参数，参数取不同值时得到不同的直线。</p>
+  </div>
+
+  <div class="formula">
+    <div class="box-title">三种常用直线系</div>
+    <p>（1）<strong>过两直线交点</strong>：若 \(l_1:A_1x+B_1y+C_1=0\)，\(l_2:A_2x+B_2y+C_2=0\) 相交，则过它们交点的直线系可设为</p>
+    <p>\[
+    A_1x+B_1y+C_1+\lambda(A_2x+B_2y+C_2)=0.
+    \]</p>
+    <p>该形式不含 \(l_2\) 本身；若需要包含 \(l_2\)，可改用 \(\lambda(A_1x+B_1y+C_1)+\mu(A_2x+B_2y+C_2)=0\)。</p>
+    <p>（2）<strong>平行系</strong>：与 \(Ax+By+C=0\) 平行的直线系为</p>
+    <p>\[
+    Ax+By+\lambda=0\quad(\lambda\neq C).
+    \]</p>
+    <p>（3）<strong>垂直系</strong>：与 \(Ax+By+C=0\) 垂直的直线系为</p>
+    <p>\[
+    Bx-Ay+\lambda=0.
+    \]</p>
+  </div>
+
+  <div class="method">
+    <div class="box-title">方法　证明动直线过定点</div>
+    <p>把含参数的直线方程按参数整理成</p>
+    <p>\[
+    f(x,y)+\lambda g(x,y)=0.
+    \]</p>
+    <p>要使它对任意 \(\lambda\) 都成立，必须有</p>
+    <p>\[
+    f(x,y)=0,\qquad g(x,y)=0.
+    \]</p>
+    <p>解这个方程组，得到的点就是动直线恒过的定点。若方程组无解，则动直线可能是一组平行线，不存在公共定点。</p>
+  </div>
+
+  <h2 id="s1-8">1.8　三角形的坐标表示</h2>
+
+  <div class="formula">
+    <div class="box-title">面积公式</div>
+    <p>设 \(A(x_1,y_1)\)，\(B(x_2,y_2)\)，\(C(x_3,y_3)\)，则</p>
+    <p>\[
+    S_{\triangle ABC}=\frac12\left|x_1(y_2-y_3)+x_2(y_3-y_1)+x_3(y_1-y_2)\right|.
+    \]</p>
+    <p>若以 \(AB\) 为底，则</p>
+    <p>\[
+    S_{\triangle ABC}=\frac12|AB|\cdot d(C,AB).
+    \]</p>
+  </div>
+
+  <div class="formula">
+    <div class="box-title">重心与中线</div>
+    <p>三角形 \(ABC\) 的重心 \(G\) 的坐标为</p>
+    <p>\[
+    G\left(\frac{x_1+x_2+x_3}{3},\frac{y_1+y_2+y_3}{3}\right).
+    \]</p>
+    <p>重心到顶点的距离与到对边中点的距离之比为 \(2:1\)。</p>
+  </div>
+
+  <div class="note">
+    <div class="box-title">说明　三点共线的坐标判定</div>
+    <p>\(A,B,C\) 三点共线，等价于</p>
+    <p>\[
+    (x_2-x_1)(y_3-y_1)-(x_3-x_1)(y_2-y_1)=0,
+    \]</p>
+    <p>也等价于 \(\overrightarrow{AB}\) 与 \(\overrightarrow{AC}\) 共线，或三角形面积为 \(0\)。</p>
+  </div>
+
+  <h2 id="s1-9">1.9　易错点与小结</h2>
+
+  <div class="warning">
+    <div class="box-title">本章易错清单</div>
+    <ol class="tight">
+      <li><strong>设直线漏掉竖直情况。</strong>设 \(y=kx+m\) 时，竖直直线 \(x=x_0\) 不在其中；若题目可能涉及，应单独讨论或改用 \(x=my+t\)。</li>
+      <li><strong>平行判断漏掉重合。</strong>\(A_1B_2=A_2B_1\) 只是方向相同，必须再排除重合。</li>
+      <li><strong>截距与距离混淆。</strong>截距可负、可零；距离非负。</li>
+      <li><strong>距离公式漏绝对值或漏常数项。</strong>分子是 \(|Ax_0+By_0+C|\)，不是 \(Ax_0+By_0\)。</li>
+      <li><strong>对称公式符号写反。</strong>点关于直线的对称点，沿着法向量方向“走两倍投影”，即 \(P'=P-2d(A,B)\)。</li>
+      <li><strong>倾斜角与斜率单调性误判。</strong>斜率在 \([0^\circ,90^\circ)\) 和 \((90^\circ,180^\circ)\) 内分别递增，但整体不单调。</li>
+    </ol>
+  </div>
+
+  <div class="summary">
+    <div class="box-title">本章小结</div>
+    <p>直线部分的主线可以概括为：<strong>一个角（倾斜角）→ 一个数（斜率）→ 一个方程（五种形式）→ 两组关系（位置与距离）→ 两类变换（对称与直线系）</strong>。后续学习圆和圆锥曲线时，直线始终是“辅助线”和“联立对象”，所以这一章的计算必须熟练、符号必须准确。</p>
+  </div>
+</section>

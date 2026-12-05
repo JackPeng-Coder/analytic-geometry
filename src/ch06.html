@@ -1,0 +1,167 @@
+<section class="chapter" id="ch6">
+  <h1>第 6 章　圆锥曲线的统一定义与内在联系</h1>
+
+  <p class="chapter-lead">椭圆、双曲线、抛物线并不是三个孤立的对象。用“到定点的距离与到定直线的距离之比”这一句话，可以把它们统一起来；用离心率 \(e\) 的大小，可以把它们区分开来。理解这层统一，很多公式就不再需要死记。</p>
+
+  <h2 id="s6-1">6.1　第二定义与准线</h2>
+
+  <div class="definition">
+    <div class="box-title">定义 6.1　圆锥曲线的统一定义</div>
+    <p>平面内到定点 \(F\) 的距离与到定直线 \(l\)（\(F\notin l\)）的距离之比等于常数 \(e\) 的点的轨迹，叫做圆锥曲线。</p>
+    <p>\[
+    \frac{|PF|}{d(P,l)}=e.
+    \]</p>
+    <p>其中 \(F\) 是焦点，\(l\) 是相应的准线，\(e\) 是离心率。</p>
+    <p>当 \(0\lt e\lt1\) 时，轨迹是椭圆；当 \(e=1\) 时，轨迹是抛物线；当 \(e\gt1\) 时，轨迹是双曲线。</p>
+  </div>
+
+  <div class="formula">
+    <div class="box-title">三种曲线的准线</div>
+    <p>椭圆 \(\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1\)：准线为</p>
+    <p>\[
+    x=\pm\frac{a^2}{c}.
+    \]</p>
+    <p>双曲线 \(\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1\)：准线为</p>
+    <p>\[
+    x=\pm\frac{a^2}{c}.
+    \]</p>
+    <p>抛物线 \(y^2=2px\)：准线为</p>
+    <p>\[
+    x=-\frac p2.
+    \]</p>
+    <p>焦点与相应的准线是一一对应的：左焦点配左准线，右焦点配右准线；抛物线的焦点与准线也一一对应。</p>
+  </div>
+
+  <figure class="figure">
+    <img src="figs/fig6-1.svg" alt="圆锥曲线的统一定义">
+    <figcaption>图 6-1　统一定义：\(e\lt1\) 为椭圆，\(e=1\) 为抛物线，\(e\gt1\) 为双曲线。</figcaption>
+  </figure>
+
+  <div class="note">
+    <div class="box-title">说明　第二定义与焦半径</div>
+    <p>第二定义是焦半径公式的来源。以椭圆右焦点 \(F_2(c,0)\)、右准线 \(x=\dfrac{a^2}{c}\) 为例，设 \(P(x_0,y_0)\)，则</p>
+    <p>\[
+    \frac{|PF_2|}{\frac{a^2}{c}-x_0}=e
+    \Longrightarrow |PF_2|=e\left(\frac{a^2}{c}-x_0\right)=a-ex_0.
+    \]</p>
+    <p>同理可得左焦半径 \(a+ex_0\)。双曲线的焦半径也可以用同样的方式推导，只是要加上绝对值。</p>
+  </div>
+
+  <h2 id="s6-2">6.2　极坐标统一方程</h2>
+
+  <div class="formula">
+    <div class="box-title">圆锥曲线的极坐标方程</div>
+    <p>以焦点 \(F\) 为极点，以垂直于准线、指向曲线开口方向的方向为极轴，建立极坐标系，则圆锥曲线可统一写成</p>
+    <p>\[
+    \rho=\frac{ep}{1-e\cos\theta}.
+    \]</p>
+    <p>其中 \(p\) 是焦点到相应准线的距离（焦准距）：椭圆、双曲线 \(p=\dfrac{b^2}{c}\)，抛物线 \(p\) 就是标准方程中的 \(p\)。</p>
+  </div>
+
+  <div class="note">
+    <div class="box-title">说明　极坐标方程的用法</div>
+    <p>过焦点的弦的两个端点对应极角 \(\theta\) 与 \(\theta+\pi\)，所以弦长为</p>
+    <p>\[
+    |AB|=\frac{ep}{1-e\cos\theta}+\frac{ep}{1+e\cos\theta}
+    =\frac{2ep}{1-e^2\cos^2\theta}.
+    \]</p>
+    <p>当 \(e=1\) 时，得到抛物线的 \(\dfrac{2p}{\sin^2\theta}\)；当 \(0\lt e\lt1\) 时，得到椭圆的焦点弦长；当 \(e\gt1\) 时，得到双曲线同支焦点弦长（异支时要取绝对值并改变分母符号）。一个公式，三种曲线，差别只在 \(e\)。</p>
+  </div>
+
+  <h2 id="s6-3">6.3　三种圆锥曲线的对照</h2>
+
+  <table class="tbl">
+    <thead><tr><th>项目</th><th>椭圆</th><th>双曲线</th><th>抛物线</th></tr></thead>
+    <tbody>
+      <tr><td>第一定义</td><td>\(|PF_1|+|PF_2|=2a\)</td><td>\(||PF_1|-|PF_2||=2a\)</td><td>\(|PF|=d(P,l)\)</td></tr>
+      <tr><td>标准方程</td><td>\(\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\)</td><td>\(\frac{x^2}{a^2}-\frac{y^2}{b^2}=1\)</td><td>\(y^2=2px\)</td></tr>
+      <tr><td>\(a,b,c\)</td><td>\(c^2=a^2-b^2\)</td><td>\(c^2=a^2+b^2\)</td><td>—</td></tr>
+      <tr><td>离心率</td><td>\(0\lt e\lt1\)</td><td>\(e\gt1\)</td><td>\(e=1\)</td></tr>
+      <tr><td>准线</td><td>\(x=\pm\frac{a^2}{c}\)</td><td>\(x=\pm\frac{a^2}{c}\)</td><td>\(x=-\frac p2\)</td></tr>
+      <tr><td>通径</td><td>\(\frac{2b^2}{a}\)</td><td>\(\frac{2b^2}{a}\)</td><td>\(2p\)</td></tr>
+      <tr><td>焦点三角形面积</td><td>\(b^2\tan\frac\theta2\)</td><td>\(b^2\cot\frac\theta2\)</td><td>—</td></tr>
+      <tr><td>中点弦</td><td>\(k_{AB}k_{OM}=e^2-1\lt0\)</td><td>\(k_{AB}k_{OM}=e^2-1\gt0\)</td><td>\(k_{AB}=\frac{p}{y_0}\)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <div class="box-title">说明　抛物线中点弦</div>
+    <p>设 \(y^2=2px\) 的弦 \(AB\) 中点为 \(M(x_0,y_0)\)，则</p>
+    <p>\[
+    k_{AB}=\frac{p}{y_0}\quad(y_0\neq0).
+    \]</p>
+    <p>这个结论由点差法得到：\(y_1^2-y_2^2=2p(x_1-x_2)\)，即 \((y_1-y_2)(y_1+y_2)=2p(x_1-x_2)\)，所以 \(k_{AB}=\dfrac{2p}{y_1+y_2}=\dfrac{p}{y_0}\)。</p>
+  </div>
+
+  <h2 id="s6-4">6.4　离心率的几何意义与求法</h2>
+
+  <div class="formula">
+    <div class="box-title">离心率的基本关系</div>
+    <p>椭圆：</p>
+    <p>\[
+    e=\frac ca=\sqrt{1-\frac{b^2}{a^2}}.
+    \]</p>
+    <p>双曲线：</p>
+    <p>\[
+    e=\frac ca=\sqrt{1+\frac{b^2}{a^2}}.
+    \]</p>
+    <p>抛物线：\(e=1\)。</p>
+  </div>
+
+  <div class="method">
+    <div class="box-title">方法　求离心率的四条路径</div>
+    <p>（1）<strong>定义法</strong>：直接找 \(a,c\)，算 \(e=\dfrac ca\)。</p>
+    <p>（2）<strong>方程法</strong>：根据几何条件列出关于 \(a,b,c\) 的齐次方程，化为 \(e\) 的方程求解。</p>
+    <p>（3）<strong>焦点三角形法</strong>：利用椭圆的 \(b^2\tan\dfrac\theta2\)、双曲线的 \(b^2\cot\dfrac\theta2\)，结合定义与余弦定理。</p>
+    <p>（4）<strong>中点弦/第三定义法</strong>：由 \(k_1k_2=e^2-1\) 直接求 \(e\)。</p>
+  </div>
+
+  <div class="note">
+    <div class="box-title">说明　离心率的范围</div>
+    <p>椭圆中，若焦点三角形存在直角，则 \(e\geq\dfrac{\sqrt2}{2}\)；若焦点三角形为等边三角形，则 \(e=\dfrac12\)；若椭圆上存在点使 \(\angle F_1PF_2=120^\circ\)，则 \(e\geq\dfrac{\sqrt3}{2}\)。这些结论都可以由 \(\sin\dfrac\theta2\leq e\) 推出。</p>
+    <p>双曲线中，\(e\gt1\)；等轴双曲线 \(e=\sqrt2\)；若两条渐近线的夹角为 \(60^\circ\)，则 \(e=2\) 或 \(e=\dfrac{2}{\sqrt3}\)（取决于 \(60^\circ\) 是两条渐近线的锐角还是钝角）。</p>
+  </div>
+
+  <h2 id="s6-5">6.5　光学性质的统一表述</h2>
+
+  <table class="tbl">
+    <thead><tr><th>曲线</th><th>光学性质</th></tr></thead>
+    <tbody>
+      <tr><td>椭圆</td><td>从一个焦点发出的光线，经椭圆反射后经过另一个焦点</td></tr>
+      <tr><td>双曲线</td><td>从一个焦点发出的光线，经双曲线反射后，反射光线的反向延长线经过另一个焦点</td></tr>
+      <tr><td>抛物线</td><td>从焦点发出的光线，经抛物线反射后平行于对称轴；反之，平行于对称轴的光线反射后经过焦点</td></tr>
+    </tbody>
+  </table>
+
+  <p>三种光学性质可以统一理解为：圆锥曲线在任意一点处的切线，与两条焦半径（或焦半径与对称轴方向）成等角。用“入射角等于反射角”翻译，就得到上述结论。</p>
+
+  <h2 id="s6-6">6.6　圆锥曲线与圆</h2>
+
+  <div class="formula">
+    <div class="box-title">焦点弦为直径的圆与准线</div>
+    <p>（1）椭圆：以焦点弦为直径的圆与相应准线<strong>相离</strong>；</p>
+    <p>（2）双曲线：以焦点弦为直径的圆与相应准线<strong>相交</strong>；</p>
+    <p>（3）抛物线：以焦点弦为直径的圆与准线<strong>相切</strong>。</p>
+    <p>这三种位置关系，是三种曲线“离心率大小”的几何体现。</p>
+  </div>
+
+  <div class="formula">
+    <div class="box-title">蒙日圆与阿波罗尼斯圆</div>
+    <p>（1）椭圆 \(\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1\) 的蒙日圆：\(x^2+y^2=a^2+b^2\)。</p>
+    <p>（2）双曲线 \(\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1\) 的蒙日圆：\(x^2+y^2=a^2-b^2\)（仅 \(a\gt b\) 时为实圆）。</p>
+    <p>（3）抛物线的蒙日圆退化为准线：两条互相垂直的切线交点在该抛物线的准线上。</p>
+    <p>（4）阿波罗尼斯圆：到两定点距离之比为定值的点的轨迹，是圆；它是“隐圆”模型中最常用的一种。</p>
+  </div>
+
+  <div class="extension">
+    <div class="box-title">拓展　焦点在切线上的射影</div>
+    <p>椭圆或双曲线的焦点在任意切线上的射影，轨迹是以原点为圆心、\(a\) 为半径的圆；抛物线的焦点在切线上的射影，轨迹是过顶点且垂直于对称轴的直线（即抛物线顶点处的切线）。这个结论在求轨迹、证明定值时偶尔出现。</p>
+  </div>
+
+  <h2 id="s6-7">6.7　小结</h2>
+
+  <div class="summary">
+    <div class="box-title">本章小结</div>
+    <p>统一定义的价值，在于把三种曲线放进同一个框架：<strong>一个焦点、一条准线、一个离心率</strong>。椭圆是 \(e\lt1\)，双曲线是 \(e\gt1\)，抛物线是 \(e=1\)。焦半径、焦点弦、极坐标方程都可以从这个框架推出。学习时，先记“统一”，再记“差异”，比孤立地背三套公式更可靠。</p>
+  </div>
+</section>

@@ -1,0 +1,118 @@
+<section class="cover" id="cover">
+  <div class="cover-grid"></div>
+  <svg class="cover-art" viewBox="0 0 800 1000" aria-hidden="true">
+    <defs>
+      <linearGradient id="coverGlow" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#d9a441" stop-opacity="0.9"/>
+        <stop offset="1" stop-color="#9a3b2e" stop-opacity="0.65"/>
+      </linearGradient>
+      <filter id="softGlow"><feGaussianBlur stdDeviation="2.2"/></filter>
+    </defs>
+    <g fill="none" stroke="url(#coverGlow)" stroke-width="1.2" opacity="0.9">
+      <ellipse cx="560" cy="330" rx="250" ry="150" transform="rotate(-18 560 330)"/>
+      <ellipse cx="560" cy="330" rx="250" ry="150" transform="rotate(42 560 330)" opacity="0.45"/>
+      <path d="M 120 760 Q 360 520 700 690" stroke-width="1.6"/>
+      <path d="M 180 820 Q 420 600 740 760" opacity="0.5"/>
+      <path d="M 260 250 Q 430 520 250 760" opacity="0.35"/>
+    </g>
+    <g fill="#d9a441">
+      <circle cx="560" cy="180" r="3"/><circle cx="310" cy="330" r="2.4"/>
+      <circle cx="690" cy="690" r="2.4"/><circle cx="250" cy="760" r="2.4"/>
+      <circle cx="120" cy="760" r="2.2"/><circle cx="700" cy="330" r="2.2"/>
+    </g>
+    <g stroke="#d9a441" stroke-width="0.8" opacity="0.45">
+      <line x1="560" y1="130" x2="560" y2="530"/>
+      <line x1="310" y1="330" x2="810" y2="330"/>
+      <line x1="120" y1="760" x2="700" y2="690"/>
+    </g>
+    <text x="560" y="335" text-anchor="middle" fill="#f4ede2" opacity="0.12" font-size="220" font-family="Georgia, serif">e</text>
+  </svg>
+  <div class="cover-inner">
+    <div class="cover-kicker">GAOKAO MATHEMATICS · ANALYTIC GEOMETRY</div>
+    <h1 class="cover-title">高考数学<br><span>解析几何</span>知识手册</h1>
+    <div class="cover-subtitle">直线 · 圆 · 圆锥曲线</div>
+    <div class="cover-line"></div>
+    <div class="cover-desc">定义、方程、性质、二级结论与解题模型<br>一本可以通读、也可以随时查阅的知识手册</div>
+    <div class="cover-meta">
+      <span>2026</span>
+      <span>知识整理 · 方法索引</span>
+    </div>
+  </div>
+</section>
+
+<section class="frontmatter" id="preface">
+  <h1 class="fm-title">前言</h1>
+  <p class="lead">解析几何是高中数学里“算”与“想”结合得最紧的一块内容。它用坐标把几何对象变成方程，又用方程反过来研究图形的形状、位置与变化。高考对这一板块的考查，既看基础概念是否清楚，也看能否在复杂的代数运算中保持方向感。</p>
+  <p>这本手册把高中解析几何的知识整理成一条完整的线索：先是直线与圆，再是椭圆、双曲线、抛物线，最后是轨迹、联立、定点定值、最值范围等综合方法。写作时尽量做到三件事：</p>
+  <ul class="plain-list">
+    <li><strong>概念说清楚。</strong>每个定义都交代条件、适用范围和几何意义，避免只记结论。</li>
+    <li><strong>公式能推导。</strong>核心公式给出推导思路或关键步骤，知道它从哪里来，才不容易用错。</li>
+    <li><strong>方法成体系。</strong>把“设线、联立、韦达、弦长、面积、定点、定值”串成一套可执行的流程，并标出常见陷阱。</li>
+  </ul>
+  <p>书中用不同样式区分内容的性质：<span class="tag tag-def">定义</span>是概念的起点；<span class="tag tag-thm">定理</span>是必须掌握的基本结论；<span class="tag tag-formula">公式</span>是高频计算工具；<span class="tag tag-note">说明</span>补充理解与用法；<span class="tag tag-warn">易错</span>提示最容易失分的地方；<span class="tag tag-ext">拓展</span>则是学有余力时可以掌握的进阶内容。</p>
+  <p>这本手册不配置习题。它更像一张地图：先把路认清，再去做题，才不会在题海里绕圈。建议第一遍通读，建立框架；第二遍按专题查阅，把常用结论与自己容易忘的公式做成自己的索引；考前只看目录、速查表和易错清单。</p>
+  <div class="signature">
+    <p>编者</p>
+    <p>2026 年 12 月</p>
+  </div>
+</section>
+
+<section class="frontmatter" id="guide">
+  <h1 class="fm-title">阅读指南</h1>
+  <h2>本书的结构</h2>
+  <table class="tbl">
+    <thead><tr><th>篇章</th><th>内容</th><th>阅读重点</th></tr></thead>
+    <tbody>
+      <tr><td>第一篇</td><td>直线与圆</td><td>斜率与方程、位置关系、弦长与切线、圆系与隐圆</td></tr>
+      <tr><td>第二篇</td><td>圆锥曲线</td><td>定义与标准方程、几何性质、焦半径与焦点弦、焦点三角形</td></tr>
+      <tr><td>第三篇</td><td>方法与模型</td><td>轨迹、联立、韦达、弦长面积、定点定值、最值范围</td></tr>
+      <tr><td>附录</td><td>速查与索引</td><td>公式表、结论索引、符号表、考情与复习建议</td></tr>
+    </tbody>
+  </table>
+  <h2>符号约定</h2>
+  <table class="tbl">
+    <thead><tr><th>符号</th><th>含义</th></tr></thead>
+    <tbody>
+      <tr><td>\(k\)</td><td>直线的斜率；倾斜角 \(\alpha\neq 90^\circ\) 时 \(k=\tan\alpha\)</td></tr>
+      <tr><td>\(d\)</td><td>点到直线的距离，或两圆圆心距；具体语境中会说明</td></tr>
+      <tr><td>\(r\)</td><td>圆的半径；圆锥曲线中另用 \(r_1,r_2\) 表示焦半径</td></tr>
+      <tr><td>\(a,b,c\)</td><td>椭圆/双曲线的半长轴、半短轴（半实轴、半虚轴）、半焦距</td></tr>
+      <tr><td>\(e\)</td><td>离心率，\(e=\dfrac{c}{a}\)；椭圆 \(0\lt e\lt 1\)，双曲线 \(e\gt 1\)，抛物线 \(e=1\)</td></tr>
+      <tr><td>\(p\)</td><td>抛物线焦点到准线的距离；焦准距</td></tr>
+      <tr><td>\(\Delta\)</td><td>一元二次方程的判别式；联立后 \(\Delta\gt 0\) 表示有两个不同实根</td></tr>
+      <tr><td>\(F_1,F_2\)</td><td>椭圆的左、右焦点，或双曲线的左、右焦点</td></tr>
+      <tr><td>\(O\)</td><td>坐标原点，或圆锥曲线的中心</td></tr>
+    </tbody>
+  </table>
+  <div class="note">
+    <p><strong>关于“二级结论”。</strong>书中把常用的派生结论单独标出，并尽量给出推导线索。它们适合在选择题、填空题中提高速度；在解答题中，如果直接使用，应当先写出关键依据，或快速补一行证明，避免“用结论代替过程”。</p>
+  </div>
+  <div class="warning">
+    <p><strong>关于“斜率不存在”。</strong>这是解析几何第一大失分点。凡设 \(y=kx+m\)，都要先想：直线会不会竖直？如果会，是否需要单独讨论，或者改用 \(x=my+t\)。书中在相关位置都会提醒。</p>
+  </div>
+
+  <h2 id="s-guide-2">三条复习路径</h2>
+  <table class="tbl">
+    <thead><tr><th>阶段</th><th>目标</th><th>建议做法</th></tr></thead>
+    <tbody>
+      <tr><td>建立框架</td><td>知道每一章有什么、公式从哪里来</td><td>通读第一篇、第二篇，自己画一张“直线—圆—三种圆锥曲线”的结构图</td></tr>
+      <tr><td>专题突破</td><td>把方法练成流程</td><td>按第三篇的专题逐个整理：轨迹、联立、弦长面积、定点定值、最值范围</td></tr>
+      <tr><td>考前回看</td><td>减少遗忘与低级错误</td><td>只看目录、附录 A 的公式表、每章“易错清单”，把不熟的结论抄成一页纸</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="s-guide-3">怎样使用二级结论</h2>
+  <p>二级结论不是“跳过思考”的理由，而是“已经想清楚之后”的加速器。建议按三步使用：先判断适用条件，再确认符号与焦点位置，最后在解答题中补一句关键依据。遇到焦点在 \(y\) 轴、双曲线两支、抛物线开口方向不同等情况，尤其要重新核对公式，不能把 \(x\) 型结论直接搬到 \(y\) 型上。</p>
+
+  <h2 id="s-guide-4">三个习惯</h2>
+  <ol class="tight">
+    <li><strong>先画图，再设参。</strong>图形能告诉你焦点在哪、直线大致什么斜率、需不需要分类。</li>
+    <li><strong>设线先问斜率。</strong>看到“过某点的直线”，先判断竖直情况；看到“直线与曲线交于两点”，先写 \(\Delta\gt0\)。</li>
+    <li><strong>算完回看范围。</strong>圆锥曲线的点有范围，参数有范围，斜率有范围；最后一步用图形或定义检验，往往能发现增根。</li>
+  </ol>
+</section>
+
+<section class="toc-page" id="toc">
+  <h1 class="fm-title">目录</h1>
+  <!--TOC-->
+</section>

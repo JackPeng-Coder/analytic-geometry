@@ -1,0 +1,351 @@
+<section class="chapter" id="ch4">
+  <h1>第 4 章　双曲线</h1>
+
+  <p class="chapter-lead">双曲线是椭圆的“镜像兄弟”：把距离之和换成距离之差的绝对值，把 \(c^2=a^2-b^2\) 换成 \(c^2=a^2+b^2\)，就得到了它。但双曲线多了渐近线、两支、同支与异支焦点弦等新问题，不能把椭圆结论简单照搬。</p>
+
+  <h2 id="s4-1">4.1　定义与标准方程</h2>
+
+  <div class="definition">
+    <div class="box-title">定义 4.1　双曲线</div>
+    <p>平面内与两个定点 \(F_1,F_2\) 的距离之差的绝对值等于非零常数 \(2a\)，且 \(0\lt2a\lt|F_1F_2|\) 的点的轨迹叫做双曲线。两个定点叫做焦点，\(|F_1F_2|=2c\) 叫做焦距。</p>
+    <p>用集合语言表示：</p>
+    <p>\[
+    \{P\mid ||PF_1|-|PF_2||=2a,\ 0\lt2a\lt2c\}.
+    \]</p>
+  </div>
+
+  <p>注意三点：</p>
+  <ul class="tight">
+    <li>是“差的绝对值”，不是“差”；若去掉绝对值，得到的只是双曲线的一支。</li>
+    <li>必须 \(2a\lt2c\)。若 \(2a=2c\)，轨迹是两条射线；若 \(2a\gt2c\)，轨迹不存在。</li>
+    <li>若 \(2a=0\)，轨迹是线段 \(F_1F_2\) 的垂直平分线，不是双曲线。</li>
+  </ul>
+
+  <div class="formula">
+    <div class="box-title">双曲线的标准方程</div>
+    <p>焦点在 \(x\) 轴上：</p>
+    <p>\[
+    \frac{x^2}{a^2}-\frac{y^2}{b^2}=1\quad(a\gt0,\ b\gt0),
+    \]</p>
+    <p>焦点为 \((\pm c,0)\)，且</p>
+    <p>\[
+    c^2=a^2+b^2.
+    \]</p>
+    <p>焦点在 \(y\) 轴上：</p>
+    <p>\[
+    \frac{y^2}{a^2}-\frac{x^2}{b^2}=1\quad(a\gt0,\ b\gt0),
+    \]</p>
+    <p>焦点为 \((0,\pm c)\)，同样有 \(c^2=a^2+b^2\)。</p>
+  </div>
+
+  <div class="note">
+    <div class="box-title">说明　与椭圆的对照</div>
+    <table class="tbl compact">
+      <thead><tr><th>项目</th><th>椭圆</th><th>双曲线</th></tr></thead>
+      <tbody>
+        <tr><td>定义</td><td>\(|PF_1|+|PF_2|=2a\)</td><td>\(||PF_1|-|PF_2||=2a\)</td></tr>
+        <tr><td>\(a,b,c\) 关系</td><td>\(c^2=a^2-b^2\)</td><td>\(c^2=a^2+b^2\)</td></tr>
+        <tr><td>离心率</td><td>\(0\lt e\lt1\)</td><td>\(e\gt1\)</td></tr>
+        <tr><td>焦点三角形面积</td><td>\(b^2\tan\frac\theta2\)</td><td>\(b^2\cot\frac\theta2\)</td></tr>
+        <tr><td>图形</td><td>封闭、有界</td><td>两支、无界</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="s4-2">4.2　几何性质与渐近线</h2>
+
+  <p>以 \(\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1\) 为例。</p>
+
+  <figure class="figure">
+    <img src="figs/fig4-1.svg" alt="双曲线的几何性质">
+    <figcaption>图 4-1　双曲线的两支、顶点、焦点与渐近线。</figcaption>
+  </figure>
+
+  <table class="tbl">
+    <thead><tr><th>性质</th><th>内容</th></tr></thead>
+    <tbody>
+      <tr><td>范围</td><td>\(x\leq-a\) 或 \(x\geq a\)，\(y\in\mathbb R\)</td></tr>
+      <tr><td>对称性</td><td>关于 \(x\) 轴、\(y\) 轴、原点对称</td></tr>
+      <tr><td>顶点</td><td>\((\pm a,0)\)</td></tr>
+      <tr><td>实轴、虚轴</td><td>实轴长 \(2a\)，虚轴长 \(2b\)</td></tr>
+      <tr><td>焦点</td><td>\((\pm c,0)\)，\(c^2=a^2+b^2\)</td></tr>
+      <tr><td>离心率</td><td>\(e=\dfrac ca=\sqrt{1+\dfrac{b^2}{a^2}}\gt1\)</td></tr>
+      <tr><td>渐近线</td><td>\(y=\pm\dfrac ba x\)，即 \(\dfrac xa\pm\dfrac yb=0\)</td></tr>
+      <tr><td>准线</td><td>\(x=\pm\dfrac{a^2}{c}\)（拓展）</td></tr>
+      <tr><td>通径</td><td>过焦点且垂直于实轴的弦，长 \(\dfrac{2b^2}{a}\)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="formula">
+    <div class="box-title">渐近线的三种写法</div>
+    <p>（1）方程法：把双曲线方程右边的 \(1\) 换成 \(0\)，得</p>
+    <p>\[
+    \frac{x^2}{a^2}-\frac{y^2}{b^2}=0
+    \Longleftrightarrow y=\pm\frac ba x.
+    \]</p>
+    <p>（2）因式分解：\(\left(\dfrac xa-\dfrac yb\right)\left(\dfrac xa+\dfrac yb\right)=0\)。</p>
+    <p>（3）焦点在 \(y\) 轴时，渐近线为 \(y=\pm\dfrac ab x\)。记忆时抓住“实轴在哪个轴，渐近线斜率的分母就是哪个轴对应的 \(a\)”。</p>
+  </div>
+
+  <div class="note">
+    <div class="box-title">说明　离心率与开口</div>
+    <p>由 \(e=\sqrt{1+\dfrac{b^2}{a^2}}\) 可知，\(e\) 越大，\(\dfrac ba\) 越大，渐近线越“陡”，双曲线开口越大。反之，\(e\) 越接近 \(1\)，\(\dfrac ba\) 越小，开口越窄。</p>
+    <p>当 \(a=b\) 时，双曲线称为等轴双曲线，此时 \(e=\sqrt2\)，渐近线为 \(y=\pm x\)，两条渐近线互相垂直。</p>
+  </div>
+
+  <div class="formula">
+    <div class="box-title">焦点到渐近线的距离</div>
+    <p>焦点 \((c,0)\) 到渐近线 \(bx-ay=0\) 的距离为</p>
+    <p>\[
+    d=\frac{|bc|}{\sqrt{a^2+b^2}}=b.
+    \]</p>
+    <p>焦点在渐近线上的射影到原点的距离为 \(a\)。这两个结论在求离心率、判断渐近线位置时经常出现。</p>
+  </div>
+
+  <h2 id="s4-3">4.3　焦半径与焦点弦</h2>
+
+  <div class="formula">
+    <div class="box-title">焦半径公式（坐标式）</div>
+    <p>设 \(P(x_0,y_0)\) 在双曲线 \(\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1\) 上，焦点为 \(F_1(-c,0)\)、\(F_2(c,0)\)。</p>
+    <p>若 \(P\) 在右支（\(x_0\geq a\)）：</p>
+    <p>\[
+    |PF_1|=a+ex_0,\qquad |PF_2|=ex_0-a.
+    \]</p>
+    <p>若 \(P\) 在左支（\(x_0\leq-a\)）：</p>
+    <p>\[
+    |PF_1|=-(a+ex_0),\qquad |PF_2|=a-ex_0.
+    \]</p>
+    <p>统一写法：</p>
+    <p>\[
+    |PF_1|=|a+ex_0|,\qquad |PF_2|=|a-ex_0|.
+    \]</p>
+  </div>
+
+  <div class="warning">
+    <div class="box-title">易错　双曲线焦半径的符号</div>
+    <p>椭圆中 \(a\pm ex_0\) 恒为正；双曲线中 \(ex_0-a\) 在右支可能为负，必须加绝对值或先判断点在哪一支。做题时先看 \(x_0\) 的范围，再选公式，不要直接套椭圆的“左加右减”。</p>
+  </div>
+
+  <div class="formula">
+    <div class="box-title">焦点弦（倾斜角式）</div>
+    <p>设过焦点的弦所在直线倾斜角为 \(\theta\)，焦准距 \(p=\dfrac{b^2}{c}\)。</p>
+    <p><strong>同支焦点弦</strong>（两端在同一支）：</p>
+    <p>\[
+    |AB|=\frac{2ab^2}{a^2-c^2\cos^2\theta},
+    \qquad a^2\gt c^2\cos^2\theta.
+    \]</p>
+    <p><strong>异支焦点弦</strong>（两端分别在两支）：</p>
+    <p>\[
+    |AB|=\frac{2ab^2}{c^2\cos^2\theta-a^2},
+    \qquad c^2\cos^2\theta\gt a^2.
+    \]</p>
+    <p>同支时还有</p>
+    <p>\[
+    \frac{1}{|AF|}+\frac{1}{|BF|}=\frac{2a}{b^2}.
+    \]</p>
+  </div>
+
+  <div class="note">
+    <div class="box-title">说明　同支与异支怎么判断</div>
+    <p>比较 \(|\cos\theta|\) 与 \(\dfrac ac=\dfrac1e\)：</p>
+    <p>若 \(|\cos\theta|\lt\dfrac1e\)，直线比渐近线更“陡”，与同一支有两个交点；若 \(|\cos\theta|\gt\dfrac1e\)，直线比渐近线更“平”，与两支各有一个交点。</p>
+    <p>临界情形 \(|\cos\theta|=\dfrac1e\) 时，直线与渐近线平行，与双曲线只有一个交点，不能构成焦点弦。</p>
+  </div>
+
+  <div class="formula">
+    <div class="box-title">最短焦点弦</div>
+    <p>双曲线的焦点弦中，最短弦长并不总是通径。比较实轴长 \(2a\) 与通径长 \(\dfrac{2b^2}{a}\)：</p>
+    <p>\[
+    \min\left\{2a,\frac{2b^2}{a}\right\}.
+    \]</p>
+    <p>当 \(e\gt\sqrt2\) 时，实轴最短；当 \(e=\sqrt2\) 时，两者相等；当 \(1\lt e\lt\sqrt2\) 时，通径最短。这一点与椭圆“通径恒最短”不同。</p>
+  </div>
+
+  <h2 id="s4-4">4.4　焦点三角形与内切圆</h2>
+
+  <div class="theorem">
+    <div class="box-title">定理 4.1　双曲线焦点三角形</div>
+    <p>设 \(P\) 为双曲线上异于实轴端点的点，\(\theta=\angle F_1PF_2\)，则</p>
+    <p>（1）面积：</p>
+    <p>\[
+    S_{\triangle PF_1F_2}=b^2\cot\frac{\theta}{2}
+    =\frac{b^2}{\tan\frac{\theta}{2}}.
+    \]</p>
+    <p>（2）两焦半径之积：</p>
+    <p>\[
+    |PF_1|\cdot|PF_2|=\frac{2b^2}{1-\cos\theta}.
+    \]</p>
+    <p>（3）当 \(\theta=90^\circ\) 时，\(S=b^2\)。</p>
+  </div>
+
+  <figure class="figure">
+    <img src="figs/fig4-2.svg" alt="双曲线焦点三角形内切圆">
+    <figcaption>图 4-2　双曲线焦点三角形的内切圆与 \(x\) 轴相切于顶点。</figcaption>
+  </figure>
+
+  <div class="theorem">
+    <div class="box-title">定理 4.2　内切圆与顶点</div>
+    <p>双曲线 \(\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1\) 的焦点三角形 \(PF_1F_2\) 的内切圆与 \(x\) 轴相切于双曲线的顶点：</p>
+    <p>若 \(P\) 在右支，切点为右顶点 \((a,0)\)，内切圆圆心横坐标为 \(a\)；若 \(P\) 在左支，切点为左顶点 \((-a,0)\)，圆心横坐标为 \(-a\)。</p>
+  </div>
+
+  <div class="note">
+    <div class="box-title">说明　内切圆结论的用法</div>
+    <p>遇到“内切圆与 \(x\) 轴相切”“内心横坐标”“切线长”等问题，先定位切点在顶点，再把切线长与双曲线定义联立。这个结论可以把复杂的内心坐标问题转化为 \(a,c\) 的关系。</p>
+  </div>
+
+  <h2 id="s4-5">4.5　中点弦与第三定义</h2>
+
+  <div class="theorem">
+    <div class="box-title">定理 4.3　双曲线的中点弦</div>
+    <p>设 \(A,B\) 是双曲线 \(\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1\) 上不同的两点，\(M(x_0,y_0)\) 是弦 \(AB\) 的中点，且 \(AB,OM\) 的斜率都存在且不为 \(0\)，则</p>
+    <p>\[
+    k_{AB}\cdot k_{OM}=\frac{b^2}{a^2}=e^2-1.
+    \]</p>
+  </div>
+
+  <div class="warning">
+    <div class="box-title">易错　双曲线中点弦可能不存在</div>
+    <p>双曲线不是凸封闭曲线，点 \(M\) 必须在“能作弦”的区域。由点差法求出的直线，可能只与双曲线的一支相交、与渐近线平行，甚至没有两个交点。因此，双曲线中点弦问题求出斜率后，必须联立检验 \(\Delta\gt0\)，并确认两个交点确实存在。</p>
+  </div>
+
+  <div class="theorem">
+    <div class="box-title">定理 4.4　双曲线的第三定义</div>
+    <p>设 \(A,B\) 是双曲线上关于原点对称的两点，\(P\) 是双曲线上异于 \(A,B\) 的任意一点，且 \(PA,PB\) 的斜率都存在，则</p>
+    <p>\[
+    k_{PA}\cdot k_{PB}=\frac{b^2}{a^2}=e^2-1.
+    \]</p>
+    <p>特别地，若 \(A,B\) 是实轴端点 \((\pm a,0)\)，则 \(k_{PA}k_{PB}=\dfrac{b^2}{a^2}\)。</p>
+  </div>
+
+  <h2 id="s4-6">4.6　双曲线与直线的位置关系</h2>
+
+  <div class="formula">
+    <div class="box-title">联立与交点个数</div>
+    <p>设直线 \(y=kx+m\) 与双曲线 \(\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1\) 联立，消去 \(y\) 得</p>
+    <p>\[
+    (b^2-a^2k^2)x^2-2a^2kmx-a^2(m^2+b^2)=0.
+    \]</p>
+    <p>判别式：</p>
+    <p>\[
+    \Delta=4a^2b^2(m^2+b^2-a^2k^2).
+    \]</p>
+    <p>需要分三种情形：</p>
+    <p>（1）\(b^2-a^2k^2=0\)，即 \(k=\pm\dfrac ba\)：直线与渐近线平行，方程退化，最多一个交点。</p>
+    <p>（2）\(b^2-a^2k^2\neq0\)，\(\Delta\gt0\)：有两个交点，可能在同支，也可能在异支。</p>
+    <p>（3）\(\Delta=0\)：直线与双曲线相切（只有一个公共点，但不是“交点个数为1”的全部情形）。</p>
+  </div>
+
+  <div class="note">
+    <div class="box-title">说明　“一个公共点”不等于“相切”</div>
+    <p>对双曲线，直线与渐近线平行时，只有一个公共点，但不相切；相切时也只有一个公共点。因此，题目说“直线与双曲线只有一个公共点”时，必须同时考虑“与渐近线平行”和“相切”两种情况，不能只令 \(\Delta=0\)。</p>
+  </div>
+
+  <div class="formula">
+    <div class="box-title">弦长公式</div>
+    <p>当 \(b^2-a^2k^2\neq0\) 且 \(\Delta\gt0\) 时，</p>
+    <p>\[
+    |AB|=\frac{2ab\sqrt{1+k^2}\sqrt{m^2+b^2-a^2k^2}}{|b^2-a^2k^2|}.
+    \]</p>
+    <p>中点坐标：</p>
+    <p>\[
+    x_0=\frac{a^2km}{b^2-a^2k^2},\qquad
+    y_0=\frac{b^2m}{b^2-a^2k^2}.
+    \]</p>
+  </div>
+
+  <h2 id="s4-7">4.7　共轭、共渐近线、共焦点</h2>
+
+  <div class="formula">
+    <div class="box-title">共渐近线双曲线系</div>
+    <p>与 \(\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1\) 有相同渐近线的双曲线系为</p>
+    <p>\[
+    \frac{x^2}{a^2}-\frac{y^2}{b^2}=\lambda\quad(\lambda\neq0).
+    \]</p>
+    <p>当 \(\lambda\gt0\) 时，焦点在 \(x\) 轴上；当 \(\lambda\lt0\) 时，焦点在 \(y\) 轴上。这个设法可以避免重复求渐近线。</p>
+  </div>
+
+  <div class="formula">
+    <div class="box-title">共轭双曲线</div>
+    <p>双曲线 \(\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1\) 与 \(\dfrac{y^2}{b^2}-\dfrac{x^2}{a^2}=1\) 互为共轭双曲线。它们有相同的渐近线，四个焦点共圆。</p>
+    <p>若它们的离心率分别为 \(e_1,e_2\)，则</p>
+    <p>\[
+    \frac{1}{e_1^2}+\frac{1}{e_2^2}=1.
+    \]</p>
+  </div>
+
+  <div class="formula">
+    <div class="box-title">共焦点双曲线系</div>
+    <p>与 \(\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1\) 共焦点的双曲线系可设为</p>
+    <p>\[
+    \frac{x^2}{a^2+\lambda}-\frac{y^2}{b^2-\lambda}=1
+    \quad(a^2+\lambda\gt0,\ b^2-\lambda\gt0).
+    \]</p>
+    <p>共焦点意味着 \(c^2=(a^2+\lambda)+(b^2-\lambda)=a^2+b^2\) 不变。</p>
+  </div>
+
+  <div class="note">
+    <div class="box-title">说明　椭圆与双曲线共焦点</div>
+    <p>若椭圆 \(\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1\) 与双曲线 \(\dfrac{x^2}{m^2}-\dfrac{y^2}{n^2}=1\) 共焦点，则</p>
+    <p>\[
+    a^2-b^2=m^2+n^2=c^2.
+    \]</p>
+    <p>公共点 \(P\) 满足椭圆定义与双曲线定义，联立可得 \(|PF_1|=a+m\)、\(|PF_2|=a-m\)（或交换）。这是“共焦点”综合题的常用突破口。</p>
+  </div>
+
+  <h2 id="s4-8">4.8　常用结论与模型</h2>
+
+  <div class="formula">
+    <div class="box-title">双曲线中的“三个定值”</div>
+    <p>（1）中点弦：\(k_{AB}k_{OM}=e^2-1=\dfrac{b^2}{a^2}\)；</p>
+    <p>（2）中心弦：\(k_{PA}k_{PB}=e^2-1=\dfrac{b^2}{a^2}\)；</p>
+    <p>（3）同支焦点弦：\(\dfrac1{|AF|}+\dfrac1{|BF|}=\dfrac{2a}{b^2}\)。</p>
+    <p>与椭圆对照：椭圆是 \(e^2-1=-\dfrac{b^2}{a^2}\)，双曲线是 \(e^2-1=+\dfrac{b^2}{a^2}\)。符号差别来自 \(c^2=a^2\pm b^2\)。</p>
+  </div>
+
+  <div class="extension">
+    <div class="box-title">拓展　双曲线的光学性质</div>
+    <p>从双曲线的一个焦点发出的光线，经过双曲线反射后，反射光线的反向延长线经过另一个焦点。它与椭圆的“反射光线经过另一焦点”不同：双曲线是“反向延长线经过另一焦点”。</p>
+  </div>
+
+  <div class="extension">
+    <div class="box-title">拓展　双曲线的蒙日圆</div>
+    <p>双曲线 \(\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1\) 的两条互相垂直的切线交点轨迹为</p>
+    <p>\[
+    x^2+y^2=a^2-b^2,
+    \]</p>
+    <p>但仅当 \(a\gt b\) 时才是实圆；当 \(a=b\) 时退化为原点；当 \(a\lt b\) 时无实轨迹。</p>
+  </div>
+
+  <div class="formula">
+    <div class="box-title">参数方程</div>
+    <p>双曲线 \(\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1\) 的参数方程可写为</p>
+    <p>\[
+    \begin{cases}
+    x=a\sec\theta,\\
+    y=b\tan\theta,
+    \end{cases}\qquad \theta\in\left(-\frac\pi2,\frac\pi2\right)\cup\left(\frac\pi2,\frac{3\pi}2\right).
+    \]</p>
+    <p>也可以写成 \(x=\dfrac a{\cos\theta}\)，\(y=b\tan\theta\)。在高考中，双曲线参数方程使用频率低于椭圆和抛物线，了解即可。</p>
+  </div>
+
+  <h2 id="s4-9">4.9　易错点与小结</h2>
+
+  <div class="warning">
+    <div class="box-title">本章易错清单</div>
+    <ol class="tight">
+      <li><strong>忘记绝对值。</strong>定义是“距离之差的绝对值”，去掉绝对值只剩一支。</li>
+      <li><strong>把 \(c^2=a^2-b^2\) 套到双曲线。</strong>双曲线是 \(c^2=a^2+b^2\)，所以 \(c\gt a\)，\(e\gt1\)。</li>
+      <li><strong>渐近线斜率写反。</strong>\(x\) 型双曲线的渐近线是 \(y=\pm\dfrac ba x\)，不是 \(\pm\dfrac ab x\)。</li>
+      <li><strong>焦半径不加绝对值。</strong>右支的 \(|PF_2|=ex_0-a\) 可能为负，必须用 \(|a-ex_0|\) 或先判断位置。</li>
+      <li><strong>“一个公共点”只考虑相切。</strong>还要考虑直线与渐近线平行的情况。</li>
+      <li><strong>焦点三角形面积用 \(\tan\)。</strong>双曲线是 \(b^2\cot\dfrac\theta2\)，与椭圆相反。</li>
+      <li><strong>中点弦不检验。</strong>双曲线中点弦可能不存在，必须验证 \(\Delta\gt0\) 和两支位置。</li>
+    </ol>
+  </div>
+
+  <div class="summary">
+    <div class="box-title">本章小结</div>
+    <p>双曲线的学习要抓住“<strong>两支 + 渐近线</strong>”这两个新特征。定义、标准方程、\(a,b,c,e\) 的关系是基础；渐近线决定了图形的开口和直线与曲线的交点个数；焦点弦要分同支、异支；焦点三角形面积是 \(b^2\cot\dfrac\theta2\)。把双曲线与椭圆逐条对照，既容易记，也不容易混。</p>
+  </div>
+</section>

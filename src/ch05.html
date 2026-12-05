@@ -1,0 +1,315 @@
+<section class="chapter" id="ch5">
+  <h1>第 5 章　抛物线</h1>
+
+  <p class="chapter-lead">抛物线只有一条对称轴、一个焦点、一条准线，却拥有最丰富的“焦点弦”性质。它的定义最简洁：到焦点的距离等于到准线的距离。很多抛物线问题，只要把这句话翻译成“焦半径 = 到准线的距离”，就会突然变简单。</p>
+
+  <h2 id="s5-1">5.1　定义与标准方程</h2>
+
+  <div class="definition">
+    <div class="box-title">定义 5.1　抛物线</div>
+    <p>平面内与一个定点 \(F\) 和一条定直线 \(l\)（\(F\notin l\)）的距离相等的点的轨迹叫做抛物线。定点 \(F\) 叫做焦点，定直线 \(l\) 叫做准线。</p>
+    <p>用集合语言表示：</p>
+    <p>\[
+    \{P\mid |PF|=d(P,l)\}.
+    \]</p>
+  </div>
+
+  <p>抛物线是离心率 \(e=1\) 的圆锥曲线。它的定义中，焦点到准线的距离 \(p\) 是一个核心参数，称为焦准距。</p>
+
+  <figure class="figure">
+    <img src="figs/fig5-1.svg" alt="抛物线的定义">
+    <figcaption>图 5-1　抛物线定义：\(|PF|\) 等于点 \(P\) 到准线的距离。</figcaption>
+  </figure>
+
+  <div class="formula">
+    <div class="box-title">抛物线的四种标准方程</div>
+    <table class="tbl compact">
+      <thead><tr><th>方程</th><th>开口</th><th>焦点</th><th>准线</th><th>范围</th></tr></thead>
+      <tbody>
+        <tr><td>\(y^2=2px\)</td><td>向右</td><td>\(\left(\dfrac p2,0\right)\)</td><td>\(x=-\dfrac p2\)</td><td>\(x\geq0\)</td></tr>
+        <tr><td>\(y^2=-2px\)</td><td>向左</td><td>\(\left(-\dfrac p2,0\right)\)</td><td>\(x=\dfrac p2\)</td><td>\(x\leq0\)</td></tr>
+        <tr><td>\(x^2=2py\)</td><td>向上</td><td>\(\left(0,\dfrac p2\right)\)</td><td>\(y=-\dfrac p2\)</td><td>\(y\geq0\)</td></tr>
+        <tr><td>\(x^2=-2py\)</td><td>向下</td><td>\(\left(0,-\dfrac p2\right)\)</td><td>\(y=\dfrac p2\)</td><td>\(y\leq0\)</td></tr>
+      </tbody>
+    </table>
+    <p>其中 \(p\gt0\)。四种形式中，\(p\) 的几何意义都是“焦点到准线的距离”。</p>
+  </div>
+
+  <figure class="figure">
+    <img src="figs/fig5-2.svg" alt="抛物线的四种标准方程">
+    <figcaption>图 5-2　抛物线的四种标准方程与开口方向。</figcaption>
+  </figure>
+
+  <div class="note">
+    <div class="box-title">说明　一次项决定焦点位置</div>
+    <p>标准方程中，一次项是 \(x\) 还是 \(y\)，决定焦点在 \(x\) 轴还是 \(y\) 轴；一次项系数的正负，决定开口方向。例如 \(y^2=2px\) 中一次项是 \(x\)，焦点在 \(x\) 轴正半轴，开口向右；\(x^2=-2py\) 中一次项是 \(y\)，系数为负，焦点在 \(y\) 轴负半轴，开口向下。</p>
+  </div>
+
+  <div class="note">
+    <div class="box-title">说明　二次函数也是抛物线</div>
+    <p>二次函数 \(y=ax^2+bx+c\)（\(a\neq0\)）的图象是抛物线。配方后可化为</p>
+    <p>\[
+    \left(x+\frac b{2a}\right)^2=\frac1a\left(y+\frac{4ac-b^2}{4a}\right),
+    \]</p>
+    <p>它属于 \(x^2=2py\) 型（或开口向下），焦点、准线可以通过平移得到。高考中常把“抛物线的定义”与“二次函数的最值”结合考查。</p>
+  </div>
+
+  <h2 id="s5-2">5.2　几何性质</h2>
+
+  <p>以 \(y^2=2px\)（\(p\gt0\)）为例：</p>
+
+  <table class="tbl">
+    <thead><tr><th>性质</th><th>内容</th></tr></thead>
+    <tbody>
+      <tr><td>范围</td><td>\(x\geq0\)，\(y\in\mathbb R\)</td></tr>
+      <tr><td>对称性</td><td>关于 \(x\) 轴对称，没有对称中心</td></tr>
+      <tr><td>顶点</td><td>\((0,0)\)</td></tr>
+      <tr><td>焦点</td><td>\(\left(\dfrac p2,0\right)\)</td></tr>
+      <tr><td>准线</td><td>\(x=-\dfrac p2\)</td></tr>
+      <tr><td>离心率</td><td>\(e=1\)</td></tr>
+      <tr><td>通径</td><td>过焦点且垂直于对称轴的弦，长 \(2p\)</td></tr>
+      <tr><td>焦半径</td><td>\(|PF|=x_0+\dfrac p2\)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="formula">
+    <div class="box-title">焦半径的三种写法</div>
+    <p>设 \(P(x_0,y_0)\) 在 \(y^2=2px\) 上，焦点 \(F\left(\dfrac p2,0\right)\)，准线 \(x=-\dfrac p2\)。</p>
+    <p>（1）坐标式：</p>
+    <p>\[
+    |PF|=x_0+\frac p2.
+    \]</p>
+    <p>（2）定义式：\(|PF|=d(P,l)=x_0+\dfrac p2\)。</p>
+    <p>（3）倾斜角式：若直线 \(PF\) 的倾斜角为 \(\theta\)，则</p>
+    <p>\[
+    |PF|=\frac{p}{1-\cos\theta}.
+    \]</p>
+    <p>若焦点在 \(y\) 轴，公式相应改为 \(|PF|=y_0+\dfrac p2\) 或 \(\dfrac{p}{1-\sin\theta}\)。</p>
+  </div>
+
+  <h2 id="s5-3">5.3　焦半径与焦点弦</h2>
+
+  <p>抛物线的高考价值，很大程度上集中在焦点弦。设 \(AB\) 是过 \(y^2=2px\) 焦点 \(F\) 的弦，\(A(x_1,y_1)\)、\(B(x_2,y_2)\)，直线倾斜角为 \(\theta\)。</p>
+
+  <figure class="figure">
+    <img src="figs/fig5-3.svg" alt="抛物线的焦点弦">
+    <figcaption>图 5-3　抛物线焦点弦：\(|AB|=x_1+x_2+p\)。</figcaption>
+  </figure>
+
+  <div class="theorem">
+    <div class="box-title">定理 5.1　抛物线焦点弦</div>
+    <p>（1）端点坐标关系：</p>
+    <p>\[
+    x_1x_2=\frac{p^2}{4},\qquad y_1y_2=-p^2.
+    \]</p>
+    <p>（2）弦长：</p>
+    <p>\[
+    |AB|=x_1+x_2+p=\frac{2p}{\sin^2\theta}.
+    \]</p>
+    <p>（3）焦半径：</p>
+    <p>\[
+    |AF|=\frac{p}{1-\cos\theta},\qquad
+    |BF|=\frac{p}{1+\cos\theta}.
+    \]</p>
+    <p>（4）倒数和：</p>
+    <p>\[
+    \frac{1}{|AF|}+\frac{1}{|BF|}=\frac2p.
+    \]</p>
+    <p>（5）三角形面积：</p>
+    <p>\[
+    S_{\triangle AOB}=\frac{p^2}{2\sin\theta}.
+    \]</p>
+  </div>
+
+  <div class="formula">
+    <div class="box-title">焦比公式</div>
+    <p>若 \(\dfrac{|AF|}{|BF|}=\lambda\)，则</p>
+    <p>\[
+    \cos\theta=\frac{\lambda-1}{\lambda+1}.
+    \]</p>
+    <p>并且</p>
+    <p>\[
+    |AF|=\frac{(\lambda+1)p}{2},\qquad
+    |BF|=\frac{(\lambda+1)p}{2\lambda}.
+    \]</p>
+  </div>
+
+  <div class="note">
+    <div class="box-title">说明　通径最短</div>
+    <p>由 \(|AB|=\dfrac{2p}{\sin^2\theta}\)，当 \(\sin^2\theta=1\)，即弦垂直于对称轴时，弦长最短，为 \(2p\)。这就是抛物线的通径。过焦点的弦中，通径最短；没有最长弦（当 \(\theta\to0\) 时，弦长趋于无穷）。</p>
+  </div>
+
+  <div class="formula">
+    <div class="box-title">抛物线参数方程与点参数</div>
+    <p>\(y^2=2px\) 上一点可设为</p>
+    <p>\[
+    (2pt^2,\ 2pt)\quad(t\in\mathbb R).
+    \]</p>
+    <p>过该点的切线方程为</p>
+    <p>\[
+    x-2ty+2pt^2=0,
+    \]</p>
+    <p>即切线斜率为 \(\dfrac1{2t}\)。若 \(A,B\) 对应的参数分别为 \(t_1,t_2\)，则弦 \(AB\) 的方程为</p>
+    <p>\[
+    x-(t_1+t_2)y+2pt_1t_2=0.
+    \]</p>
+    <p>当 \(AB\) 过焦点时，\(t_1t_2=-\dfrac14\)。</p>
+  </div>
+
+  <h2 id="s5-4">5.4　焦点弦的圆、切线与阿基米德三角形</h2>
+
+  <div class="theorem">
+    <div class="box-title">定理 5.2　焦点弦与圆</div>
+    <p>设 \(AB\) 是 \(y^2=2px\) 的焦点弦，\(A_1,B_1\) 分别是 \(A,B\) 在准线上的射影，则</p>
+    <p>（1）以 \(AB\) 为直径的圆与准线相切；</p>
+    <p>（2）以 \(AF\)（或 \(BF\)）为直径的圆与 \(y\) 轴相切；</p>
+    <p>（3）\(\angle A_1FB_1=90^\circ\)，即 \(A_1F\perp B_1F\)；</p>
+    <p>（4）以 \(A_1B_1\) 为直径的圆与直线 \(AB\) 相切于 \(F\)。</p>
+  </div>
+
+  <div class="theorem">
+    <div class="box-title">定理 5.3　阿基米德三角形</div>
+    <p>过抛物线焦点 \(F\) 的弦 \(AB\)，分别过 \(A,B\) 作抛物线的切线，两切线交于点 \(P\)，则</p>
+    <p>（1）\(P\) 在准线上；</p>
+    <p>（2）\(PA\perp PB\)；</p>
+    <p>（3）\(PF\perp AB\)；</p>
+    <p>（4）\(\triangle PAB\) 的面积最小值为 \(p^2\)。</p>
+  </div>
+
+  <figure class="figure">
+    <img src="figs/fig5-4.svg" alt="阿基米德三角形">
+    <figcaption>图 5-4　阿基米德三角形：焦点弦两端切线交于准线，且 \(PA\perp PB\)。</figcaption>
+  </figure>
+
+  <div class="note">
+    <div class="box-title">说明　阿基米德三角形的坐标</div>
+    <p>设 \(A(2pt_1^2,2pt_1)\)、\(B(2pt_2^2,2pt_2)\)，则两切线交点</p>
+    <p>\[
+    P\left(2pt_1t_2,\ p(t_1+t_2)\right).
+    \]</p>
+    <p>当 \(AB\) 过焦点时 \(t_1t_2=-\dfrac14\)，所以 \(P\) 的横坐标为 \(-\dfrac p2\)，即 \(P\) 在准线上。</p>
+  </div>
+
+  <div class="formula">
+    <div class="box-title">抛物线的切线方程</div>
+    <p>过 \(y^2=2px\) 上一点 \((x_0,y_0)\) 的切线：</p>
+    <p>\[
+    y_0y=p(x+x_0).
+    \]</p>
+    <p>过 \(x^2=2py\) 上一点 \((x_0,y_0)\) 的切线：</p>
+    <p>\[
+    x_0x=p(y+y_0).
+    \]</p>
+    <p>若切线斜率为 \(k\)，则 \(y^2=2px\) 的切线可设为</p>
+    <p>\[
+    y=kx+\frac{p}{2k}\quad(k\neq0).
+    \]</p>
+  </div>
+
+  <h2 id="s5-5">5.5　抛物线与直线的位置关系</h2>
+
+  <div class="formula">
+    <div class="box-title">联立与判别式</div>
+    <p>设直线 \(y=kx+m\) 与 \(y^2=2px\) 联立，消去 \(y\)：</p>
+    <p>\[
+    k^2x^2+2(km-p)x+m^2=0.
+    \]</p>
+    <p>当 \(k\neq0\) 时，判别式</p>
+    <p>\[
+    \Delta=4p(p-2km).
+    \]</p>
+    <p>\(\Delta\gt0\) 相交于两点；\(\Delta=0\) 相切；\(\Delta\lt0\) 相离。</p>
+    <p>当 \(k=0\) 时，直线平行于对称轴，与抛物线只有一个交点（除非直线就是对称轴，此时无交点或重合）。</p>
+  </div>
+
+  <div class="note">
+    <div class="box-title">说明　抛物线“一个公共点”的两种情况</div>
+    <p>与双曲线类似，抛物线与直线只有一个公共点，可能是相切，也可能是直线平行于对称轴。题目说“只有一个公共点”时，要同时考虑这两种情况。</p>
+  </div>
+
+  <div class="formula">
+    <div class="box-title">弦长公式</div>
+    <p>设直线 \(x=my+t\) 与 \(y^2=2px\) 交于 \(A,B\)，则</p>
+    <p>\[
+    y^2-2pmy-2pt=0,
+    \]</p>
+    <p>\[
+    |AB|=\sqrt{1+m^2}\,|y_1-y_2|
+    =2\sqrt{1+m^2}\sqrt{p(pm^2+2t)}.
+    \]</p>
+    <p>这种设法把 \(x\) 表示为 \(y\) 的一次函数，特别适合处理“直线可能竖直”或“焦点弦”问题。</p>
+  </div>
+
+  <div class="formula">
+    <div class="box-title">抛物线中的定点模型</div>
+    <p>设 \(A,B\) 是 \(y^2=2px\) 上两点，\(O\) 为原点。</p>
+    <p>（1）若 \(OA\perp OB\)，则弦 \(AB\) 过定点 \((2p,0)\)。</p>
+    <p>（2）若 \(A,B\) 的纵坐标满足 \(y_1y_2=-p^2\)，则 \(AB\) 过焦点 \(\left(\dfrac p2,0\right)\)。</p>
+    <p>（3）若 \(AB\) 过定点 \((2p,0)\)，则 \(OA\perp OB\)。</p>
+  </div>
+
+  <h2 id="s5-6">5.6　光学性质</h2>
+
+  <div class="theorem">
+    <div class="box-title">定理 5.4　抛物线的光学性质</div>
+    <p>从抛物线的焦点发出的光线，经过抛物线反射后，反射光线平行于抛物线的对称轴；反之，平行于对称轴入射的光线，经过抛物线反射后，反射光线经过焦点。</p>
+  </div>
+
+  <p>这个性质是探照灯、卫星接收天线、抛物面反射镜的设计基础。高考中有时会以“光学性质”为背景，实际考查的仍是焦半径、切线、对称等解析几何知识。</p>
+
+  <div class="note">
+    <div class="box-title">说明　光学性质的解析表达</div>
+    <p>设 \(P\) 在抛物线上，\(F\) 为焦点，\(PQ\) 平行于对称轴。光学性质等价于：过 \(P\) 的法线平分 \(\angle FPQ\)，或者说切线平分 \(\angle FPQ\) 的外角。用“入射角等于反射角”翻译，就可以把几何条件转化为斜率或角度关系。</p>
+  </div>
+
+  <h2 id="s5-7">5.7　常用结论与模型</h2>
+
+  <div class="formula">
+    <div class="box-title">焦点弦结论速查</div>
+    <p>对 \(y^2=2px\) 的焦点弦 \(AB\)：</p>
+    <p>\[
+    \begin{aligned}
+    &x_1x_2=\frac{p^2}{4},\quad y_1y_2=-p^2,\\
+    &|AB|=x_1+x_2+p=\frac{2p}{\sin^2\theta},\\
+    &\frac1{|AF|}+\frac1{|BF|}=\frac2p,\\
+    &S_{\triangle AOB}=\frac{p^2}{2\sin\theta}.
+    \end{aligned}
+    \]</p>
+  </div>
+
+  <div class="formula">
+    <div class="box-title">焦点弦的“三圆”</div>
+    <p>（1）以 \(AB\) 为直径的圆与准线相切；</p>
+    <p>（2）以 \(AF\) 为直径的圆与 \(y\) 轴相切；</p>
+    <p>（3）以 \(A_1B_1\) 为直径的圆与 \(AB\) 相切于 \(F\)。</p>
+    <p>这三个圆的性质，本质上是抛物线定义与直角三角形的几何表达。</p>
+  </div>
+
+  <div class="extension">
+    <div class="box-title">拓展　抛物线中的“平均性质”</div>
+    <p>设 \(A(2pt_1^2,2pt_1)\)、\(B(2pt_2^2,2pt_2)\)，则弦 \(AB\) 的斜率</p>
+    <p>\[
+    k_{AB}=\frac{1}{t_1+t_2}.
+    \]</p>
+    <p>若 \(M\) 为 \(AB\) 的中点，则 \(k_{OM}=\dfrac{t_1+t_2}{2(t_1^2+t_2^2)}\)。这些参数关系在“设点法”中非常高效，可以避开联立方程。</p>
+  </div>
+
+  <h2 id="s5-8">5.8　易错点与小结</h2>
+
+  <div class="warning">
+    <div class="box-title">本章易错清单</div>
+    <ol class="tight">
+      <li><strong>焦点坐标写成 \((p,0)\)。</strong>\(y^2=2px\) 的焦点是 \(\left(\dfrac p2,0\right)\)，准线是 \(x=-\dfrac p2\)。</li>
+      <li><strong>焦点弦公式用错开口方向。</strong>\(y^2=-2px\) 的焦半径是 \(\dfrac p2-x_0\)，不是 \(x_0+\dfrac p2\)。</li>
+      <li><strong>把“一个公共点”等同于“相切”。</strong>直线平行于对称轴时也只有一个公共点。</li>
+      <li><strong>焦点弦面积公式漏 \(\sin\theta\)。</strong>\(S_{\triangle AOB}=\dfrac{p^2}{2\sin\theta}\)，不是 \(\dfrac{p^2}{2}\)。</li>
+      <li><strong>阿基米德三角形条件记错。</strong>只有焦点弦的阿基米德三角形，顶点才在准线上；一般弦的切线交点轨迹是另一条直线。</li>
+      <li><strong>参数方程范围忽略。</strong>\(x=2pt^2\) 中 \(t\in\mathbb R\)，但 \(x\geq0\)；若抛物线开口向左，参数式要相应调整。</li>
+    </ol>
+  </div>
+
+  <div class="summary">
+    <div class="box-title">本章小结</div>
+    <p>抛物线的核心是“<strong>定义 + 焦点弦</strong>”。定义把焦半径转化为到准线的距离，焦点弦则把 \(x_1+x_2\)、\(y_1y_2\)、\(\sin\theta\) 联系在一起。记住五个焦点弦结论（坐标关系、弦长、焦半径、倒数和、面积），再掌握阿基米德三角形的三条性质，绝大多数抛物线小题都能迅速找到入口。</p>
+  </div>
+</section>

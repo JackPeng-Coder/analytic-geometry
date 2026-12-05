@@ -1,0 +1,379 @@
+<section class="chapter" id="ch2">
+  <h1>第 2 章　圆的方程</h1>
+
+  <p class="chapter-lead">圆是解析几何中最“几何”的曲线：它既有完整的代数方程，又保留了丰富的平面几何性质。解题时，能在“算”与“看”之间切换，往往比一味联立更有效。</p>
+
+  <h2 id="s2-1">2.1　圆的定义与标准方程</h2>
+
+  <div class="definition">
+    <div class="box-title">定义 2.1　圆</div>
+    <p>平面内到定点 \(C\) 的距离等于定长 \(r\)（\(r\gt 0\)）的点的集合叫做圆。定点 \(C\) 叫做圆心，定长 \(r\) 叫做半径。</p>
+  </div>
+
+  <div class="formula">
+    <div class="box-title">圆的标准方程</div>
+    <p>以 \(C(a,b)\) 为圆心、\(r\) 为半径的圆的标准方程是</p>
+    <p>\[
+    (x-a)^2+(y-b)^2=r^2.
+    \]</p>
+    <p>特别地，以原点为圆心、\(r\) 为半径的圆为</p>
+    <p>\[
+    x^2+y^2=r^2.
+    \]</p>
+  </div>
+
+  <p>标准方程直接暴露圆心和半径，适合已知圆心或需要几何直观的场合。判断点 \(P(x_0,y_0)\) 与圆的位置关系，只需比较 \((x_0-a)^2+(y_0-b)^2\) 与 \(r^2\) 的大小。</p>
+
+  <h2 id="s2-2">2.2　圆的一般方程</h2>
+
+  <div class="theorem">
+    <div class="box-title">定理 2.1　一般方程表示圆的条件</div>
+    <p>方程</p>
+    <p>\[
+    x^2+y^2+Dx+Ey+F=0
+    \]</p>
+    <p>表示圆的充要条件是</p>
+    <p>\[
+    D^2+E^2-4F\gt 0.
+    \]</p>
+    <p>此时圆心为</p>
+    <p>\[
+    \left(-\frac D2,-\frac E2\right),
+    \]</p>
+    <p>半径为</p>
+    <p>\[
+    r=\frac12\sqrt{D^2+E^2-4F}.
+    \]</p>
+  </div>
+
+  <div class="note">
+    <div class="box-title">说明　一般方程的三个层次</div>
+    <p>（1）\(D^2+E^2-4F\gt 0\)：表示圆；<br>
+    （2）\(D^2+E^2-4F=0\)：表示一个点 \(\left(-\dfrac D2,-\dfrac E2\right)\)，称为点圆；<br>
+    （3）\(D^2+E^2-4F\lt 0\)：不表示任何实图形。</p>
+    <p>题目给出“方程表示圆”时，不要忘记这个条件；求参数范围时，它经常是隐含的限制。</p>
+  </div>
+
+  <h2 id="s2-3">2.3　圆的直径式与圆系方程</h2>
+
+  <div class="formula">
+    <div class="box-title">直径式方程</div>
+    <p>以 \(A(x_1,y_1)\)、\(B(x_2,y_2)\) 为直径端点的圆，方程为</p>
+    <p>\[
+    (x-x_1)(x-x_2)+(y-y_1)(y-y_2)=0.
+    \]</p>
+    <p>它的依据是：圆上任意一点 \(P\) 满足 \(\angle APB=90^\circ\)，即 \(\overrightarrow{PA}\cdot\overrightarrow{PB}=0\)。</p>
+  </div>
+
+  <div class="formula">
+    <div class="box-title">圆系方程</div>
+    <p>（1）过直线 \(l:Ax+By+C=0\) 与圆 \(C_0:x^2+y^2+Dx+Ey+F=0\) 交点的圆系：</p>
+    <p>\[
+    x^2+y^2+Dx+Ey+F+\lambda(Ax+By+C)=0.
+    \]</p>
+    <p>（2）过两圆 \(C_1=0\)、\(C_2=0\) 交点的圆系：</p>
+    <p>\[
+    C_1+\lambda C_2=0\quad(\lambda\neq -1).
+    \]</p>
+    <p>当 \(\lambda=-1\) 时，二次项消去，得到两圆的公共弦所在直线，也称为根轴。</p>
+    <p>（3）过两定点 \(A(x_1,y_1)\)、\(B(x_2,y_2)\) 的圆系：</p>
+    <p>\[
+    (x-x_1)(x-x_2)+(y-y_1)(y-y_2)+\lambda(AB\text{ 的方程})=0.
+    \]</p>
+  </div>
+
+  <p>圆系方程的价值在于“少设一个未知数”。例如，已知圆经过一条直线与一个已知圆的交点，就可以直接设圆系，再用另一个条件确定 \(\lambda\)，不必把交点坐标解出来。</p>
+
+  <h2 id="s2-4">2.4　点、直线与圆的位置关系</h2>
+
+  <div class="formula">
+    <div class="box-title">点与圆</div>
+    <p>点 \(P(x_0,y_0)\) 与圆 \((x-a)^2+(y-b)^2=r^2\)：</p>
+    <p>\[
+    \begin{cases}
+    (x_0-a)^2+(y_0-b)^2\gt r^2, & P\text{ 在圆外},\\
+    (x_0-a)^2+(y_0-b)^2=r^2, & P\text{ 在圆上},\\
+    (x_0-a)^2+(y_0-b)^2\lt r^2, & P\text{ 在圆内}.
+    \end{cases}
+    \]</p>
+  </div>
+
+  <div class="theorem">
+    <div class="box-title">定理 2.2　直线与圆的位置关系</div>
+    <p>设圆心到直线 \(l\) 的距离为 \(d\)，圆的半径为 \(r\)，则</p>
+    <p>\[
+    \begin{cases}
+    d\lt r & \Longleftrightarrow\text{相交（两个公共点）},\\
+    d=r & \Longleftrightarrow\text{相切（一个公共点）},\\
+    d\gt r & \Longleftrightarrow\text{相离（无公共点）}.
+    \end{cases}
+    \]</p>
+    <p>代数上，联立直线与圆，消元后得到一元二次方程，其判别式 \(\Delta\) 分别对应 \(\Delta\gt 0\)、\(\Delta=0\)、\(\Delta\lt 0\)。</p>
+  </div>
+
+  <figure class="figure">
+    <img src="figs/fig2-1.svg" alt="直线与圆的三种位置关系">
+    <figcaption>图 2-1　直线与圆的三种位置关系：相离、相切、相交。</figcaption>
+  </figure>
+
+  <div class="note">
+    <div class="box-title">说明　优先用几何法</div>
+    <p>判断直线与圆的位置关系，优先比较圆心到直线的距离 \(d\) 与半径 \(r\)。几何法计算量小，而且能直接看出临界状态。代数法适合需要求交点坐标或证明一般性结论的场合。</p>
+  </div>
+
+  <div class="method">
+    <div class="box-title">方法　含参直线与圆恒相交</div>
+    <p>若含参数的直线恒过圆内一定点，则它与圆必有两个交点。解题时先整理直线方程，求出定点，再判断定点与圆的位置关系。这是处理“恒成立”“总有公共点”问题的常用思路。</p>
+  </div>
+
+  <h2 id="s2-5">2.5　弦长与垂径定理</h2>
+
+  <div class="theorem">
+    <div class="box-title">定理 2.3　垂径定理</div>
+    <p>垂直于弦的直径平分这条弦，并且平分弦所对的两条弧。反之，平分非直径弦的直径垂直于这条弦。</p>
+  </div>
+
+  <div class="formula">
+    <div class="box-title">弦长公式</div>
+    <p>设圆的半径为 \(r\)，圆心到弦所在直线的距离为 \(d\)，则弦长</p>
+    <p>\[
+    |AB|=2\sqrt{r^2-d^2}.
+    \]</p>
+    <p>若直线 \(y=kx+m\) 与圆交于 \(A(x_1,y_1)\)、\(B(x_2,y_2)\)，则</p>
+    <p>\[
+    |AB|=\sqrt{1+k^2}\,|x_1-x_2|.
+    \]</p>
+  </div>
+
+  <figure class="figure">
+    <img src="figs/fig2-2.svg" alt="垂径定理">
+    <figcaption>图 2-2　半径、弦心距与半弦构成直角三角形：\(r^2=d^2+\left(\frac{|AB|}{2}\right)^2\)。</figcaption>
+  </figure>
+
+  <div class="note">
+    <div class="box-title">说明　弦的中点</div>
+    <p>弦 \(AB\) 的中点 \(M\) 满足 \(OM\perp AB\)（\(O\) 为圆心）。因此，若已知弦的中点，可以用“圆心与中点的连线垂直于弦”求弦所在直线的斜率；若已知弦所在直线，可以设中点，用垂直关系建立方程。</p>
+  </div>
+
+  <div class="method">
+    <div class="box-title">方法　过圆内一点的弦</div>
+    <p>过圆内一点 \(P\) 的弦中，<strong>垂直于 \(OP\) 的弦最短</strong>，<strong>过圆心（即直径）的弦最长</strong>。最短弦长为 \(2\sqrt{r^2-|OP|^2}\)，最长弦长为 \(2r\)。</p>
+  </div>
+
+  <h2 id="s2-6">2.6　切线、切线长与切点弦</h2>
+
+  <div class="formula">
+    <div class="box-title">过圆上一点的切线</div>
+    <p>过圆 \(x^2+y^2=r^2\) 上一点 \(P(x_0,y_0)\) 的切线方程为</p>
+    <p>\[
+    x_0x+y_0y=r^2.
+    \]</p>
+    <p>过圆 \((x-a)^2+(y-b)^2=r^2\) 上一点 \(P(x_0,y_0)\) 的切线方程为</p>
+    <p>\[
+    (x_0-a)(x-a)+(y_0-b)(y-b)=r^2.
+    \]</p>
+    <p>过圆 \(x^2+y^2+Dx+Ey+F=0\) 上一点 \(P(x_0,y_0)\) 的切线方程为</p>
+    <p>\[
+    x_0x+y_0y+\frac D2(x+x_0)+\frac E2(y+y_0)+F=0.
+    \]</p>
+  </div>
+
+  <p>这三个公式形式统一，记忆时可以抓住“把 \(x^2\) 换成 \(x_0x\)，把 \(y^2\) 换成 \(y_0y\)，把 \(2x\) 换成 \(x+x_0\)”的替换规律。这个规律在圆锥曲线的切线方程中也会反复出现。</p>
+
+  <div class="formula">
+    <div class="box-title">过圆外一点的切线</div>
+    <p>过圆外一点 \(P(x_0,y_0)\) 作圆的切线，通常有两条。求法有两种：</p>
+    <p>（1）<strong>几何法</strong>：设切线斜率为 \(k\)，写出点斜式，令圆心到直线的距离等于半径，解出 \(k\)。若只有一个 \(k\)，说明另一条切线竖直，方程为 \(x=x_0\)。</p>
+    <p>（2）<strong>代数法</strong>：联立切线与圆，令判别式为 \(0\)。计算量通常较大，但不需要单独讨论斜率。</p>
+  </div>
+
+  <div class="formula">
+    <div class="box-title">切线长与切点弦</div>
+    <p>从圆外一点 \(P(x_0,y_0)\) 到圆 \((x-a)^2+(y-b)^2=r^2\) 的切线长为</p>
+    <p>\[
+    |PT|=\sqrt{(x_0-a)^2+(y_0-b)^2-r^2}.
+    \]</p>
+    <p>两条切线的切点分别为 \(A,B\)，则切点弦 \(AB\) 所在直线方程为</p>
+    <p>\[
+    (x_0-a)(x-a)+(y_0-b)(y-b)=r^2.
+    \]</p>
+    <p>它与“过圆上一点的切线方程”形式相同，但含义不同：点在圆上时是切线，点在圆外时是切点弦。</p>
+  </div>
+
+  <figure class="figure">
+    <img src="figs/fig2-3.svg" alt="切线长与切点弦">
+    <figcaption>图 2-3　切线长、切点弦与圆心、外点构成的直角三角形。</figcaption>
+  </figure>
+
+  <div class="note">
+    <div class="box-title">说明　切点弦长的计算</div>
+    <p>设圆心到外点 \(P\) 的距离为 \(d\)，圆的半径为 \(r\)，切线长为 \(a=\sqrt{d^2-r^2}\)，则切点弦长为</p>
+    <p>\[
+    |AB|=\frac{2ar}{d}.
+    \]</p>
+    <p>这是因为切点弦与 \(OP\) 垂直，且由等面积法可得 \(d\cdot\dfrac{|AB|}{2}=ar\)。</p>
+  </div>
+
+  <div class="warning">
+    <div class="box-title">易错　切线条数</div>
+    <p>过圆上一点有且只有一条切线；过圆外一点有两条；过圆内一点没有切线。解题前先判断点与圆的位置关系，避免把“切线不存在”算成“斜率不存在”。</p>
+  </div>
+
+  <h2 id="s2-7">2.7　圆与圆的位置关系</h2>
+
+  <div class="theorem">
+    <div class="box-title">定理 2.4　两圆的位置关系</div>
+    <p>设两圆圆心距为 \(d\)，半径分别为 \(r_1,r_2\)（\(r_1\gt r_2\)），则</p>
+    <table class="tbl compact">
+      <thead><tr><th>位置关系</th><th>条件</th><th>公共点个数</th><th>公切线条数</th></tr></thead>
+      <tbody>
+        <tr><td>外离</td><td>\(d\gt r_1+r_2\)</td><td>0</td><td>4</td></tr>
+        <tr><td>外切</td><td>\(d=r_1+r_2\)</td><td>1</td><td>3</td></tr>
+        <tr><td>相交</td><td>\(r_1-r_2\lt d\lt r_1+r_2\)</td><td>2</td><td>2</td></tr>
+        <tr><td>内切</td><td>\(d=r_1-r_2\)</td><td>1</td><td>1</td></tr>
+        <tr><td>内含</td><td>\(0\leq d\lt r_1-r_2\)</td><td>0</td><td>0</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="figure">
+    <img src="figs/fig2-4.svg" alt="圆与圆的五种位置关系">
+    <figcaption>图 2-4　圆与圆的五种位置关系及公切线条数。</figcaption>
+  </figure>
+
+  <div class="formula">
+    <div class="box-title">公共弦与根轴</div>
+    <p>若两圆相交，把两圆方程相减，消去 \(x^2+y^2\) 项，得到的直线方程就是公共弦所在直线（根轴）。公共弦长可用其中一个圆的半径与圆心到公共弦的距离计算：</p>
+    <p>\[
+    |AB|=2\sqrt{r_1^2-d_1^2}=2\sqrt{r_2^2-d_2^2}.
+    \]</p>
+  </div>
+
+  <div class="formula">
+    <div class="box-title">公切线长</div>
+    <p>两圆的外公切线长为</p>
+    <p>\[
+    \sqrt{d^2-(r_1-r_2)^2},
+    \]</p>
+    <p>内公切线长为</p>
+    <p>\[
+    \sqrt{d^2-(r_1+r_2)^2}.
+    \]</p>
+    <p>这两个公式只在根号内非负时才有几何意义，对应公切线存在的情形。</p>
+  </div>
+
+  <div class="note">
+    <div class="box-title">说明　两圆相交的几何性质</div>
+    <p>两圆相交时，连心线垂直平分公共弦；两圆相切时，连心线经过切点。涉及公共弦、公切线、圆心距的问题，优先画图，利用这两个性质，往往比联立方程更快。</p>
+  </div>
+
+  <h2 id="s2-8">2.8　圆的参数方程</h2>
+
+  <div class="formula">
+    <div class="box-title">圆的参数方程</div>
+    <p>以 \((a,b)\) 为圆心、\(r\) 为半径的圆可表示为</p>
+    <p>\[
+    \begin{cases}
+    x=a+r\cos\theta,\\
+    y=b+r\sin\theta,
+    \end{cases}\qquad \theta\in[0,2\pi).
+    \]</p>
+    <p>参数 \(\theta\) 的几何意义是圆心角。利用它可以把圆上的动点转化为三角函数，处理最值、范围、数量积等问题。</p>
+  </div>
+
+  <p>例如，求圆上一点到定直线的距离最值时，设圆上点为 \((a+r\cos\theta,b+r\sin\theta)\)，距离化为 \(A\cos\theta+B\sin\theta+C\) 的形式，再用辅助角公式求值域。这比联立方程更直接。</p>
+
+  <h2 id="s2-9">2.9　圆中的最值问题</h2>
+
+  <div class="formula">
+    <div class="box-title">四类常见最值</div>
+    <p>设圆心为 \(C\)，半径为 \(r\)，定点为 \(P\)，定直线为 \(l\)。</p>
+    <p>（1）<strong>圆上点到定点的距离</strong>：</p>
+    <p>\[
+    |PQ|_{\max}=|CP|+r,\qquad |PQ|_{\min}=\bigl||CP|-r\bigr|.
+    \]</p>
+    <p>（2）<strong>圆上点到定直线的距离</strong>：设圆心到直线的距离为 \(d\)，则</p>
+    <p>\[
+    d_{\max}=d+r,\qquad d_{\min}=|d-r|.
+    \]</p>
+    <p>（3）<strong>\(x^2+y^2\) 型</strong>：表示圆上点到原点的距离平方，范围由 \(|OC|\pm r\) 决定。</p>
+    <p>（4）<strong>\(ax+by\) 型</strong>：设圆心为 \((a_0,b_0)\)，则</p>
+    <p>\[
+    ax+by\in\bigl[aa_0+bb_0-r\sqrt{a^2+b^2},\;aa_0+bb_0+r\sqrt{a^2+b^2}\bigr].
+    \]</p>
+  </div>
+
+  <div class="method">
+    <div class="box-title">方法　斜率型最值</div>
+    <p>形如 \(\dfrac{y-y_0}{x-x_0}\) 的式子，表示点 \((x,y)\) 与定点 \((x_0,y_0)\) 连线的斜率。若 \((x,y)\) 在圆上，则斜率的最大、最小值出现在过定点的两条切线上。设切线斜率，令圆心到切线的距离等于半径，解出的两个斜率就是边界值。</p>
+  </div>
+
+  <div class="method">
+    <div class="box-title">方法　线性目标函数</div>
+    <p>形如 \(ax+by\) 的目标函数，可以看作一组平行线 \(ax+by=t\)。当这组平行线与圆相切时，\(t\) 取得最大、最小值。几何意义清楚，计算量也小。</p>
+  </div>
+
+  <h2 id="s2-10">2.10　隐圆与阿波罗尼斯圆</h2>
+
+  <p>有些题目没有直接给出圆，但动点满足的条件在代数上等价于一个圆的方程。这类“藏起来的圆”称为隐圆。识别隐圆，可以把陌生问题转化为熟悉的圆的问题。</p>
+
+  <div class="formula">
+    <div class="box-title">五种常见隐圆</div>
+    <p>（1）<strong>定点定长</strong>：\(|PA|=r\)，轨迹是以 \(A\) 为圆心、\(r\) 为半径的圆。</p>
+    <p>（2）<strong>距离平方和</strong>：\(|PA|^2+|PB|^2=\lambda\)。设 \(M\) 为 \(AB\) 中点，则</p>
+    <p>\[
+    |PM|^2=\frac{\lambda-\frac12|AB|^2}{2};
+    \]</p>
+    <p>当右边为正时，轨迹是以 \(M\) 为圆心的圆。</p>
+    <p>（3）<strong>数量积</strong>：\(\overrightarrow{PA}\cdot\overrightarrow{PB}=\lambda\)。设 \(M\) 为 \(AB\) 中点，则</p>
+    <p>\[
+    |PM|^2=\lambda+\frac{|AB|^2}{4};
+    \]</p>
+    <p>当右边为正时，轨迹是以 \(M\) 为圆心的圆。</p>
+    <p>（4）<strong>定弦直角</strong>：\(\angle APB=90^\circ\)，轨迹是以 \(AB\) 为直径的圆（去掉 \(A,B\) 两点）。</p>
+    <p>（5）<strong>距离之比</strong>：\(\dfrac{|PA|}{|PB|}=\lambda\)（\(\lambda\gt0\)，\(\lambda\neq1\)），轨迹是阿波罗尼斯圆。</p>
+  </div>
+
+  <div class="theorem">
+    <div class="box-title">定理 2.5　阿波罗尼斯圆</div>
+    <p>设定点 \(A(-a,0)\)、\(B(a,0)\)（\(a\gt0\)），动点 \(P(x,y)\) 满足</p>
+    <p>\[
+    \frac{|PA|}{|PB|}=\lambda\quad(\lambda\gt0,\ \lambda\neq1).
+    \]</p>
+    <p>则 \(P\) 的轨迹是圆</p>
+    <p>\[
+    \left(x-\frac{\lambda^2+1}{\lambda^2-1}a\right)^2+y^2
+    =\left(\frac{2a\lambda}{\lambda^2-1}\right)^2.
+    \]</p>
+    <p>当 \(\lambda=1\) 时，轨迹退化为线段 \(AB\) 的垂直平分线。</p>
+  </div>
+
+  <figure class="figure">
+    <img src="figs/fig2-5.svg" alt="阿波罗尼斯圆">
+    <figcaption>图 2-5　阿波罗尼斯圆：到两定点距离之比为定值的点的轨迹。</figcaption>
+  </figure>
+
+  <div class="note">
+    <div class="box-title">说明　阿氏圆的几何特征</div>
+    <p>阿波罗尼斯圆的直径两端，恰好是线段 \(AB\) 按定比 \(\lambda\) 内分和外分得到的两个分点。圆上的任意一点到 \(A,B\) 的距离之比都为 \(\lambda\)。这个性质在求最值、证明定值时很有用。</p>
+  </div>
+
+  <h2 id="s2-11">2.11　易错点与小结</h2>
+
+  <div class="warning">
+    <div class="box-title">本章易错清单</div>
+    <ol class="tight">
+      <li><strong>忘记一般方程表示圆的条件。</strong>\(D^2+E^2-4F\gt0\) 是前提，求参数范围时必须写上。</li>
+      <li><strong>切线漏解。</strong>过圆外一点设斜率求切线，若只得到一个斜率，另一条通常是竖直切线。</li>
+      <li><strong>切点弦与切线混淆。</strong>点在圆上时是切线；点在圆外时，同一形式的直线是切点弦。</li>
+      <li><strong>公共弦方程的前提。</strong>两圆方程相减得到根轴，但只有两圆相交时，这条直线才是公共弦；外离时它是根轴，没有公共点。</li>
+      <li><strong>最值忘记绝对值。</strong>圆上点到直线的距离最小值是 \(|d-r|\)，不是 \(d-r\)；当直线与圆相交时，最小值为 \(0\)。</li>
+      <li><strong>隐圆范围不检验。</strong>距离平方和、数量积型隐圆，右边必须为正；定弦直角型要挖去两个端点。</li>
+    </ol>
+  </div>
+
+  <div class="summary">
+    <div class="box-title">本章小结</div>
+    <p>圆的部分可以概括为“<strong>一个方程、两种方法、三类关系</strong>”：标准方程与一般方程互化；几何法与代数法并用；点与圆、直线与圆、圆与圆三类位置关系。弦长、切线、切点弦、公共弦是高频计算对象，垂径定理和“圆心到直线的距离”是几乎所有问题的枢纽。</p>
+  </div>
+</section>

@@ -1,0 +1,626 @@
+/* ============================================================
+   高考数学解析几何知识手册 — 版式
+   A4 / 中文书籍风格 / Paged.js
+   ============================================================ */
+
+:root {
+  --ink: #1f2933;
+  --ink-soft: #3e4c59;
+  --muted: #6b7785;
+  --accent: #9a3b2e;
+  --accent-deep: #6f2a22;
+  --accent-soft: #f3e6df;
+  --teal: #1f5f6b;
+  --teal-soft: #e4eff0;
+  --gold: #b8892f;
+  --paper: #fffdf9;
+  --paper-2: #faf6ee;
+  --line: #d8cfc2;
+  --line-soft: #e9e2d7;
+  --serif: "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun", serif;
+  --sans: "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", "SimHei", sans-serif;
+  --math: "KaTeX_Main", "Cambria Math", "Times New Roman", serif;
+}
+
+@page {
+  size: A4;
+  margin: 22mm 18mm 20mm 18mm;
+  background: var(--paper);
+  @top-left {
+    content: "高考数学解析几何知识手册";
+    font-family: var(--sans);
+    font-size: 7.8pt;
+    color: #8a8177;
+    letter-spacing: 0.04em;
+    padding-bottom: 2mm;
+  }
+  @top-right {
+    content: "直线 · 圆 · 圆锥曲线";
+    font-family: var(--sans);
+    font-size: 7.8pt;
+    color: #8a8177;
+    letter-spacing: 0.04em;
+    padding-bottom: 2mm;
+  }
+  @bottom-center {
+    content: counter(page);
+    font-family: var(--sans);
+    font-size: 8.5pt;
+    color: #6b6258;
+    padding-top: 3mm;
+  }
+}
+
+@page cover {
+  margin: 0;
+  background: #16232b;
+  @top-left { content: none; }
+  @top-right { content: none; }
+  @bottom-center { content: none; }
+}
+
+@page part {
+  margin: 0;
+  background: var(--paper-2);
+  @top-left { content: none; }
+  @top-right { content: none; }
+  @bottom-center { content: none; }
+}
+
+html {
+  font-family: var(--serif);
+  font-size: 10.4pt;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  line-height: 1.78;
+  text-align: left;
+  text-justify: auto;
+  font-feature-settings: "kern" 1, "liga" 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+p {
+  margin: 0 0 0.52em 0;
+  text-indent: 2em;
+  text-align: justify;
+  text-justify: inter-ideograph;
+  text-align-last: left;
+  orphans: 3;
+  widows: 3;
+}
+
+p.no-indent, .box-title + p, li p, td p, th p, figcaption, .formula p, .cover p, .part-opener p, .toc-page p {
+  text-indent: 0;
+}
+
+strong { font-weight: 700; color: #17212b; }
+em { font-style: normal; color: var(--accent-deep); }
+
+/* ---------- 封面 ---------- */
+.cover {
+  page: cover;
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  box-sizing: border-box;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 80% 12%, rgba(184,137,47,0.16), transparent 34%),
+    radial-gradient(circle at 18% 84%, rgba(154,59,46,0.18), transparent 38%),
+    #16232b;
+  color: #f4ede2;
+}
+
+.cover-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(244,237,226,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244,237,226,0.035) 1px, transparent 1px);
+  background-size: 12mm 12mm;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,0.9), rgba(0,0,0,0.35) 60%, transparent);
+}
+
+.cover-art {
+  position: absolute;
+  right: -28mm;
+  top: 18mm;
+  width: 150mm;
+  height: auto;
+  opacity: 0.95;
+}
+
+.cover-inner {
+  position: absolute;
+  left: 24mm;
+  right: 24mm;
+  top: 54mm;
+  bottom: 34mm;
+  z-index: 2;
+}
+
+.cover-kicker {
+  font-family: var(--sans);
+  font-size: 8.2pt;
+  letter-spacing: 0.28em;
+  color: #d9b979;
+  margin-bottom: 12mm;
+}
+
+.cover-title {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 40pt;
+  line-height: 1.22;
+  letter-spacing: 0.04em;
+  margin: 0 0 8mm 0;
+  color: #f7f1e7;
+  text-shadow: 0 2px 18px rgba(0,0,0,0.25);
+}
+.cover-title span { color: #e0b667; }
+
+.cover-subtitle {
+  font-family: var(--sans);
+  font-size: 15pt;
+  letter-spacing: 0.35em;
+  color: #d8cdbd;
+  margin-bottom: 9mm;
+}
+
+.cover-line {
+  width: 46mm;
+  height: 1.2pt;
+  background: linear-gradient(90deg, #d9a441, rgba(217,164,65,0.15));
+  margin-bottom: 9mm;
+}
+
+.cover-desc {
+  font-size: 11pt;
+  line-height: 2;
+  color: #c9c0b3;
+  letter-spacing: 0.03em;
+}
+
+.cover-meta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--sans);
+  font-size: 8.5pt;
+  letter-spacing: 0.18em;
+  color: #b8ad9e;
+  border-top: 0.5pt solid rgba(244,237,226,0.18);
+  padding-top: 5mm;
+}
+
+/* ---------- 前置页 ---------- */
+.frontmatter {
+  break-before: page;
+  page-break-before: always;
+  page: auto;
+}
+
+.fm-title {
+  font-family: var(--sans);
+  font-size: 24pt;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+  margin: 2mm 0 10mm 0;
+  padding-bottom: 4mm;
+  border-bottom: 1.2pt solid var(--accent);
+  text-align: left;
+  text-align-last: left;
+  text-justify: auto;
+  break-after: avoid;
+}
+
+h1, h2, h3, .part-title, .cover-title, .box-title {
+  text-align: left;
+  text-align-last: left;
+  text-justify: auto;
+}
+
+.frontmatter h2 {
+  font-family: var(--sans);
+  font-size: 13pt;
+  color: var(--teal);
+  margin: 8mm 0 3mm 0;
+  letter-spacing: 0.04em;
+}
+
+.lead {
+  font-size: 11.2pt;
+  line-height: 1.95;
+  color: #2d3a45;
+  border-left: 2.2pt solid var(--accent);
+  padding-left: 5mm;
+  margin-bottom: 6mm;
+  text-indent: 0;
+}
+
+.plain-list {
+  margin: 2mm 0 5mm 0;
+  padding-left: 6mm;
+}
+.plain-list li {
+  margin-bottom: 2.2mm;
+  padding-left: 1mm;
+}
+
+.signature {
+  margin-top: 16mm;
+  text-align: right;
+  color: var(--muted);
+  font-size: 10pt;
+  line-height: 1.8;
+}
+.signature p { text-indent: 0; margin: 0; }
+
+.tag {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 7.6pt;
+  line-height: 1.5;
+  padding: 0.4mm 1.6mm;
+  border-radius: 1mm;
+  margin: 0 0.4mm;
+  vertical-align: 0.4mm;
+}
+.tag-def { background: var(--teal-soft); color: var(--teal); }
+.tag-thm { background: #eee7f0; color: #5c3b63; }
+.tag-formula { background: #f5ecda; color: #7a5a1e; }
+.tag-note { background: #e8eef3; color: #37566b; }
+.tag-warn { background: #f6e3df; color: var(--accent-deep); }
+.tag-ext { background: #e9ece4; color: #4d5d3a; }
+
+/* ---------- 目录 ---------- */
+.toc-page {
+  break-before: page;
+  page-break-before: always;
+}
+
+.toc {
+  margin-top: 2mm;
+  font-size: 10pt;
+}
+
+.toc-part {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 10.5pt;
+  color: var(--accent);
+  margin: 6mm 0 2.5mm 0;
+  letter-spacing: 0.12em;
+}
+
+.toc-chapter {
+  margin-top: 3.6mm;
+}
+
+.toc a {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5mm;
+  color: var(--ink);
+  text-decoration: none;
+  line-height: 1.65;
+}
+
+.toc a .t {
+  flex: 0 1 auto;
+  max-width: 88%;
+}
+
+.toc a .dots {
+  flex: 1 1 auto;
+  border-bottom: 0.6pt dotted #b9ad9d;
+  margin: 0 1.5mm 0.9mm 1.5mm;
+  min-width: 8mm;
+}
+
+.toc a::after {
+  content: target-counter(attr(href), page);
+  font-family: var(--sans);
+  font-size: 8.8pt;
+  color: #6b6258;
+  flex: 0 0 auto;
+}
+
+.toc .lvl1 {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 10.6pt;
+  color: #26323c;
+}
+.toc .lvl1 a { margin-top: 1.5mm; }
+
+.toc .lvl2 {
+  font-size: 9.5pt;
+  color: #4a5864;
+  padding-left: 6mm;
+}
+.toc .lvl2 a { line-height: 1.55; }
+
+/* ---------- 篇首页 ---------- */
+.part-opener {
+  page: part;
+  break-before: page;
+  page-break-before: always;
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  box-sizing: border-box;
+  padding: 46mm 28mm 30mm 28mm;
+  background:
+    radial-gradient(circle at 88% 10%, rgba(154,59,46,0.07), transparent 34%),
+    radial-gradient(circle at 12% 90%, rgba(31,95,107,0.08), transparent 38%),
+    var(--paper-2);
+  overflow: hidden;
+}
+
+.part-opener::before {
+  content: "";
+  position: absolute;
+  left: 28mm;
+  top: 34mm;
+  width: 26mm;
+  height: 1.2pt;
+  background: var(--accent);
+}
+
+.part-number {
+  font-family: var(--sans);
+  font-size: 10pt;
+  letter-spacing: 0.32em;
+  color: var(--accent);
+  margin-bottom: 9mm;
+}
+
+.part-title {
+  font-family: var(--sans);
+  font-size: 34pt;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  margin: 0 0 6mm 0;
+}
+
+.part-sub {
+  font-family: var(--sans);
+  font-size: 12pt;
+  letter-spacing: 0.18em;
+  color: var(--teal);
+  margin-bottom: 12mm;
+  text-indent: 0;
+}
+
+.part-rule {
+  width: 62mm;
+  height: 0.8pt;
+  background: var(--line);
+  margin-bottom: 12mm;
+}
+
+.part-desc {
+  max-width: 120mm;
+  font-size: 11pt;
+  line-height: 2.05;
+  color: #4d5a66;
+  text-indent: 0;
+}
+
+.part-opener::after {
+  content: "解析几何";
+  position: absolute;
+  right: 18mm;
+  bottom: 8mm;
+  font-family: var(--sans);
+  font-size: 80pt;
+  font-weight: 700;
+  color: rgba(154,59,46,0.055);
+  letter-spacing: 0.1em;
+  writing-mode: vertical-rl;
+}
+
+/* ---------- 章 ---------- */
+.chapter {
+  break-before: page;
+  page-break-before: always;
+}
+
+.chapter h1 {
+  font-family: var(--sans);
+  font-size: 22pt;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  margin: 0 0 7mm 0;
+  padding-bottom: 4mm;
+  border-bottom: 1.4pt solid var(--accent);
+}
+
+.chapter-lead {
+  font-size: 11.2pt;
+  line-height: 1.95;
+  color: #3d4a55;
+  border-left: 2.2pt solid var(--teal);
+  padding-left: 5mm;
+  margin-bottom: 7mm;
+  text-indent: 0;
+}
+
+h2 {
+  font-family: var(--sans);
+  font-size: 14.2pt;
+  font-weight: 700;
+  color: var(--teal);
+  margin: 9mm 0 3.5mm 0;
+  padding-left: 3.2mm;
+  border-left: 3.2pt solid var(--accent);
+  break-after: avoid;
+  letter-spacing: 0.02em;
+}
+
+h3 {
+  font-family: var(--sans);
+  font-size: 11.6pt;
+  font-weight: 700;
+  color: #2f3e4b;
+  margin: 6mm 0 2.5mm 0;
+  break-after: avoid;
+}
+
+/* ---------- 框 ---------- */
+.definition, .theorem, .formula, .note, .warning, .method, .extension, .summary {
+  margin: 4.2mm 0 5mm 0;
+  padding: 3.6mm 4.6mm 2.6mm 4.6mm;
+  border-radius: 1.2mm;
+  break-inside: avoid;
+  font-size: 10pt;
+}
+
+.definition { background: #f2f7f6; border-left: 3.2pt solid var(--teal); }
+.theorem { background: #f7f2f8; border-left: 3.2pt solid #6c4a73; }
+.formula { background: #fbf6ea; border-left: 3.2pt solid var(--gold); }
+.note { background: #f1f5f8; border-left: 3.2pt solid #54758a; }
+.warning { background: #fbeeea; border-left: 3.2pt solid var(--accent); }
+.method { background: #f2f5ed; border-left: 3.2pt solid #64784a; }
+.extension { background: #f5f3ee; border-left: 3.2pt dashed #8b7b63; }
+.summary { background: var(--accent-soft); border-left: 3.2pt solid var(--accent-deep); }
+
+.box-title {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 9.6pt;
+  color: #2c3944;
+  margin-bottom: 2.2mm;
+  letter-spacing: 0.03em;
+}
+
+.definition .box-title { color: var(--teal); }
+.theorem .box-title { color: #5c3b63; }
+.formula .box-title { color: #7a5a1e; }
+.note .box-title { color: #37566b; }
+.warning .box-title { color: var(--accent-deep); }
+.method .box-title { color: #4d5d3a; }
+.extension .box-title { color: #6d5b45; }
+.summary .box-title { color: var(--accent-deep); }
+
+.definition p, .theorem p, .formula p, .note p, .warning p, .method p, .extension p, .summary p {
+  text-indent: 0;
+}
+.definition p:last-child, .theorem p:last-child, .formula p:last-child,
+.note p:last-child, .warning p:last-child, .method p:last-child,
+.extension p:last-child, .summary p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- 公式 ---------- */
+.katex { font-size: 1.02em; }
+.katex-display {
+  margin: 0.55em 0 0.55em 0;
+  padding: 0.3em 0;
+}
+.formula .katex-display { margin: 0.35em 0; }
+
+/* ---------- 表格 ---------- */
+table.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 3.5mm 0 5mm 0;
+  font-size: 9.2pt;
+  line-height: 1.6;
+  break-inside: avoid;
+}
+
+table.tbl th {
+  font-family: var(--sans);
+  font-weight: 700;
+  background: #eee7db;
+  color: #2a3742;
+  text-align: left;
+  text-align-last: left;
+  text-justify: auto;
+  padding: 2.1mm 2.4mm;
+  border-top: 0.9pt solid #b9ab96;
+  border-bottom: 0.7pt solid #c9bca8;
+}
+
+table.tbl td {
+  padding: 1.9mm 2.4mm;
+  border-bottom: 0.4pt solid var(--line-soft);
+  vertical-align: top;
+  text-align: left;
+  text-align-last: left;
+  text-justify: auto;
+}
+
+table.tbl tr:nth-child(even) td { background: #fbf8f1; }
+table.tbl.compact { font-size: 8.8pt; }
+table.tbl.compact td, table.tbl.compact th { padding: 1.4mm 2mm; }
+
+/* ---------- 图 ---------- */
+.figure {
+  margin: 4mm auto 5mm auto;
+  text-align: center;
+  break-inside: avoid;
+}
+.figure img {
+  display: block;
+  width: 100%;
+  max-width: 156mm;
+  height: auto;
+  margin: 0 auto;
+}
+figcaption {
+  font-family: var(--sans);
+  font-size: 8.6pt;
+  color: #6d6459;
+  margin-top: 2.2mm;
+  line-height: 1.55;
+}
+
+/* ---------- 列表 ---------- */
+ol.tight, ul.tight {
+  margin: 2mm 0 2mm 0;
+  padding-left: 6.5mm;
+}
+ol.tight li, ul.tight li {
+  margin-bottom: 1.4mm;
+  padding-left: 1mm;
+}
+
+/* ---------- 其他 ---------- */
+.chapter-end {
+  margin-top: 8mm;
+  text-align: center;
+  color: var(--accent);
+  font-family: var(--sans);
+  letter-spacing: 0.4em;
+  font-size: 9pt;
+}
+
+.small { font-size: 9pt; color: var(--muted); }
+.center { text-align: center; text-indent: 0; }
+.nowrap { white-space: nowrap; }
+
+/* 避免标题落在页底 */
+h2, h3, .box-title { break-after: avoid; }
+
+/* 章首不要页眉压住标题：Paged.js 的 margin box 已留出空间 */
+.chapter h1:first-child { margin-top: 0; }
+
+/* 打印时保留背景 */
+* { -webkit-print-color-adjust: exact; print-color-adjust: exact; }

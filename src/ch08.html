@@ -1,0 +1,337 @@
+<section class="chapter" id="ch8">
+  <h1>第 8 章　直线与圆锥曲线的联立</h1>
+
+  <p class="chapter-lead">联立，是解析几何解答题的主干。设线、消元、韦达、弦长、面积，每一步都有固定的动作，也有固定的陷阱。这一章把“怎么设、怎么算、怎么简化”整理成一套流程。</p>
+
+  <h2 id="s8-1">8.1　设线与设点</h2>
+
+  <div class="method">
+    <div class="box-title">方法　设线的两种基本形式</div>
+    <p>（1）<strong>斜截式</strong> \(y=kx+m\)：适合直线斜率存在、且不太可能竖直的情况。它能直接表示 \(y\) 与 \(x\) 的关系，消元后得到关于 \(x\) 的二次方程。</p>
+    <p>（2）<strong>倒斜截式</strong> \(x=my+t\)：适合直线可能竖直、或过 \(x\) 轴上的定点的情况。它包含了竖直直线（\(m=0\)），但表示不了水平直线（除非 \(m\to\infty\)）。</p>
+  </div>
+
+  <table class="tbl">
+    <thead><tr><th>情形</th><th>推荐设法</th><th>理由</th></tr></thead>
+    <tbody>
+      <tr><td>直线过 \(x\) 轴上的定点 \((x_0,0)\)</td><td>\(x=my+x_0\)</td><td>包含竖直直线，且定点直接出现</td></tr>
+      <tr><td>直线过 \(y\) 轴上的定点 \((0,y_0)\)</td><td>\(y=kx+y_0\)</td><td>包含水平直线，定点直接出现</td></tr>
+      <tr><td>直线可能与 \(x\) 轴垂直</td><td>\(x=my+t\)</td><td>避免漏掉竖直情况</td></tr>
+      <tr><td>直线可能与 \(x\) 轴平行</td><td>\(y=kx+m\) 或 \(y=y_0\) 单独讨论</td><td>水平直线斜率 \(k=0\)</td></tr>
+      <tr><td>抛物线焦点弦</td><td>\(x=my+\dfrac p2\)</td><td>焦点在 \(x\) 轴上，且包含竖直弦</td></tr>
+    </tbody>
+  </table>
+
+  <div class="method">
+    <div class="box-title">方法　设点的两种常用方式</div>
+    <p>（1）<strong>椭圆、双曲线</strong>：设 \(P(a\cos\theta,b\sin\theta)\)（椭圆）或 \(P(a\sec\theta,b\tan\theta)\)（双曲线），把点坐标转化为三角函数。</p>
+    <p>（2）<strong>抛物线</strong>：设 \(P(2pt^2,2pt)\)，一个参数 \(t\) 就能表示整条抛物线上的点，且切线、弦的斜率有简洁表达式。</p>
+  </div>
+
+  <div class="note">
+    <div class="box-title">说明　设点还是设线</div>
+    <p>如果题目要求“求某点的坐标”“证明某点在定直线上”，且动点在抛物线上，优先设点；如果题目涉及“弦长”“中点”“面积”，且直线过定点，优先设线。设点法的计算通常更轻，但需要较强的参数运算能力；设线法的流程更固定，适合大多数解答题。</p>
+  </div>
+
+  <h2 id="s8-2">8.2　联立与韦达定理</h2>
+
+  <div class="method">
+    <div class="box-title">方法　联立的标准流程</div>
+    <p>（1）设直线 \(l:y=kx+m\)（或 \(x=my+t\)）；</p>
+    <p>（2）代入圆锥曲线方程，消去一个变量，得到一元二次方程 \(Ax^2+Bx+C=0\)；</p>
+    <p>（3）写出 \(\Delta\gt0\) 的条件；</p>
+    <p>（4）写出韦达定理 \(x_1+x_2\)、\(x_1x_2\)；</p>
+    <p>（5）把题目中的几何条件翻译成 \(x_1+x_2\)、\(x_1x_2\) 的表达式；</p>
+    <p>（6）代入化简，求出参数或证明定值；</p>
+    <p>（7）回代检验，确认所有条件满足。</p>
+  </div>
+
+  <div class="formula">
+    <div class="box-title">椭圆联立的“标准三行”</div>
+    <p>椭圆 \(\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1\)，直线 \(y=kx+m\)：</p>
+    <p>\[
+    (a^2k^2+b^2)x^2+2a^2kmx+a^2(m^2-b^2)=0.
+    \]</p>
+    <p>\[
+    x_1+x_2=-\frac{2a^2km}{a^2k^2+b^2},\qquad
+    x_1x_2=\frac{a^2(m^2-b^2)}{a^2k^2+b^2}.
+    \]</p>
+    <p>\[
+    \Delta=4a^2b^2(a^2k^2+b^2-m^2)\gt0.
+    \]</p>
+  </div>
+
+  <div class="formula">
+    <div class="box-title">双曲线联立的“标准三行”</div>
+    <p>双曲线 \(\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1\)，直线 \(y=kx+m\)：</p>
+    <p>\[
+    (b^2-a^2k^2)x^2-2a^2kmx-a^2(m^2+b^2)=0.
+    \]</p>
+    <p>\[
+    x_1+x_2=\frac{2a^2km}{b^2-a^2k^2},\qquad
+    x_1x_2=-\frac{a^2(m^2+b^2)}{b^2-a^2k^2}.
+    \]</p>
+    <p>\[
+    \Delta=4a^2b^2(m^2+b^2-a^2k^2)\gt0.
+    \]</p>
+    <p>注意分母 \(b^2-a^2k^2\) 可能为 \(0\)，此时直线与渐近线平行，不能直接用韦达定理。</p>
+  </div>
+
+  <div class="formula">
+    <div class="box-title">抛物线联立的“标准三行”</div>
+    <p>抛物线 \(y^2=2px\)，直线 \(x=my+t\)：</p>
+    <p>\[
+    y^2-2pmy-2pt=0.
+    \]</p>
+    <p>\[
+    y_1+y_2=2pm,\qquad y_1y_2=-2pt.
+    \]</p>
+    <p>\[
+    \Delta=4p(pm^2+2t)\gt0.
+    \]</p>
+  </div>
+
+  <h2 id="s8-3">8.3　判别式与交点个数</h2>
+
+  <div class="note">
+    <div class="box-title">说明　判别式不是“可选步骤”</div>
+    <p>解析几何解答题中，\(\Delta\gt0\) 是“直线与曲线有两个不同交点”的保证。很多同学设完直线、写完韦达，却忘记写 \(\Delta\gt0\)，导致参数范围扩大或出现增根。建议把 \(\Delta\gt0\) 写在韦达定理之前，作为后续讨论的定义域。</p>
+  </div>
+
+  <table class="tbl">
+    <thead><tr><th>曲线</th><th>联立后的二次方程</th><th>判别式</th><th>特殊情况</th></tr></thead>
+    <tbody>
+      <tr><td>椭圆</td><td>二次项系数恒不为 \(0\)</td><td>\(\Delta=4a^2b^2(a^2k^2+b^2-m^2)\)</td><td>无</td></tr>
+      <tr><td>双曲线</td><td>二次项系数 \(b^2-a^2k^2\)</td><td>\(\Delta=4a^2b^2(m^2+b^2-a^2k^2)\)</td><td>\(k=\pm\frac ba\) 时退化</td></tr>
+      <tr><td>抛物线</td><td>二次项系数 \(k^2\)（用 \(y=kx+m\)）</td><td>\(\Delta=4p(p-2km)\)</td><td>\(k=0\) 时只有一个交点</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="s8-4">8.4　弦长公式</h2>
+
+  <div class="formula">
+    <div class="box-title">弦长的三种写法</div>
+    <p>设直线与曲线交于 \(A(x_1,y_1)\)、\(B(x_2,y_2)\)。</p>
+    <p>（1）<strong>关于 \(x\)</strong>：</p>
+    <p>\[
+    |AB|=\sqrt{1+k^2}\,|x_1-x_2|
+    =\sqrt{1+k^2}\sqrt{(x_1+x_2)^2-4x_1x_2}.
+    \]</p>
+    <p>（2）<strong>关于 \(y\)</strong>：</p>
+    <p>\[
+    |AB|=\sqrt{1+\frac1{k^2}}\,|y_1-y_2|
+    \quad(k\neq0).
+    \]</p>
+    <p>（3）<strong>关于 \(m\)</strong>（设 \(x=my+t\)）：</p>
+    <p>\[
+    |AB|=\sqrt{1+m^2}\,|y_1-y_2|.
+    \]</p>
+  </div>
+
+  <div class="note">
+    <div class="box-title">说明　焦点弦优先用专用公式</div>
+    <p>如果弦过焦点，优先用焦半径或焦点弦公式，往往比一般弦长公式快得多。例如椭圆焦点弦 \(|AB|=\dfrac{2ab^2}{a^2-c^2\cos^2\theta}\)，抛物线焦点弦 \(|AB|=\dfrac{2p}{\sin^2\theta}\)。只有当弦不过焦点时，才用一般的 \(\sqrt{1+k^2}|x_1-x_2|\)。</p>
+  </div>
+
+  <h2 id="s8-5">8.5　面积公式</h2>
+
+  <div class="formula">
+    <div class="box-title">三角形面积的四种算法</div>
+    <p>（1）<strong>底×高</strong>：</p>
+    <p>\[
+    S=\frac12|AB|\cdot d(C,AB).
+    \]</p>
+    <p>（2）<strong>坐标行列式</strong>：</p>
+    <p>\[
+    S=\frac12\left|x_1(y_2-y_3)+x_2(y_3-y_1)+x_3(y_1-y_2)\right|.
+    \]</p>
+    <p>（3）<strong>原点三角形</strong>：若 \(A(x_1,y_1)\)、\(B(x_2,y_2)\)，\(O\) 为原点，则</p>
+    <p>\[
+    S_{\triangle AOB}=\frac12|x_1y_2-x_2y_1|.
+    \]</p>
+    <p>（4）<strong>直线截距式</strong>：若直线 \(y=kx+m\) 与曲线交于 \(A,B\)，则</p>
+    <p>\[
+    S_{\triangle AOB}=\frac12|m|\cdot|x_1-x_2|.
+    \]</p>
+  </div>
+
+  <div class="formula">
+    <div class="box-title">四边形面积</div>
+    <p>（1）若四边形对角线互相垂直，则</p>
+    <p>\[
+    S=\frac12 d_1d_2.
+    \]</p>
+    <p>（2）若四边形是平行四边形，则可以用两邻边向量的叉积。</p>
+    <p>（3）若四边形由两条弦组成，可以拆成两个三角形，分别求面积后相加。</p>
+  </div>
+
+  <div class="note">
+    <div class="box-title">说明　面积最值的常用处理</div>
+    <p>面积表达式中通常含有 \(|x_1-x_2|\) 或 \(|m|\)，先用韦达定理化为参数的函数，再求值域。常见方法：</p>
+    <p>（1）换元：令 \(t=\sqrt{a^2k^2+b^2-m^2}\) 或 \(t=|m|\)，化为基本不等式；</p>
+    <p>（2）三角函数：若参数是倾斜角 \(\theta\)，用 \(\sin\theta\)、\(\cos\theta\) 的有界性；</p>
+    <p>（3）导数：若函数复杂，直接求导；</p>
+    <p>（4）几何法：利用点到直线距离、圆的切线等几何意义。</p>
+  </div>
+
+  <h2 id="s8-6">8.6　硬解定理</h2>
+
+  <p>硬解定理是把“联立—韦达—弦长”的结果预先算好，形成一组可以直接套用的公式。它的价值在于减少重复计算，但前提是记准适用条件和符号。</p>
+
+  <div class="formula">
+    <div class="box-title">椭圆硬解定理</div>
+    <p>椭圆 \(\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1\)，直线 \(y=kx+m\)，记 \(D=a^2k^2+b^2\)，则</p>
+    <p>\[
+    x_1+x_2=-\frac{2a^2km}{D},\qquad
+    x_1x_2=\frac{a^2(m^2-b^2)}{D},
+    \]</p>
+    <p>\[
+    \Delta=4a^2b^2(D-m^2),
+    \]</p>
+    <p>\[
+    |AB|=\frac{2ab\sqrt{1+k^2}\sqrt{D-m^2}}{D}.
+    \]</p>
+    <p>弦中点：</p>
+    <p>\[
+    M\left(-\frac{a^2km}{D},\ \frac{b^2m}{D}\right).
+    \]</p>
+  </div>
+
+  <div class="formula">
+    <div class="box-title">双曲线硬解定理</div>
+    <p>双曲线 \(\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1\)，直线 \(y=kx+m\)，记 \(D=b^2-a^2k^2\)，则</p>
+    <p>\[
+    x_1+x_2=\frac{2a^2km}{D},\qquad
+    x_1x_2=-\frac{a^2(m^2+b^2)}{D},
+    \]</p>
+    <p>\[
+    \Delta=4a^2b^2(m^2+b^2-a^2k^2),
+    \]</p>
+    <p>\[
+    |AB|=\frac{2ab\sqrt{1+k^2}\sqrt{m^2+b^2-a^2k^2}}{|D|}.
+    \]</p>
+  </div>
+
+  <div class="formula">
+    <div class="box-title">抛物线硬解定理</div>
+    <p>抛物线 \(y^2=2px\)，直线 \(x=my+t\)，则</p>
+    <p>\[
+    y_1+y_2=2pm,\qquad y_1y_2=-2pt,
+    \]</p>
+    <p>\[
+    \Delta=4p(pm^2+2t),
+    \]</p>
+    <p>\[
+    |AB|=2\sqrt{1+m^2}\sqrt{p(pm^2+2t)}.
+    \]</p>
+    <p>弦中点：</p>
+    <p>\[
+    M\left(pm^2+t,\ pm\right).
+    \]</p>
+  </div>
+
+  <div class="warning">
+    <div class="box-title">易错　硬解定理的符号</div>
+    <p>硬解定理最容易错的是双曲线的分母 \(b^2-a^2k^2\) 和绝对值。当 \(b^2-a^2k^2\lt0\) 时，弦长公式的分母要加绝对值；当 \(b^2-a^2k^2=0\) 时，公式失效。椭圆和抛物线的分母一般不会为 \(0\)，但也要注意参数范围。</p>
+  </div>
+
+  <h2 id="s8-7">8.7　非对称韦达</h2>
+
+  <div class="method">
+    <div class="box-title">方法　非对称结构的处理</div>
+    <p>韦达定理给出的是 \(x_1+x_2\) 与 \(x_1x_2\)，它们关于 \(x_1,x_2\) 对称。如果题目要求的是 \(\dfrac{x_1}{x_2}\)、\(\dfrac{x_1-1}{x_2-1}\)、\(x_1+2x_2\) 这类非对称结构，不能直接套韦达，需要先“配对”或“消元”。</p>
+    <p>常用技巧：</p>
+    <p>（1）<strong>整体代换</strong>：把 \(x_1x_2\) 用 \(x_1+x_2\) 表示，构造对称式；</p>
+    <p>（2）<strong>比值设元</strong>：令 \(\dfrac{x_1}{x_2}=t\)，把 \(x_1=tx_2\) 代入韦达，消去 \(x_2\)；</p>
+    <p>（3）<strong>因式分解</strong>：把目标式写成 \((x_1-x_2)\) 与对称式的组合；</p>
+    <p>（4）<strong>回到几何</strong>：非对称结构往往对应“定比分点”“中点”“斜率比”，可以用定比点差或几何关系绕开韦达。</p>
+  </div>
+
+  <div class="note">
+    <div class="box-title">说明　非对称韦达的典型信号</div>
+    <p>看到以下结构，优先想到非对称处理：</p>
+    <p>\[
+    \frac{x_1}{x_2},\quad \frac{x_1-1}{x_2-1},\quad
+    \lambda x_1+\mu x_2,\quad
+    \frac{x_1x_2}{x_1+x_2}.
+    \]</p>
+    <p>其中 \(\dfrac{x_1x_2}{x_1+x_2}\) 可以化为 \(\dfrac{1}{1/x_1+1/x_2}\)，有时用倒数和更方便。</p>
+  </div>
+
+  <h2 id="s8-8">8.8　齐次化与平移</h2>
+
+  <div class="method">
+    <div class="box-title">方法　齐次化</div>
+    <p>齐次化适合处理“从同一点引出的两条弦的斜率之和/积为定值”的问题。核心思想是：把公共点平移到原点，把圆锥曲线方程与直线方程合并成关于 \(x,y\) 的齐次二次式，再除以 \(x^2\)，得到关于斜率 \(k=\dfrac yx\) 的一元二次方程。</p>
+  </div>
+
+  <div class="formula">
+    <div class="box-title">操作步骤</div>
+    <p>（1）把公共点 \(P(x_0,y_0)\) 平移到原点：令 \(X=x-x_0\)，\(Y=y-y_0\)。</p>
+    <p>（2）设不过 \(P\) 的直线 \(AB\) 为 \(uX+vY=1\)。</p>
+    <p>（3）把圆锥曲线方程中的一次项与常数项用 \(uX+vY\) 替换，使方程齐次化。</p>
+    <p>（4）令 \(k=\dfrac YX\)，得到关于 \(k\) 的二次方程，其两根就是直线 \(PA,PB\) 的斜率。</p>
+    <p>（5）用 \(k_1+k_2\)、\(k_1k_2\) 的条件，反求 \(u,v\) 的关系，从而得到直线过定点或斜率为定值。</p>
+  </div>
+
+  <div class="note">
+    <div class="box-title">说明　齐次化的优点</div>
+    <p>传统联立需要设两条直线、分别求交点，再算斜率之和/积，计算量大。齐次化把“两条弦”转化为“一个关于斜率的二次方程”，用韦达定理直接得到 \(k_1+k_2\)、\(k_1k_2\)，特别适合“手电筒模型”“斜率互补”“斜率乘积为定值”等问题。</p>
+  </div>
+
+  <h2 id="s8-9">8.9　定比点差法</h2>
+
+  <div class="method">
+    <div class="box-title">方法　定比点差</div>
+    <p>定比点差法适合处理“弦上一点按定比分弦”的问题。它把定比分点公式与点差法结合，直接得到分点坐标与曲线参数的关系，避免联立。</p>
+  </div>
+
+  <div class="formula">
+    <div class="box-title">定比点差的基本结论</div>
+    <p>设 \(A,B\) 是椭圆 \(\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1\) 上的两点，点 \(P,Q\) 满足</p>
+    <p>\[
+    \overrightarrow{AP}=\lambda\overrightarrow{PB},\qquad
+    \overrightarrow{AQ}=-\lambda\overrightarrow{QB}\quad(\lambda\neq\pm1).
+    \]</p>
+    <p>则</p>
+    <p>\[
+    \frac{x_Px_Q}{a^2}+\frac{y_Py_Q}{b^2}=1.
+    \]</p>
+    <p>若 \(A,B\) 在双曲线 \(\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1\) 上，则</p>
+    <p>\[
+    \frac{x_Px_Q}{a^2}-\frac{y_Py_Q}{b^2}=1.
+    \]</p>
+  </div>
+
+  <div class="method">
+    <div class="box-title">推导　一内一外分点</div>
+    <p>由定比分点公式，</p>
+    <p>\[
+    P\left(\frac{x_1+\lambda x_2}{1+\lambda},\frac{y_1+\lambda y_2}{1+\lambda}\right),\qquad
+    Q\left(\frac{x_1-\lambda x_2}{1-\lambda},\frac{y_1-\lambda y_2}{1-\lambda}\right).
+    \]</p>
+    <p>于是</p>
+    <p>\[
+    x_Px_Q=\frac{x_1^2-\lambda^2x_2^2}{1-\lambda^2},\qquad
+    y_Py_Q=\frac{y_1^2-\lambda^2y_2^2}{1-\lambda^2}.
+    \]</p>
+    <p>把 \(A,B\) 的坐标代入椭圆方程，再相减 \(\lambda^2\) 倍，得</p>
+    <p>\[
+    \frac{x_1^2-\lambda^2x_2^2}{a^2}
+    +\frac{y_1^2-\lambda^2y_2^2}{b^2}=1-\lambda^2.
+    \]</p>
+    <p>两边除以 \(1-\lambda^2\)，即得结论。双曲线同理，只把加号换成减号。</p>
+  </div>
+
+  <div class="note">
+    <div class="box-title">说明　定比点差的用法</div>
+    <p>当题目出现“\(\overrightarrow{AP}=\lambda\overrightarrow{PB}\)”“点 \(P\) 在弦 \(AB\) 上，且分比为 \(\lambda\)”“证明某点在定直线上”时，可以优先考虑定比点差。它把“分点”与“曲线”直接联系起来，常能避开复杂的联立。</p>
+  </div>
+
+  <h2 id="s8-10">8.10　小结</h2>
+
+  <div class="summary">
+    <div class="box-title">本章小结</div>
+    <p>联立部分的流程可以概括为：<strong>设线 → 消元 → 判别式 → 韦达 → 翻译 → 化简 → 检验</strong>。硬解定理是“算得快”的工具，非对称韦达、齐次化、定比点差是“算得巧”的方法。无论用哪种，最后都要回到 \(\Delta\gt0\)、斜率不存在、双曲线两支、抛物线开口等基本检查。</p>
+  </div>
+</section>
