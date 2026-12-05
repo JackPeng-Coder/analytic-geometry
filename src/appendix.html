@@ -5,7 +5,7 @@
 
   <h2 id="sA">附录 A　公式速查表</h2>
 
-  <h3> A.1　直线</h3>
+  <h3 id="sA1"> A.1　直线</h3>
   <table class="tbl compact">
     <thead><tr><th>项目</th><th>公式</th><th>备注</th></tr></thead>
     <tbody>
@@ -22,7 +22,7 @@
     </tbody>
   </table>
 
-  <h3> A.2　圆</h3>
+  <h3 id="sA2"> A.2　圆</h3>
   <table class="tbl compact">
     <thead><tr><th>项目</th><th>公式</th><th>备注</th></tr></thead>
     <tbody>
@@ -30,16 +30,16 @@
       <tr><td>一般方程</td><td>\(x^2+y^2+Dx+Ey+F=0\)</td><td>\(D^2+E^2-4F\gt0\)</td></tr>
       <tr><td>圆心、半径</td><td>\(\left(-\frac D2,-\frac E2\right)\)，\(r=\frac12\sqrt{D^2+E^2-4F}\)</td><td></td></tr>
       <tr><td>切线（圆上点）</td><td>\(x_0x+y_0y=r^2\)</td><td>圆 \(x^2+y^2=r^2\)</td></tr>
-      <tr><td>切点弦（圆外点）</td><td>\(x_0x+y_0y=r^2\)</td><td>形式同切线，含义不同</td></tr>
+      <tr><td>切点弦（圆外点）</td><td>\(x_0x+y_0y=r^2\)</td><td>圆 \(x^2+y^2=r^2\)；一般圆用平移式</td></tr>
       <tr><td>切线长</td><td>\(\sqrt{(x_0-a)^2+(y_0-b)^2-r^2}\)</td><td>圆外点</td></tr>
       <tr><td>弦长</td><td>\(2\sqrt{r^2-d^2}\)</td><td>\(d\) 为弦心距</td></tr>
-      <tr><td>公共弦</td><td>两圆方程相减</td><td>两圆相交时</td></tr>
+      <tr><td>公共弦</td><td>两圆方程相减</td><td>相交时为公共弦；相切时为公切线</td></tr>
       <tr><td>公切线长</td><td>\(\sqrt{d^2-(r_1-r_2)^2}\)，\(\sqrt{d^2-(r_1+r_2)^2}\)</td><td>外公切、内公切</td></tr>
       <tr><td>阿氏圆</td><td>\(\left(x-\frac{\lambda^2+1}{\lambda^2-1}a\right)^2+y^2=\left(\frac{2a\lambda}{\lambda^2-1}\right)^2\)</td><td>\(A(-a,0),B(a,0)\)</td></tr>
     </tbody>
   </table>
 
-  <h3> A.3　椭圆</h3>
+  <h3 id="sA3"> A.3　椭圆</h3>
   <table class="tbl compact">
     <thead><tr><th>项目</th><th>公式</th><th>备注</th></tr></thead>
     <tbody>
@@ -59,7 +59,7 @@
     </tbody>
   </table>
 
-  <h3> A.4　双曲线</h3>
+  <h3 id="sA4"> A.4　双曲线</h3>
   <table class="tbl compact">
     <thead><tr><th>项目</th><th>公式</th><th>备注</th></tr></thead>
     <tbody>
@@ -79,7 +79,7 @@
     </tbody>
   </table>
 
-  <h3> A.5　抛物线</h3>
+  <h3 id="sA5"> A.5　抛物线</h3>
   <table class="tbl compact">
     <thead><tr><th>项目</th><th>公式</th><th>备注</th></tr></thead>
     <tbody>
@@ -97,17 +97,17 @@
     </tbody>
   </table>
 
-  <h3> A.6　方法与模型</h3>
+  <h3 id="sA6"> A.6　方法与模型</h3>
   <table class="tbl compact">
     <thead><tr><th>项目</th><th>公式/结论</th><th>备注</th></tr></thead>
     <tbody>
       <tr><td>一般弦长</td><td>\(\sqrt{1+k^2}|x_1-x_2|\)</td><td>或 \(\sqrt{1+\frac1{k^2}}|y_1-y_2|\)</td></tr>
       <tr><td>原点三角形</td><td>\(\frac12|x_1y_2-x_2y_1|\)</td><td></td></tr>
-      <tr><td>直线截距三角形</td><td>\(\frac12|m||x_1-x_2|\)</td><td>直线 \(y=kx+m\)</td></tr>
-      <tr><td>椭圆硬解</td><td>\(D=a^2k^2+b^2\)，\(|AB|=\frac{2ab\sqrt{1+k^2}\sqrt{D-m^2}}{D}\)</td><td>\(y=kx+m\)</td></tr>
-      <tr><td>双曲线硬解</td><td>\(D=b^2-a^2k^2\)，\(|AB|=\frac{2ab\sqrt{1+k^2}\sqrt{m^2+b^2-a^2k^2}}{|D|}\)</td><td>注意退化</td></tr>
+      <tr><td>原点与弦构成的三角形</td><td>\(\frac12|m||x_1-x_2|\)</td><td>直线 \(y=kx+m\)</td></tr>
+      <tr><td>椭圆硬解</td><td>\(D=a^2k^2+b^2\)，弦长见 8.6</td><td>\(y=kx+m\)</td></tr>
+      <tr><td>双曲线硬解</td><td>\(D=b^2-a^2k^2\)，弦长见 8.6</td><td>注意退化</td></tr>
       <tr><td>抛物线硬解</td><td>\(|AB|=2\sqrt{1+m^2}\sqrt{p(pm^2+2t)}\)</td><td>\(x=my+t\)</td></tr>
-      <tr><td>定比点差</td><td>\(\frac{x_Px_Q}{a^2}\pm\frac{y_Py_Q}{b^2}=1\)</td><td>椭圆取 \(+\)，双曲线取 \(-\)</td></tr>
+      <tr><td>定比点差</td><td>\(\frac{x_Px_Q}{a^2}\pm\frac{y_Py_Q}{b^2}=1\)</td><td>\(P,Q\) 为 \(A,B\) 的一内一外分点；椭圆取 \(+\)，双曲线取 \(-\)</td></tr>
       <tr><td>齐次化</td><td>平移后令 \(k=\frac YX\)，得斜率二次方程</td><td>处理斜率之和/积</td></tr>
     </tbody>
   </table>
@@ -116,7 +116,7 @@
 
   <p>以下结论按“适用对象”排列。使用前先核对条件，尤其是焦点位置、双曲线同支/异支、抛物线开口方向。</p>
 
-  <table class="tbl compact">
+  <table class="tbl compact longtable">
     <thead><tr><th>编号</th><th>适用对象</th><th>结论</th><th>章节</th></tr></thead>
     <tbody>
       <tr><td>1</td><td>椭圆</td><td>\(k_{AB}k_{OM}=e^2-1=-\frac{b^2}{a^2}\)</td><td>3.5</td></tr>
@@ -146,9 +146,9 @@
       <tr><td>25</td><td>圆</td><td>切点弦 \(x_0x+y_0y=r^2\)</td><td>2.6</td></tr>
       <tr><td>26</td><td>圆</td><td>切线长 \(\sqrt{d^2-r^2}\)，切点弦长 \(\frac{2ar}{d}\)</td><td>2.6</td></tr>
       <tr><td>27</td><td>圆</td><td>阿波罗尼斯圆（距离之比为定值）</td><td>2.10</td></tr>
-      <tr><td>28</td><td>圆</td><td>隐圆：距离平方和、数量积、定弦直角</td><td>2.10</td></tr>
+      <tr><td>28</td><td>圆</td><td>隐圆：距离平方和、数量积、定弦定角（含直角）</td><td>2.10</td></tr>
       <tr><td>29</td><td>通用</td><td>中点弦 \(k_{AB}k_{OM}=e^2-1\)（椭圆/双曲线）</td><td>3.5/4.5</td></tr>
-      <tr><td>30</td><td>通用</td><td>定比点差 \(\frac{x_Px_Q}{a^2}\pm\frac{y_Py_Q}{b^2}=1\)</td><td>8.9</td></tr>
+      <tr><td>30</td><td>通用</td><td>定比点差 \(\frac{x_Px_Q}{a^2}\pm\frac{y_Py_Q}{b^2}=1\)（\(P,Q\) 一内一外分点）</td><td>8.9</td></tr>
     </tbody>
   </table>
 
@@ -161,16 +161,16 @@
       <tr><td>\(b\)</td><td>椭圆短半轴、双曲线虚半轴</td></tr>
       <tr><td>\(c\)</td><td>半焦距，\(c^2=a^2-b^2\)（椭圆）或 \(c^2=a^2+b^2\)（双曲线）</td></tr>
       <tr><td>\(e\)</td><td>离心率，\(e=\frac ca\)</td></tr>
-      <tr><td>\(p\)</td><td>抛物线焦点到准线的距离；椭圆/双曲线的焦准距 \(p=\frac{b^2}{c}\)</td></tr>
+      <tr><td>\(p\)</td><td>抛物线焦点到准线的距离；椭圆/双曲线的焦准距 \(p=\frac{b^2}{c}\)（与抛物线的 \(p\) 不同）</td></tr>
       <tr><td>\(\theta\)</td><td>直线倾斜角，或焦点三角形的顶角（视语境）</td></tr>
-      <tr><td>\(\lambda\)</td><td>定比、参数、离心率比值（视语境）</td></tr>
+      <tr><td>\(\lambda\)</td><td>距离比、定比；也作参数（视语境）</td></tr>
       <tr><td>\(D\)</td><td>硬解定理中的整体量，\(D=a^2k^2+b^2\) 或 \(D=b^2-a^2k^2\)</td></tr>
     </tbody>
   </table>
 
-  <h2 id="sD">附录 D　近年考情与复习建议</h2>
+  <h2 id="sD">附录 D　考情概述与复习建议</h2>
 
-  <p>近年新高考全国卷中，解析几何通常以“小题 + 大题”的形式出现，分值约 20—30 分，是仅次于函数与导数的核心板块。小题多考离心率、焦点、渐近线、焦半径、焦点弦、圆与圆锥曲线的位置关系；大题多以求标准方程或离心率为入口，第二问落在弦长、面积、定点、定值、最值、轨迹或存在性上。</p>
+  <p>近年新高考全国卷中，解析几何通常以“小题 + 大题”的形式出现，分值约 20—30 分（随卷种与年份变化），是核心板块之一。小题多考离心率、焦点、渐近线、焦半径、焦点弦、圆与圆锥曲线的位置关系；大题多以求标准方程或离心率为入口，第二问落在弦长、面积、定点、定值、最值、轨迹或存在性上。</p>
 
   <div class="note">
     <div class="box-title">复习建议</div>

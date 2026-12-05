@@ -9,32 +9,41 @@
     <div class="box-title">方法　证明动直线过定点</div>
     <p>（1）设直线 \(y=kx+m\)（或 \(x=my+t\)），把题目条件翻译成 \(k,m\) 的关系；</p>
     <p>（2）用关系消去一个参数，把直线方程整理成关于剩下参数的恒等式；</p>
-    <p>（3）令参数的一次项系数和常数项同时为 \(0\)，解出定点；</p>
+    <p>（3）把直线方程整理成关于参数的恒等式，令参数的<strong>各次项系数</strong>同时为 \(0\)，解出定点；</p>
     <p>（4）检验斜率不存在、参数取边界值等特殊情形。</p>
   </div>
 
   <div class="formula">
     <div class="box-title">定点问题的三种常见结构</div>
-    <p>（1）<strong>斜截式</strong>：\(y=kx+m\)，若 \(m=f(k)\)，则</p>
+    <p>（1）<strong>斜截式</strong>：\(y=kx+m\)，若 \(m=f(k)\) 是 \(k\) 的一次函数，设 \(f(k)=sk+m_0\)，则</p>
     <p>\[
-    y=kx+f(k)=k(x-x_0)+y_0,
+    y=kx+sk+m_0=k(x+s)+m_0,
     \]</p>
-    <p>直线过定点 \((x_0,y_0)\)。</p>
-    <p>（2）<strong>倒斜截式</strong>：\(x=my+t\)，若 \(t=g(m)\)，则</p>
+    <p>直线过定点 \((-s,m_0)\)。若 \(f(k)\) 不是一次函数，不能直接断言过定点，应按一般式逐项令系数为 \(0\)。</p>
+    <p>（2）<strong>倒斜截式</strong>：\(x=my+t\)，若 \(t=g(m)\) 是 \(m\) 的一次函数，设 \(g(m)=sm+t_0\)，则</p>
     <p>\[
-    x=my+g(m)=m(y-y_0)+x_0,
+    x=my+sm+t_0=m(y+s)+t_0,
     \]</p>
-    <p>直线过定点 \((x_0,y_0)\)。</p>
+    <p>直线过定点 \((t_0,-s)\)。</p>
     <p>（3）<strong>一般式</strong>：若直线方程可写成</p>
     <p>\[
     A(x,y)+\lambda B(x,y)=0,
     \]</p>
-    <p>则定点是方程组 \(A=0\)、\(B=0\) 的解。</p>
+    <p>则定点是方程组 \(A=0\)、\(B=0\) 的解。若含 \(\lambda^2,\lambda^3\) 等高次项，则令所有次数项的系数同时为 \(0\)。</p>
   </div>
 
   <div class="method">
     <div class="box-title">方法　先猜后证</div>
     <p>定点问题最怕“算到最后不知道目标”。可以先取两个特殊位置（例如斜率为 \(0\)、斜率不存在、过某特殊点），求出两条特殊直线的交点，猜出定点；再证明一般情形下直线都过这个点。特殊位置法不仅能指明方向，还能在考试中节省时间。</p>
+  </div>
+
+  <div class="method">
+    <div class="box-title">方法　证明动点在定直线上</div>
+    <p>（1）设动点 \(P(x,y)\)，用题目中的参数（斜率、点参数、定比）表示 \(x,y\)；</p>
+    <p>（2）消去参数，若得到形如 \(Ax+By+C=0\) 的一次关系，则 \(P\) 在定直线上；</p>
+    <p>（3）也可以证明 \(\dfrac{y-y_0}{x-x_0}\) 为定值（或 \(P\) 与某定点的连线方向固定），从而得到定直线；</p>
+    <p>（4）检验参数范围，去掉不在允许范围内的点。</p>
+    <p>定直线问题常与定点问题互为对偶：直线过定点，往往等价于某个交点在定直线上。</p>
   </div>
 
   <div class="formula">
@@ -48,7 +57,7 @@
 
   <div class="note">
     <div class="box-title">说明　“手电筒模型”</div>
-    <p>从圆锥曲线上一个定点 \(P\) 引出两条弦 \(PA,PB\)，若 \(k_{PA}+k_{PB}=0\)、\(k_{PA}k_{PB}=\) 定值，或 \(PA\perp PB\)，则弦 \(AB\) 往往过定点或斜率为定值。这类模型称为“手电筒模型”。处理时，优先用齐次化或定比点差，可以大幅减少计算。</p>
+    <p>从圆锥曲线上一个定点 \(P\) 引出两条弦 \(PA,PB\)，若 \(k_{PA}+k_{PB}=0\)、\(k_{PA}k_{PB}=\) 定值，或 \(PA\perp PB\)，则弦 \(AB\) 往往过定点或斜率为定值。这类模型称为“手电筒模型”。处理时优先用齐次化；若题目同时给出分比，可用定比点差。</p>
   </div>
 
   <h2 id="s9-2">9.2　定值问题</h2>
@@ -81,7 +90,7 @@
   <div class="method">
     <div class="box-title">方法　最值问题的四条路径</div>
     <p>（1）<strong>函数法</strong>：把目标量表示为一个变量的函数，求值域或极值。</p>
-    <p>（2）<strong>不等式法</strong>：用基本不等式、柯西不等式、三角不等式放缩。</p>
+    <p>（2）<strong>不等式法</strong>：用基本不等式、配方、三角不等式放缩。柯西不等式不属于新高考课标主干，解答题中不建议直接作为主要方法。</p>
     <p>（3）<strong>几何法</strong>：利用点到直线距离、圆的半径、三角形两边之和大于第三边等几何性质。</p>
     <p>（4）<strong>导数法</strong>：函数复杂时，直接求导判断单调性。</p>
   </div>
@@ -101,14 +110,18 @@
   <h2 id="s9-4">9.4　面积最值</h2>
 
   <div class="formula">
-    <div class="box-title">面积表达式的三种常见形式</div>
+    <div class="box-title">面积表达式的四种常见形式</div>
     <p>（1）<strong>底×高</strong>：</p>
     <p>\[
     S=\frac12|AB|\cdot d.
     \]</p>
-    <p>（2）<strong>原点三角形</strong>：</p>
+    <p>（2）<strong>原点与弦构成的三角形</strong>：若弦 \(AB:y=kx+m\)，则</p>
     <p>\[
     S_{\triangle AOB}=\frac12|m|\cdot|x_1-x_2|.
+    \]</p>
+    <p>若设 \(AB:x=my+t\)，则</p>
+    <p>\[
+    S_{\triangle AOB}=\frac12|t|\cdot|y_1-y_2|.
     \]</p>
     <p>（3）<strong>焦点三角形</strong>：</p>
     <p>\[
@@ -142,7 +155,7 @@
 
   <div class="note">
     <div class="box-title">说明　存在性问题的“反证”</div>
-    <p>如果直接求解很复杂，可以先假设存在，推出矛盾；或者从特殊情况入手，判断可能的存在位置，再验证。高考中“是否存在”类问题，答案往往不是“存在”就是“不存在”，但过程必须完整，不能只写结论。</p>
+    <p>如果直接求解很复杂，可以先假设存在，推出矛盾；或者从特殊情况入手，判断可能的存在位置，再验证。高考中“是否存在”类问题，候选值必须回代检验 \(\Delta\gt0\)、范围与特殊点，过程必须完整，不能只写结论。</p>
   </div>
 
   <h2 id="s9-6">9.6　向量与圆锥曲线</h2>
@@ -162,16 +175,24 @@
     \]</p>
     <p>（3）<strong>定比</strong>：</p>
     <p>\[
-    \overrightarrow{PA}=\lambda\overrightarrow{PB}
+    \overrightarrow{AP}=\lambda\overrightarrow{PB}
     \Longleftrightarrow
     \begin{cases}
-    x_1-x_0=\lambda(x_2-x_0),\\
-    y_1-y_0=\lambda(y_2-y_0).
+    x_0-x_1=\lambda(x_2-x_0),\\
+    y_0-y_1=\lambda(y_2-y_0).
     \end{cases}
     \]</p>
     <p>（4）<strong>数量积</strong>：</p>
     <p>\[
     \overrightarrow{OA}\cdot\overrightarrow{OB}=x_1x_2+y_1y_2.
+    \]</p>
+    <p>（5）<strong>线性组合</strong>：若 \(\overrightarrow{OP}=\lambda\overrightarrow{OA}+\mu\overrightarrow{OB}\)，则 \(P,A,B\) 共线当且仅当 \(\lambda+\mu=1\)。更一般地，</p>
+    <p>\[
+    \frac{S_{\triangle PAB}}{S_{\triangle OAB}}=|1-\lambda-\mu|.
+    \]</p>
+    <p>（6）<strong>定比分点的面积比</strong>：若 \(\overrightarrow{AP}=\lambda\overrightarrow{PB}\)，则</p>
+    <p>\[
+    \frac{S_{\triangle OAP}}{S_{\triangle OBP}}=\lambda.
     \]</p>
   </div>
 
@@ -179,7 +200,7 @@
     <div class="box-title">说明　向量条件的几何翻译</div>
     <p>向量条件不要急着展开，先想它的几何意义：</p>
     <p>\(\overrightarrow{PA}\cdot\overrightarrow{PB}=0\)：点 \(P\) 在以 \(AB\) 为直径的圆上；<br>
-    \(\overrightarrow{PA}=\lambda\overrightarrow{PB}\)：\(P,A,B\) 共线，且 \(P\) 分 \(AB\) 的比为 \(\lambda\)；<br>
+    \(\overrightarrow{AP}=\lambda\overrightarrow{PB}\)：\(P,A,B\) 共线，且 \(P\) 分 \(AB\) 的比为 \(\lambda\)；<br>
     \(|\overrightarrow{PA}|=|\overrightarrow{PB}|\)：\(P\) 在 \(AB\) 的垂直平分线上。</p>
     <p>先几何、后代数，往往能少算很多。</p>
   </div>
@@ -204,10 +225,10 @@
   <table class="tbl">
     <thead><tr><th>模型</th><th>典型条件</th><th>常用处理</th></tr></thead>
     <tbody>
-      <tr><td>弦过定点</td><td>直线过 \((x_0,y_0)\)</td><td>设 \(y-y_0=k(x-x_0)\) 或 \(x=my+x_0\)</td></tr>
+      <tr><td>弦过定点</td><td>直线过 \((x_0,y_0)\)</td><td>设 \(y-y_0=k(x-x_0)\) 或 \(x-x_0=m(y-y_0)\)</td></tr>
       <tr><td>中点弦</td><td>已知弦中点</td><td>点差法，注意检验</td></tr>
       <tr><td>焦点弦</td><td>弦过焦点</td><td>焦半径、焦点弦公式</td></tr>
-      <tr><td>手电筒</td><td>从定点引两条弦，斜率之和/积为定值</td><td>齐次化、定比点差</td></tr>
+      <tr><td>手电筒</td><td>从定点引两条弦，斜率之和/积为定值</td><td>齐次化；若同时给分比可用定比点差</td></tr>
       <tr><td>垂直弦</td><td>\(OA\perp OB\) 或 \(PA\perp PB\)</td><td>数量积为 \(0\)，或直径圆</td></tr>
       <tr><td>定比分点</td><td>\(\overrightarrow{AP}=\lambda\overrightarrow{PB}\)</td><td>定比点差、定比分点公式</td></tr>
       <tr><td>面积最值</td><td>三角形/四边形面积</td><td>底×高、对角线、函数法</td></tr>

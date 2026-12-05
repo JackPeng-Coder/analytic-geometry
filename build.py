@@ -72,6 +72,11 @@ def strip_tags(s: str) -> str:
 
 def build_toc(fragments: list[str]) -> str:
     entries: list[str] = ['<div class="toc">']
+    for label, href in [("前言", "preface"), ("阅读指南", "guide")]:
+        entries.append(
+            f'<div class="lvl1"><a href="#{href}">'
+            f'<span class="t">{label}</span><span class="dots"></span></a></div>'
+        )
     for name in fragments:
         text = (SRC / name).read_text(encoding="utf-8")
         # Part opener
@@ -103,10 +108,11 @@ def build_toc(fragments: list[str]) -> str:
                 f'<div class="toc-chapter"><div class="lvl1"><a href="#{cid}">'
                 f'<span class="t">{html.escape(ctitle)}</span><span class="dots"></span></a></div>'
             )
-            for h2 in re.finditer(r'<h2[^>]*id="([^"]+)"[^>]*>(.*?)</h2>', body, re.S):
-                sid, stitle = h2.group(1), strip_tags(h2.group(2))
+            for h in re.finditer(r'<h([23])[^>]*id="([^"]+)"[^>]*>(.*?)</h\1>', body, re.S):
+                level, sid, stitle = h.group(1), h.group(2), strip_tags(h.group(3))
+                cls = "lvl2" if level == "2" else "lvl3"
                 entries.append(
-                    f'<div class="lvl2"><a href="#{sid}">'
+                    f'<div class="{cls}"><a href="#{sid}">'
                     f'<span class="t">{html.escape(stitle)}</span><span class="dots"></span></a></div>'
                 )
             entries.append("</div>")
@@ -198,7 +204,8 @@ def main() -> None:
                 const pg = target.closest('.pagedjs_page');
                 if (!pg) return;
                 const label = a.querySelector('.t')?.textContent?.trim() || a.textContent.trim();
-                result.push({id, label, page: pageIndex.get(pg)});
+                const level = (a.closest('.lvl2') || a.closest('.lvl3')) ? 2 : 1;
+                result.push({id, label, page: pageIndex.get(pg), level});
               });
               return result;
             }"""
@@ -230,7 +237,7 @@ def main() -> None:
     toc = []
     for item in outline:
         if item.get("page"):
-            toc.append([1, item["label"], int(item["page"])])
+            toc.append([int(item.get("level", 1)), item["label"], int(item["page"])])
     if toc:
         # Deduplicate consecutive identical labels.
         clean = []

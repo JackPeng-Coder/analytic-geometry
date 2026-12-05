@@ -83,14 +83,14 @@
     \frac{x^2}{a^2}-\frac{y^2}{b^2}=0
     \Longleftrightarrow y=\pm\frac ba x.
     \]</p>
-    <p>（2）因式分解：\(\left(\dfrac xa-\dfrac yb\right)\left(\dfrac xa+\dfrac yb\right)=0\)。</p>
-    <p>（3）焦点在 \(y\) 轴时，渐近线为 \(y=\pm\dfrac ab x\)。记忆时抓住“实轴在哪个轴，渐近线斜率的分母就是哪个轴对应的 \(a\)”。</p>
+    <p>（2）因式分解（以 \(x\) 型为例）：\(\left(\dfrac xa-\dfrac yb\right)\left(\dfrac xa+\dfrac yb\right)=0\)。</p>
+    <p>（3）分型记忆：焦点在 \(x\) 轴时，渐近线为 \(y=\pm\dfrac ba x\)；焦点在 \(y\) 轴时，渐近线为 \(y=\pm\dfrac ab x\)。不要用“实轴在哪个轴，分母就是哪个 \(a\)”这类口诀概括，容易在 \(y\) 型上写反。</p>
   </div>
 
   <div class="note">
     <div class="box-title">说明　离心率与开口</div>
     <p>由 \(e=\sqrt{1+\dfrac{b^2}{a^2}}\) 可知，\(e\) 越大，\(\dfrac ba\) 越大，渐近线越“陡”，双曲线开口越大。反之，\(e\) 越接近 \(1\)，\(\dfrac ba\) 越小，开口越窄。</p>
-    <p>当 \(a=b\) 时，双曲线称为等轴双曲线，此时 \(e=\sqrt2\)，渐近线为 \(y=\pm x\)，两条渐近线互相垂直。</p>
+    <p>当 \(a=b\) 时，双曲线称为等轴双曲线，此时 \(e=\sqrt2\)，渐近线为 \(y=\pm x\)，两条渐近线互相垂直。求离心率的具体方法见 6.4。</p>
   </div>
 
   <div class="formula">
@@ -119,16 +119,17 @@
     <p>\[
     |PF_1|=|a+ex_0|,\qquad |PF_2|=|a-ex_0|.
     \]</p>
+    <p>若焦点在 \(y\) 轴，把 \(x_0\) 换成 \(y_0\)：上支用 \(a+ey_0\)、\(ey_0-a\)，下支相应取绝对值。</p>
   </div>
 
   <div class="warning">
     <div class="box-title">易错　双曲线焦半径的符号</div>
-    <p>椭圆中 \(a\pm ex_0\) 恒为正；双曲线中 \(ex_0-a\) 在右支可能为负，必须加绝对值或先判断点在哪一支。做题时先看 \(x_0\) 的范围，再选公式，不要直接套椭圆的“左加右减”。</p>
+    <p>椭圆中 \(a\pm ex_0\) 恒为正；双曲线中则要分左右支。右支 \(x_0\geq a\) 时，\(ex_0-a\geq c-a\gt0\)，而 \(a-ex_0\leq a-c\lt0\)，所以右支应写 \(|PF_2|=ex_0-a\)，不能写成 \(a-ex_0\)。左支同理。统一写成 \(|a+ex_0|\)、\(|a-ex_0|\) 最稳妥；做题时先看 \(x_0\) 的范围，再选公式，不要直接套椭圆的“左加右减”。</p>
   </div>
 
   <div class="formula">
     <div class="box-title">焦点弦（倾斜角式）</div>
-    <p>设过焦点的弦所在直线倾斜角为 \(\theta\)，焦准距 \(p=\dfrac{b^2}{c}\)。</p>
+    <p>设过焦点的弦所在直线倾斜角为 \(\theta\)，焦准距 \(p=\dfrac{b^2}{c}\)（与抛物线标准方程中的 \(p\) 不是同一记号）。</p>
     <p><strong>同支焦点弦</strong>（两端在同一支）：</p>
     <p>\[
     |AB|=\frac{2ab^2}{a^2-c^2\cos^2\theta},
@@ -142,6 +143,15 @@
     <p>同支时还有</p>
     <p>\[
     \frac{1}{|AF|}+\frac{1}{|BF|}=\frac{2a}{b^2}.
+    \]</p>
+    <p>异支时，两端分别在两支，两个焦半径的倒数和为</p>
+    <p>\[
+    \frac{1}{|AF|}+\frac{1}{|BF|}=\frac{2c}{b^2}.
+    \]</p>
+    <p>同支焦比：若 \(\dfrac{|AF|}{|BF|}=\lambda\)，且 \(A\) 在倾斜角 \(\theta\) 所指方向，则</p>
+    <p>\[
+    e\cos\theta=\frac{\lambda-1}{\lambda+1}
+    \quad\left(|\cos\theta|\lt\frac1e\right).
     \]</p>
   </div>
 
@@ -187,6 +197,7 @@
     <div class="box-title">定理 4.2　内切圆与顶点</div>
     <p>双曲线 \(\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1\) 的焦点三角形 \(PF_1F_2\) 的内切圆与 \(x\) 轴相切于双曲线的顶点：</p>
     <p>若 \(P\) 在右支，切点为右顶点 \((a,0)\)，内切圆圆心横坐标为 \(a\)；若 \(P\) 在左支，切点为左顶点 \((-a,0)\)，圆心横坐标为 \(-a\)。</p>
+    <p>若焦点在 \(y\) 轴，把 \(x\) 轴换成 \(y\) 轴：切点改为上、下顶点 \((0,\pm a)\)，圆心纵坐标为 \(\pm a\)。</p>
   </div>
 
   <div class="note">
@@ -206,7 +217,7 @@
 
   <div class="warning">
     <div class="box-title">易错　双曲线中点弦可能不存在</div>
-    <p>双曲线不是凸封闭曲线，点 \(M\) 必须在“能作弦”的区域。由点差法求出的直线，可能只与双曲线的一支相交、与渐近线平行，甚至没有两个交点。因此，双曲线中点弦问题求出斜率后，必须联立检验 \(\Delta\gt0\)，并确认两个交点确实存在。</p>
+    <p>双曲线不是凸封闭曲线，点 \(M\) 必须在“能作弦”的区域。由点差法求出的直线，可能与双曲线相切（只有一个交点）、与渐近线平行（只有一个交点）或没有交点；即使有两个交点，也要确认它们是否满足题目对同支、异支的要求。因此，双曲线中点弦问题求出斜率后，必须联立检验 \(\Delta\gt0\)，并确认交点的位置。</p>
   </div>
 
   <div class="theorem">
@@ -314,7 +325,7 @@
     <p>\[
     x^2+y^2=a^2-b^2,
     \]</p>
-    <p>但仅当 \(a\gt b\) 时才是实圆；当 \(a=b\) 时退化为原点；当 \(a\lt b\) 时无实轨迹。</p>
+    <p>但仅当 \(a\gt b\) 时才是实圆；当 \(a=b\) 时方程退化为点圆 \(x^2+y^2=0\)，没有两条实的互相垂直切线；当 \(a\lt b\) 时无实轨迹。</p>
   </div>
 
   <div class="formula">
@@ -337,7 +348,7 @@
       <li><strong>忘记绝对值。</strong>定义是“距离之差的绝对值”，去掉绝对值只剩一支。</li>
       <li><strong>把 \(c^2=a^2-b^2\) 套到双曲线。</strong>双曲线是 \(c^2=a^2+b^2\)，所以 \(c\gt a\)，\(e\gt1\)。</li>
       <li><strong>渐近线斜率写反。</strong>\(x\) 型双曲线的渐近线是 \(y=\pm\dfrac ba x\)，不是 \(\pm\dfrac ab x\)。</li>
-      <li><strong>焦半径不加绝对值。</strong>右支的 \(|PF_2|=ex_0-a\) 可能为负，必须用 \(|a-ex_0|\) 或先判断位置。</li>
+      <li><strong>焦半径符号写反。</strong>右支 \(x_0\geq a\) 时 <span class="nowrap">\(a-ex_0\lt0\)</span>，所以 \(|PF_2|=ex_0-a=|a-ex_0|\)；不能直接写 <span class="nowrap">\(a-ex_0\)</span>。左支同理，先判断点在哪个分支。</li>
       <li><strong>“一个公共点”只考虑相切。</strong>还要考虑直线与渐近线平行的情况。</li>
       <li><strong>焦点三角形面积用 \(\tan\)。</strong>双曲线是 \(b^2\cot\dfrac\theta2\)，与椭圆相反。</li>
       <li><strong>中点弦不检验。</strong>双曲线中点弦可能不存在，必须验证 \(\Delta\gt0\) 和两支位置。</li>

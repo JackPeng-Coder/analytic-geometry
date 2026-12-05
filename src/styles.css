@@ -90,6 +90,7 @@ p {
   text-align: justify;
   text-justify: inter-ideograph;
   text-align-last: left;
+  line-break: strict;
   orphans: 3;
   widows: 3;
 }
@@ -323,7 +324,7 @@ h1, h2, h3, .part-title, .cover-title, .box-title {
 
 .toc a .dots {
   flex: 1 1 auto;
-  border-bottom: 0.6pt dotted #b9ad9d;
+  border-bottom: 0.6pt dotted #9a8f7f;
   margin: 0 1.5mm 0.9mm 1.5mm;
   min-width: 8mm;
 }
@@ -350,6 +351,12 @@ h1, h2, h3, .part-title, .cover-title, .box-title {
   padding-left: 6mm;
 }
 .toc .lvl2 a { line-height: 1.55; }
+.toc .lvl3 {
+  font-size: 9pt;
+  color: #5c6874;
+  padding-left: 12mm;
+}
+.toc .lvl3 a { line-height: 1.5; }
 
 /* ---------- 篇首页 ---------- */
 .part-opener {
@@ -570,6 +577,11 @@ table.tbl td {
 table.tbl tr:nth-child(even) td { background: #fbf8f1; }
 table.tbl.compact { font-size: 8.8pt; }
 table.tbl.compact td, table.tbl.compact th { padding: 1.4mm 2mm; }
+table.tbl.guide-table { table-layout: fixed; }
+table.tbl.guide-table td:first-child, table.tbl.guide-table th:first-child { white-space: nowrap; }
+table.tbl thead { display: table-header-group; }
+table.tbl.longtable { break-inside: auto; }
+table.tbl.longtable tr { break-inside: avoid; }
 
 /* ---------- 图 ---------- */
 .figure {
@@ -615,6 +627,7 @@ ol.tight li, ul.tight li {
 .small { font-size: 9pt; color: var(--muted); }
 .center { text-align: center; text-indent: 0; }
 .nowrap { white-space: nowrap; }
+.newpage { break-before: page; page-break-before: always; }
 
 /* 避免标题落在页底 */
 h2, h3, .box-title { break-after: avoid; }
