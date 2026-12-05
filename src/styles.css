@@ -539,6 +539,14 @@ h3 {
 .katex-display {
   margin: 0.55em 0 0.55em 0;
   padding: 0.3em 0;
+  text-align: center;
+  text-align-last: center;
+}
+.katex-display .katex,
+.katex-display .katex-html,
+.katex-display .katex-base {
+  text-align: center;
+  text-align-last: center;
 }
 .formula .katex-display { margin: 0.35em 0; }
 
