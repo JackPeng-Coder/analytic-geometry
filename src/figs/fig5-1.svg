@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="140 50 380 355" width="380" height="355">
 <style>
-  .bg { fill: #fffdf9; }
+  .bg { fill: #ffffff; }
   text { font-family: "Noto Serif SC","SimSun",serif; fill: #1f2933; font-size: 18px; }
   .math { font-family: "Cambria Math","Times New Roman",serif; font-style: italic; }
   .small { font-size: 14px; fill: #6b6258; }

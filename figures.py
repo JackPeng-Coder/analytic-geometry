@@ -10,7 +10,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 STYLE = """
 <style>
-  .bg { fill: #fffdf9; }
+  .bg { fill: #ffffff; }
   text { font-family: "Noto Serif SC","SimSun",serif; fill: #1f2933; font-size: 18px; }
   .math { font-family: "Cambria Math","Times New Roman",serif; font-style: italic; }
   .small { font-size: 14px; fill: #6b6258; }
