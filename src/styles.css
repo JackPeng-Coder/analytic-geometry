@@ -53,7 +53,7 @@
 
 @page cover {
   margin: 0;
-  background: #faf6ee;
+  background: #ffffff;
   @top-left { content: none; }
   @top-right { content: none; }
   @bottom-center { content: none; }
@@ -111,7 +111,7 @@ em { font-style: normal; color: var(--accent-deep); }
   height: 297mm;
   box-sizing: border-box;
   overflow: hidden;
-  background: #faf6ee;
+  background: #ffffff;
   color: #1f2933;
 }
 
