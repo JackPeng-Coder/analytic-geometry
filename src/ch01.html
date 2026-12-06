@@ -83,7 +83,7 @@
 
   <div class="note">
     <div class="box-title">说明　方向向量与斜率</div>
-    <p>若直线的一个方向向量为 \((a,b)\)，且 \(a\neq 0\)，则斜率 \(k=\dfrac{b}{a}\)。特别地，\((1,k)\) 是斜率为 \(k\) 的直线的一个方向向量。若直线的法向量为 \((A,B)\)，则直线的一个方向向量可取 \((B,-A)\)，斜率 \(k=-\dfrac{A}{B}\)（\(B\neq 0\)）。</p>
+    <p>若直线的一个方向向量为 \((a,b)\)，且 \(a\neq 0\)，则斜率 \(k=\frac{b}{a}\)。特别地，\((1,k)\) 是斜率为 \(k\) 的直线的一个方向向量。若直线的法向量为 \((A,B)\)，则直线的一个方向向量可取 \((B,-A)\)，斜率 \(k=-\frac{A}{B}\)（\(B\neq 0\)）。</p>
   </div>
 
   <h2 id="s1-3">1.3　直线方程的五种形式</h2>
@@ -95,22 +95,22 @@
     <tbody>
       <tr><td>点斜式</td><td>\(y-y_0=k(x-x_0)\)</td><td>已知一点与斜率</td><td>不含竖直直线</td></tr>
       <tr><td>斜截式</td><td>\(y=kx+b\)</td><td>已知斜率与 \(y\) 轴截距</td><td>不含竖直直线</td></tr>
-      <tr><td>两点式</td><td>\(\dfrac{y-y_1}{y_2-y_1}=\dfrac{x-x_1}{x_2-x_1}\)</td><td>已知不同两点</td><td>不含水平、竖直直线</td></tr>
-      <tr><td>截距式</td><td>\(\dfrac{x}{a}+\dfrac{y}{b}=1\)</td><td>已知两坐标轴上的截距</td><td>\(a,b\neq 0\)，不含过原点或与坐标轴平行的直线</td></tr>
+      <tr><td>两点式</td><td>\(\frac{y-y_1}{y_2-y_1}=\frac{x-x_1}{x_2-x_1}\)</td><td>已知不同两点</td><td>不含水平、竖直直线</td></tr>
+      <tr><td>截距式</td><td>\(\frac{x}{a}+\frac{y}{b}=1\)</td><td>已知两坐标轴上的截距</td><td>\(a,b\neq 0\)，不含过原点或与坐标轴平行的直线</td></tr>
       <tr><td>一般式</td><td>\(Ax+By+C=0\)</td><td>所有直线</td><td>需满足 \(A^2+B^2\neq 0\)</td></tr>
     </tbody>
   </table>
 
   <div class="warning">
     <div class="box-title">易错　截距不是距离</div>
-    <p>直线在 \(x\) 轴上的截距是它与 \(x\) 轴交点的横坐标，在 \(y\) 轴上的截距是它与 \(y\) 轴交点的纵坐标。截距可以是正数、负数，也可以是 \(0\)；而“距离”非负。题目说“在两坐标轴上的截距相等”时，要包括都等于 \(0\) 的情形，不能直接设 \(\dfrac{x}{a}+\dfrac{y}{a}=1\) 而漏掉过原点的直线。</p>
+    <p>直线在 \(x\) 轴上的截距是它与 \(x\) 轴交点的横坐标，在 \(y\) 轴上的截距是它与 \(y\) 轴交点的纵坐标。截距可以是正数、负数，也可以是 \(0\)；而“距离”非负。题目说“在两坐标轴上的截距相等”时，要包括都等于 \(0\) 的情形，不能直接设 \(\frac{x}{a}+\frac{y}{a}=1\) 而漏掉过原点的直线。</p>
   </div>
 
   <div class="formula">
     <div class="box-title">一般式的几个基本量</div>
     <p>对于直线 \(Ax+By+C=0\)（\(A^2+B^2\neq 0\)）：</p>
-    <p>斜率（\(B\neq 0\)）为 \(k=-\dfrac{A}{B}\)；一个法向量为 \((A,B)\)；一个方向向量为 \((B,-A)\)。</p>
-    <p>在 \(x\) 轴上的截距（\(A\neq 0\)）为 \(-\dfrac{C}{A}\)；在 \(y\) 轴上的截距（\(B\neq 0\)）为 \(-\dfrac{C}{B}\)。</p>
+    <p>斜率（\(B\neq 0\)）为 \(k=-\frac{A}{B}\)；一个法向量为 \((A,B)\)；一个方向向量为 \((B,-A)\)。</p>
+    <p>在 \(x\) 轴上的截距（\(A\neq 0\)）为 \(-\frac{C}{A}\)；在 \(y\) 轴上的截距（\(B\neq 0\)）为 \(-\frac{C}{B}\)。</p>
   </div>
 
   <div class="extension">
@@ -153,11 +153,11 @@
 
   <div class="formula">
     <div class="box-title">夹角</div>
-    <p>两条斜率都存在且不垂直的直线，夹角 \(\theta\in\left(0,\dfrac{\pi}{2}\right)\) 满足</p>
+    <p>两条斜率都存在且不垂直的直线，夹角 \(\theta\in\left(0,\frac{\pi}{2}\right)\) 满足</p>
     <p>\[
     \tan\theta=\left|\frac{k_2-k_1}{1+k_1k_2}\right|.
     \]</p>
-    <p>若两直线垂直，则 \(\theta=\dfrac{\pi}{2}\)。若已知方向向量 \(\vec v_1,\vec v_2\)，则</p>
+    <p>若两直线垂直，则 \(\theta=\frac{\pi}{2}\)。若已知方向向量 \(\vec v_1,\vec v_2\)，则</p>
     <p>\[
     \cos\theta=\frac{|\vec v_1\cdot\vec v_2|}{|\vec v_1||\vec v_2|}.
     \]</p>
@@ -181,7 +181,7 @@
 
   <div class="note">
     <div class="box-title">说明　距离公式的几何来源</div>
-    <p>点 \(P\) 到直线的距离，等于向量 \(\overrightarrow{QP}\) 在直线法向量方向上的投影长度，其中 \(Q\) 是直线上任意一点。取 \(Q\) 后，投影为 \(\dfrac{|(A,B)\cdot\overrightarrow{QP}|}{\sqrt{A^2+B^2}}\)，化简即得上述公式。理解这一点，可以避免把分子写成 \(Ax_0+By_0\) 而漏掉常数项。</p>
+    <p>点 \(P\) 到直线的距离，等于向量 \(\overrightarrow{QP}\) 在直线法向量方向上的投影长度，其中 \(Q\) 是直线上任意一点。取 \(Q\) 后，投影为 \(\frac{|(A,B)\cdot\overrightarrow{QP}|}{\sqrt{A^2+B^2}}\)，化简即得上述公式。理解这一点，可以避免把分子写成 \(Ax_0+By_0\) 而漏掉常数项。</p>
   </div>
 
   <h2 id="s1-6">1.6　对称问题</h2>
@@ -201,11 +201,11 @@
     <p>点 \(P(x_0,y_0)\) 关于直线 \(l:Ax+By+C=0\) 的对称点为 \(P'(x',y')\)。线段 \(PP'\) 的中点在 \(l\) 上，且 \(\overrightarrow{PP'}\) 与 \(l\) 的法向量 \((A,B)\) 共线，因此</p>
     <p>\[
     \begin{cases}
-    A\cdot\dfrac{x_0+x'}{2}+B\cdot\dfrac{y_0+y'}{2}+C=0,\\[6pt]
+    A\cdot\frac{x_0+x'}{2}+B\cdot\frac{y_0+y'}{2}+C=0,\\[6pt]
     B(x'-x_0)-A(y'-y_0)=0.
     \end{cases}
     \]</p>
-    <p>令 \(t=\dfrac{Ax_0+By_0+C}{A^2+B^2}\)，解得</p>
+    <p>令 \(t=\frac{Ax_0+By_0+C}{A^2+B^2}\)，解得</p>
     <p>\[
     P'=(x_0-2At,\;y_0-2Bt).
     \]</p>
@@ -312,7 +312,7 @@
       <li><strong>平行判断漏掉重合。</strong>\(A_1B_2=A_2B_1\) 只是方向相同，必须再排除重合。</li>
       <li><strong>截距与距离混淆。</strong>截距可负、可零；距离非负。</li>
       <li><strong>距离公式漏绝对值或漏常数项。</strong>分子是 \(|Ax_0+By_0+C|\)，不是 \(Ax_0+By_0\)。</li>
-      <li><strong>对称公式符号写反。</strong>点关于直线的对称点，先算 \(t=\dfrac{Ax_0+By_0+C}{A^2+B^2}\)，再写 \(P'=(x_0-2At,\;y_0-2Bt)\)。这里 \(t\) 是投影参数，不是距离。</li>
+      <li><strong>对称公式符号写反。</strong>点关于直线的对称点，先算 \(t=\frac{Ax_0+By_0+C}{A^2+B^2}\)，再写 \(P'=(x_0-2At,\;y_0-2Bt)\)。这里 \(t\) 是投影参数，不是距离。</li>
       <li><strong>倾斜角与斜率单调性误判。</strong>斜率在 \([0^\circ,90^\circ)\) 和 \((90^\circ,180^\circ)\) 内分别递增，但整体不单调。</li>
     </ol>
   </div>
