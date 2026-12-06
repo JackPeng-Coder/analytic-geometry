@@ -111,21 +111,8 @@ em { font-style: normal; color: var(--accent-deep); }
   height: 297mm;
   box-sizing: border-box;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 80% 12%, rgba(184,137,47,0.12), transparent 34%),
-    radial-gradient(circle at 18% 84%, rgba(154,59,46,0.08), transparent 38%),
-    #faf6ee;
+  background: #faf6ee;
   color: #1f2933;
-}
-
-.cover-grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(31,41,51,0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(31,41,51,0.04) 1px, transparent 1px);
-  background-size: 12mm 12mm;
-  mask-image: linear-gradient(180deg, rgba(0,0,0,0.9), rgba(0,0,0,0.35) 60%, transparent);
 }
 
 .cover-art {
