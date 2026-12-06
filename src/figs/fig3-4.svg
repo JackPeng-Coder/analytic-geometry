@@ -12,6 +12,7 @@
   .dash { stroke: #9a8f7f; stroke-width: 1.0; fill: none; stroke-dasharray: 5 5; }
   .dot { fill: #9a3b2e; }
   .dot2 { fill: #1f5f6b; }
+  .incircle { stroke: #b8892f; stroke-width: 1.8; fill: none; }
   .labelbox { fill: #fffdf9; opacity: 0.86; }
   .label { paint-order: stroke; stroke: #fffdf9; stroke-width: 4px; stroke-linejoin: round; }
 </style>

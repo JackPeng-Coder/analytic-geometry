@@ -22,6 +22,7 @@ STYLE = """
   .dash { stroke: #9a8f7f; stroke-width: 1.0; fill: none; stroke-dasharray: 5 5; }
   .dot { fill: #9a3b2e; }
   .dot2 { fill: #1f5f6b; }
+  .incircle { stroke: #b8892f; stroke-width: 1.8; fill: none; }
   .labelbox { fill: #fffdf9; opacity: 0.86; }
   .label { paint-order: stroke; stroke: #fffdf9; stroke-width: 4px; stroke-linejoin: round; }
 </style>
@@ -73,6 +74,20 @@ def line(x1, y1, x2, y2, cls="thin"):
     return f'<line class="{cls}" x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}"/>'
 
 
+def right_angle(ax, ay, bx, by, cx, cy, size=12):
+    """Right-angle square at A, between rays AB and AC."""
+    ux, uy = bx - ax, by - ay
+    vx, vy = cx - ax, cy - ay
+    lu, lv = math.hypot(ux, uy) or 1, math.hypot(vx, vy) or 1
+    ux, uy = ux / lu * size, uy / lu * size
+    vx, vy = vx / lv * size, vy / lv * size
+    return (
+        f'<path class="thin" d="M {ax+ux:.1f} {ay+uy:.1f} '
+        f'L {ax+ux+vx:.1f} {ay+uy+vy:.1f} '
+        f'L {ax+vx:.1f} {ay+vy:.1f}"/>'
+    )
+
+
 def circle(cx, cy, r, cls="curve"):
     return f'<circle class="{cls}" cx="{cx}" cy="{cy}" r="{r}"/>'
 
@@ -108,7 +123,6 @@ def fig1_1():
         a = math.radians(ang)
         if ang == 90:
             b.append(line(cx, cy, cx, cy - 150, "accent"))
-            b.append(line(cx, cy - 150, cx + 60, cy - 150, "dash"))
             b.append(txt(cx + 18, cy - 78, "α", "middle", "math"))
             b.append(path(f"M {cx+14} {cy} L {cx+14} {cy-14} L {cx} {cy-14}", "thin"))
         else:
@@ -125,28 +139,34 @@ def fig1_1():
 # ---------------------------------------------------------------- fig 1-2
 def fig1_2():
     b = [marker_defs()]
-    b.append(axes(130, 320, 700, 70))
-    # line x + y = 5 in math coords, mapped: x=130+60*X, y=320-60*Y
+    b.append(axes(150, 330, 700, 60))
+    # line x + y = 5 in math coords, mapped: x=150+60*X, y=330-60*Y
     def P(X, Y):
-        return 130 + 60 * X, 320 - 60 * Y
-    x1, y1 = P(0.6, 4.4)
-    x2, y2 = P(4.4, 0.6)
+        return 150 + 60 * X, 330 - 60 * Y
+    x1, y1 = P(0.5, 4.5)
+    x2, y2 = P(4.5, 0.5)
     b.append(line(x1, y1, x2, y2, "accent"))
     b.append(txt(x1 + 8, y1 - 10, "l", "start", "math"))
+    # P=(3.6,3.8); reflection in x+y=5 is P'=(1.2,1.4); H=(2.4,2.6)
     px, py = P(3.6, 3.8)
-    hx, hy = P(2.6, 2.4)
-    qx, qy = P(1.6, 1.0)
+    hx, hy = P(2.4, 2.6)
+    qx, qy = P(1.2, 1.4)
     b.append(dot(px, py))
     b.append(txt(px + 12, py - 12, "P", "start", "math"))
     b.append(dot(hx, hy, "dot2"))
-    b.append(txt(hx + 12, hy + 4, "H", "start", "math"))
+    b.append(txt(hx - 12, hy + 22, "H", "end", "math"))
     b.append(dot(qx, qy, "dot"))
     b.append(txt(qx - 12, qy + 24, "P′", "end", "math"))
     b.append(line(px, py, qx, qy, "dash"))
-    # right angle at H
-    b.append(path(f"M {hx-10} {hy} L {hx-10} {hy-10} L {hx} {hy-10}", "thin"))
-    b.append(txt((px + qx) / 2 + 22, (py + qy) / 2 - 14, "垂直平分", "start", "tiny"))
-    save("fig1-2.svg", "".join(b))
+    # right angle at H, aligned with the slope +1 line
+    ux, uy = 12 / math.sqrt(2), 12 / math.sqrt(2)
+    vx, vy = 12 / math.sqrt(2), -12 / math.sqrt(2)
+    b.append(path(
+        f"M {hx+ux:.1f} {hy+uy:.1f} "
+        f"L {hx+ux+vx:.1f} {hy+uy+vy:.1f} "
+        f"L {hx+vx:.1f} {hy+vy:.1f}", "thin"))
+    b.append(txt(hx + 22, hy - 24, "垂直平分", "start", "tiny label"))
+    save("fig1-2.svg", "".join(b), 800, 325, "0 35 800 325")
 
 
 # ---------------------------------------------------------------- fig 2-1
@@ -175,7 +195,7 @@ def fig2_1():
             b.append(line(cx, cy, cx, yy, "dash"))
             b.append(txt(cx + 8, (cy + yy) / 2 + 4, "d", "start", "math label"))
         else:
-            yy = cy - 18
+            yy = cy - 40
             b.append(line(cx - 120, yy, cx + 120, yy, "accent"))
             b.append(line(cx, cy, cx, yy, "dash"))
             b.append(txt(cx + 8, (cy + yy) / 2 + 4, "d", "start", "math label"))
@@ -190,10 +210,11 @@ def fig2_2():
     cx, cy, r = 380, 250, 135
     b.append(circle(cx, cy, r))
     b.append(dot(cx, cy, "dot2", 3))
-    b.append(txt(cx - 10, cy + 22, "O", "end", "small"))
+    b.append(txt(cx + 12, cy - 10, "O", "start", "small label"))
     # chord
-    ax, ay = cx - 95, cy + 95
-    bx, by = cx + 95, cy + 95
+    half = math.sqrt(r * r - 95 * 95)
+    ax, ay = cx - half, cy + 95
+    bx, by = cx + half, cy + 95
     b.append(line(ax, ay, bx, by, "accent"))
     b.append(dot(ax, ay))
     b.append(txt(ax - 8, ay + 24, "A", "end", "math"))
@@ -201,14 +222,13 @@ def fig2_2():
     b.append(txt(bx + 8, by + 24, "B", "start", "math"))
     mx, my = (ax + bx) / 2, (ay + by) / 2
     b.append(dot(mx, my, "dot2", 3))
-    b.append(txt(mx + 12, my + 4, "M", "start", "small"))
+    b.append(txt(mx + 12, my + 24, "M", "start", "small label"))
     b.append(line(cx, cy, mx, my, "dash"))
     b.append(line(cx, cy, ax, ay, "thin"))
-    b.append(txt((cx + mx) / 2, (cy + my) / 2 - 8, "d", "middle", "math label"))
+    b.append(txt(cx - 12, (cy + my) / 2, "d", "end", "math label"))
     b.append(txt((cx + ax) / 2 - 8, (cy + ay) / 2, "r", "middle", "math label"))
-    b.append(path(f"M {mx-10} {my} L {mx-10} {my+10} L {mx} {my+10}", "thin"))
-    b.append(txt((ax + bx) / 2, ay + 50, "|AB| = 2√(r² − d²)", "middle", "small"))
-    save("fig2-2.svg", "".join(b))
+    b.append(path(f"M {mx+14} {my} L {mx+14} {my-14} L {mx} {my-14}", "thin"))
+    save("fig2-2.svg", "".join(b), 800, 300, "0 100 800 300")
 
 
 # ---------------------------------------------------------------- fig 2-3
@@ -236,33 +256,15 @@ def fig2_3():
     b.append(txt(bx + 8, by + 18, "B", "start", "math"))
     b.append(line(ax, ay, bx, by, "thin"))
     b.append(line(cx, cy, ax, ay, "thin"))
-    b.append(path(f"M {ax-10} {ay} L {ax-10} {ay+10} L {ax} {ay+10}", "thin"))
-    b.append(txt((px + ax) / 2 + 6, (py + ay) / 2 - 8, "切线长", "start", "tiny"))
-    b.append(txt((ax + bx) / 2 + 10, (ay + by) / 2 + 34, "切点弦", "start", "tiny"))
-    save("fig2-3.svg", "".join(b))
+    b.append(right_angle(ax, ay, cx, cy, px, py))
+    b.append(right_angle(bx, by, cx, cy, px, py))
+    b.append(txt((px + ax) / 2 + 6, (py + ay) / 2 - 8, "切线长", "start", "tiny label"))
+    b.append(txt((ax + bx) / 2 + 10, (ay + by) / 2 + 34, "切点弦", "start", "tiny label"))
+    save("fig2-3.svg", "".join(b), 800, 260, "0 140 800 260")
 
 
 # ---------------------------------------------------------------- fig 2-4
 def fig2_4():
-    b = [marker_defs()]
-    panels = [
-        (0, 0, "外离", 24, 24, 105, 105, 26, 26),
-        (1, 0, "外切", 24, 24, 100, 100, 26, 26),
-        (2, 0, "相交", 24, 24, 95, 95, 26, 26),
-        (0, 1, "内切", 24, 24, 95, 95, 26, 26),
-        (1, 1, "内含", 24, 24, 85, 85, 26, 26),
-    ]
-    for i, (col, row, name, r1, r2, dx, dy, rr1, rr2) in enumerate(panels):
-        ox = 20 + col * 260
-        oy = 20 + row * 200
-        c1x, c1y = ox + 100, oy + 95
-        c2x, c2y = c1x + dx, c1y
-        b.append(circle(c1x, c1y, r1))
-        b.append(circle(c2x, c2y, r2))
-        b.append(dot(c1x, c1y, "dot2", 2.5))
-        b.append(dot(c2x, c2y, "dot2", 2.5))
-        b.append(txt(ox + 130, oy + 170, name, "middle", "small"))
-    # This panel layout is illustrative; draw a cleaner 5-panel row instead.
     b = [marker_defs()]
     names = ["外离", "外切", "相交", "内切", "内含"]
     for i, name in enumerate(names):
@@ -283,7 +285,9 @@ def fig2_4():
         b.append(circle(c2x, cy, r2))
         b.append(dot(c1x, cy, "dot2", 2.5))
         b.append(dot(c2x, cy, "dot2", 2.5))
-        b.append(txt(ox + 79, 300, name, "middle", "small"))
+        if name in ("外切", "内切"):
+            b.append(dot(c1x + r1, cy, "dot2", 2.5))
+        b.append(txt(ox + 96, 300, name, "middle", "small"))
     save("fig2-4.svg", "".join(b), 800, 250, "0 130 800 250")
 
 
@@ -371,6 +375,7 @@ def fig3_2():
     b.append(txt(cx - 14, cy + 24, "O", "end", "small label"))
     b.append(line(cx, cy, cx + c, cy, "accent"))
     b.append(line(cx + c, cy, cx, cy - ry, "thin"))
+    b.append(right_angle(cx, cy, cx, cy - ry, cx + c, cy, 10))
     b.append(txt((cx + c) / 2, cy - 10, "c", "middle", "math label"))
     b.append(txt(cx - 16, (cy + cy - ry) / 2, "b", "end", "math label"))
     b.append(txt(cx + c / 2 + 8, cy - ry / 2 - 8, "a", "start", "math label"))
@@ -487,7 +492,7 @@ def fig4_2():
         t = -1.8 + 3.6 * i / 60
         pts.append(f"{cx + a * math.cosh(t):.1f},{cy - bb * math.sinh(t):.1f}")
     b.append(f'<polyline class="curve" points="{" ".join(pts)}"/>')
-    t = 1.0
+    t = 1.4
     px, py = cx + a * math.cosh(t), cy - bb * math.sinh(t)
     b.append(f'<polygon points="{f1x},{cy} {f2x},{cy} {px},{py}" fill="#f3e6df" opacity="0.55" stroke="none"/>')
     b.append(line(f1x, cy, f2x, cy, "thin"))
@@ -497,18 +502,18 @@ def fig4_2():
     b.append(dot(f2x, cy, "dot", 3))
     b.append(dot(px, py, "dot", 3))
     b.append(txt(f1x, cy + 26, "F₁", "middle", "math"))
-    b.append(txt(f2x, cy + 26, "F₂", "middle", "math"))
+    b.append(txt(f2x, cy + 30, "F₂", "middle", "math"))
     b.append(txt(px + 10, py - 10, "P", "start", "math label"))
     # incircle tangent at right vertex
     vx = cx + a
     r1 = math.hypot(px - f1x, py - cy)
     r2 = math.hypot(px - f2x, py - cy)
     yi = 2 * c * (cy - py) / (r1 + r2 + 2 * c)
-    b.append(f'<circle class="accent" cx="{vx}" cy="{cy - yi}" r="{yi}" fill="none"/>')
+    b.append(f'<circle class="incircle" cx="{vx}" cy="{cy - yi}" r="{yi}" fill="none"/>')
     b.append(dot(vx, cy, "dot2", 3))
-    b.append(txt(vx, cy + 52, "A", "middle", "math label"))
+    b.append(txt(vx, cy + 70, "A", "middle", "math label"))
     b.append(txt(vx + 8, cy - yi, "I", "start", "small label"))
-    save("fig4-2.svg", "".join(b), 800, 320, "0 90 800 320")
+    save("fig4-2.svg", "".join(b), 800, 300, "0 50 800 300")
 
 
 # ---------------------------------------------------------------- fig 5-1
@@ -569,15 +574,15 @@ def fig5_2():
             dx = cx + (-40 if direction == "right" else 40)
             b.append(dot(fx, cy, "dot", 3))
             b.append(line(dx, cy - 80, dx, cy + 80, "dash"))
-            b.append(txt(dx - 6, cy - 64, "l", "end", "tiny"))
-            b.append(txt(fx, cy + 22, "F", "middle", "tiny"))
+            b.append(txt(dx - 6, cy - 64, "l", "end", "small label"))
+            b.append(txt(fx, cy + 22, "F", "middle", "small"))
         else:
             fy = cy - (40 if direction == "up" else -40)
             dy = cy - (-40 if direction == "up" else 40)
             b.append(dot(cx, fy, "dot", 3))
             b.append(line(cx - 80, dy, cx + 80, dy, "dash"))
-            b.append(txt(cx - 64, dy - 6, "l", "end", "tiny"))
-            b.append(txt(cx + 20, fy + 4, "F", "start", "tiny"))
+            b.append(txt(cx - 64, dy - 6, "l", "end", "small label"))
+            b.append(txt(cx + 20, fy + 4, "F", "start", "small"))
         b.append(txt(ox + 190, oy + 215, name, "middle", "math"))
     save("fig5-2.svg", "".join(b), 800, 480)
 
@@ -613,7 +618,7 @@ def fig5_3():
     b.append(dot(vx - p / 2, by, "dot2", 3))
     b.append(txt(vx - p / 2 - 6, ay - 6, "A₁", "end", "tiny"))
     b.append(txt(vx - p / 2 - 6, by + 16, "B₁", "end", "tiny"))
-    save("fig5-3.svg", "".join(b), 800, 390, "0 30 800 390")
+    save("fig5-3.svg", "".join(b), 800, 400, "0 20 800 400")
 
 
 # ---------------------------------------------------------------- fig 5-4
@@ -645,7 +650,9 @@ def fig5_4():
     b.append(txt(bx - 10, by + 18, "B", "end", "math"))
     b.append(txt(px - 10, py - 10, "P", "end", "math"))
     b.append(txt(f[0], vy + 26, "F", "middle", "math"))
-    save("fig5-4.svg", "".join(b), 800, 390, "0 30 800 390")
+    b.append(right_angle(px, py, ax, ay, bx, by, 10))
+    b.append(right_angle(f[0], f[1], px, py, ax, ay, 10))
+    save("fig5-4.svg", "".join(b), 800, 400, "0 20 800 400")
 
 
 # ---------------------------------------------------------------- fig 6-1
@@ -663,14 +670,14 @@ def fig6_1():
         b.append(line(cx, cy - 110, cx, cy + 110, "axis"))
         if i == 0:
             b.append(f'<ellipse class="curve" cx="{cx}" cy="{cy}" rx="80" ry="55"/>')
-            fx = cx + 40
+            fx = cx + math.sqrt(80 * 80 - 55 * 55)
         elif i == 1:
             pts = []
             for j in range(41):
                 t = -1 + 2 * j / 40
                 pts.append(f"{cx + 55 * t * t},{cy - 70 * t}")
             b.append(f'<polyline class="curve" points="{" ".join(pts)}"/>')
-            fx = cx + 28
+            fx = cx + 70 * 70 / (4 * 55)
         else:
             for sign in (-1, 1):
                 pts = []
@@ -678,7 +685,7 @@ def fig6_1():
                     t = -1.6 + 3.2 * j / 40
                     pts.append(f"{cx + sign * 45 * math.cosh(t):.1f},{cy - 45 * math.sinh(t):.1f}")
                 b.append(f'<polyline class="curve" points="{" ".join(pts)}"/>')
-            fx = cx + 64
+            fx = cx + math.sqrt(45 * 45 + 45 * 45)
         b.append(dot(fx, cy, "dot", 3))
         b.append(txt(fx, cy + 20, "F", "middle", "tiny"))
         b.append(txt(ox + 130, 350, label, "middle", "math"))
