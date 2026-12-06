@@ -53,7 +53,7 @@
 
 @page cover {
   margin: 0;
-  background: #16232b;
+  background: #faf6ee;
   @top-left { content: none; }
   @top-right { content: none; }
   @bottom-center { content: none; }
@@ -112,18 +112,18 @@ em { font-style: normal; color: var(--accent-deep); }
   box-sizing: border-box;
   overflow: hidden;
   background:
-    radial-gradient(circle at 80% 12%, rgba(184,137,47,0.16), transparent 34%),
-    radial-gradient(circle at 18% 84%, rgba(154,59,46,0.18), transparent 38%),
-    #16232b;
-  color: #f4ede2;
+    radial-gradient(circle at 80% 12%, rgba(184,137,47,0.12), transparent 34%),
+    radial-gradient(circle at 18% 84%, rgba(154,59,46,0.08), transparent 38%),
+    #faf6ee;
+  color: #1f2933;
 }
 
 .cover-grid {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(244,237,226,0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(244,237,226,0.035) 1px, transparent 1px);
+    linear-gradient(rgba(31,41,51,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(31,41,51,0.04) 1px, transparent 1px);
   background-size: 12mm 12mm;
   mask-image: linear-gradient(180deg, rgba(0,0,0,0.9), rgba(0,0,0,0.35) 60%, transparent);
 }
@@ -150,7 +150,7 @@ em { font-style: normal; color: var(--accent-deep); }
   font-family: var(--sans);
   font-size: 8.2pt;
   letter-spacing: 0.28em;
-  color: #d9b979;
+  color: #8a5a1a;
   margin-bottom: 12mm;
 }
 
@@ -161,30 +161,30 @@ em { font-style: normal; color: var(--accent-deep); }
   line-height: 1.22;
   letter-spacing: 0.04em;
   margin: 0 0 8mm 0;
-  color: #f7f1e7;
-  text-shadow: 0 2px 18px rgba(0,0,0,0.25);
+  color: #1f2933;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.45);
 }
-.cover-title span { color: #e0b667; }
+.cover-title span { color: #9a3b2e; }
 
 .cover-subtitle {
   font-family: var(--sans);
   font-size: 15pt;
   letter-spacing: 0.35em;
-  color: #d8cdbd;
+  color: #5c6874;
   margin-bottom: 9mm;
 }
 
 .cover-line {
   width: 46mm;
   height: 1.2pt;
-  background: linear-gradient(90deg, #d9a441, rgba(217,164,65,0.15));
+  background: linear-gradient(90deg, #b8892f, rgba(184,137,47,0.18));
   margin-bottom: 9mm;
 }
 
 .cover-desc {
   font-size: 11pt;
   line-height: 2;
-  color: #c9c0b3;
+  color: #4d5a66;
   letter-spacing: 0.03em;
 }
 
@@ -199,8 +199,8 @@ em { font-style: normal; color: var(--accent-deep); }
   font-family: var(--sans);
   font-size: 8.5pt;
   letter-spacing: 0.18em;
-  color: #b8ad9e;
-  border-top: 0.5pt solid rgba(244,237,226,0.18);
+  color: #6b6258;
+  border-top: 0.5pt solid rgba(31,41,51,0.12);
   padding-top: 5mm;
 }
 
